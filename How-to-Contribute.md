@@ -374,3 +374,7 @@ command:
 or via `adb shell am`:
 
     $ adb shell am start com.xamarin.android.helloworld/example.MainActivity
+
+## Development Tips
+
+See [DevelopmentTips.md](https://github.com/xamarin/xamarin-android/blob/master/Documentation/DevelopmentTips.md).
