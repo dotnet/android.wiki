@@ -13,3 +13,5 @@ Tips & tricks
 
 Release Notes
 =============
+- [Xamarin.Android 8.3.3.2 (Stable)](https://github.com/xamarin/xamarin-android/wiki/Xamarin.Android-8.3.3.2-(Visual-Studio-2017-15.7.3))
+- [Xamarin.Android 8.3.99.12 (Preview)](https://github.com/xamarin/xamarin-android/wiki/Xamarin.Android-8.3.99.12-(Visual-Studio-2017-15.8-Preview-2))
