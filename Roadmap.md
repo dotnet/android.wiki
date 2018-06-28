@@ -4,9 +4,9 @@ This roadmap outlines our anticipated major feature releases and planned on-goin
 
 ## Release Cadence
 
-Xamarin.Android ships minor updates roughly every six weeks. These updates typically include new features, bug fixes, and support for new Android platforms. To find which minor update you are running, you can open `Help -> About Microsoft Visual Studio` and find a version number such as 15.7 or 15.8.
+Xamarin.Android ships **minor updates roughly every six weeks**. These updates typically include new features, bug fixes, and support for new Android platforms. To find which minor update you are running, you can open `Help -> About Microsoft Visual Studio` and find a version number such as **15.7 or 15.8**.
 
-Xamarin.Android also releases servicing updates roughly every week to provide bug fixes. To find which service update you are running, you can open `Help -> About Microsoft Visual Studio` and find a service release version number such as 15.7.1 or 15.7.2.
+Xamarin.Android also releases **servicing updates roughly every week** to provide bug fixes. To find which service update you are running, you can open `Help -> About Microsoft Visual Studio` and find a service release version number such as **15.7.1 or 15.7.2**.
 
 [More details on the Visual Studio Release Rhythm](https://docs.microsoft.com/en-us/visualstudio/productinfo/vs2017-release-rhythm)
 
