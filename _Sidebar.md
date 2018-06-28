@@ -1,6 +1,5 @@
 General
 ========
-- [Roadmap](https://github.com/xamarin/xamarin-android/wiki/Roadmap)
 
 Contributing
 ========
