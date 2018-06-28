@@ -2,8 +2,8 @@
 
 Contributing
 ========
-- [How to Contribute Code](https://github.com/xamarin/xamarin-android/wiki/How-to-Contribute-Code)
 - [Submitting Bugs & Suggestions](https://github.com/xamarin/xamarin-android/wiki/Submitting-Bugs,-Feature-Requests,-and-Pull-Requests)
+- [How to Contribute Code](https://github.com/xamarin/xamarin-android/wiki/How-to-Contribute-Code)
 
 Tips & tricks
 =============
