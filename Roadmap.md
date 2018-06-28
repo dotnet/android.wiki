@@ -18,6 +18,8 @@ Xamarin.Android also releases servicing updates roughly every week to provide bu
 | ✔️  | work completed |
 | ⌛️  | on-going work |
 
+> **Disclaimer:** We will continue to do our best to deliver these features on time. Items may change depending on priority, quality standards, etc. We plan to actively communicate these changes in the case that our plans change.
+
 ## Xamarin.Android 9.0 (Visual Studio 2017 15.8)
 
 - ✔️  [Improved incremental resource processing using AAPT2](https://github.com/xamarin/xamarin-android/pull/1573)
