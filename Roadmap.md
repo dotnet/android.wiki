@@ -29,6 +29,7 @@ Xamarin.Android also releases servicing updates roughly every week to provide bu
 ## 15.9
 
 - 🛑  [MSBuild project SDK support](https://github.com/xamarin/xamarin-android/projects/5)
+- ✔️  OpenJDK Support
 - ⌛️   [Next-generation Dex Compiler (D8)](https://github.com/xamarin/xamarin-android/pull/1489)
 - ⌛️   [Next-generation Proguard (R8)](https://github.com/xamarin/xamarin-android/pull/1489)
 - ⌛️   [Runtime Performance Improvements](https://github.com/xamarin/xamarin-android/issues?q=is%3Aissue+label%3A%22Area%3A+Performance%22+label%3A%22Area%3A+App+Runtime%22+milestone%3Ad15-9+is%3Aclosed)
