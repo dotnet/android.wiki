@@ -18,7 +18,7 @@ Xamarin.Android also releases servicing updates roughly every week to provide bu
 | ✔️  | work completed |
 | ⌛️  | on-going work |
 
-## Xamarin.Android 8.3 (Visual Studio 2017 15.8)
+## Xamarin.Android 9.0 (Visual Studio 2017 15.8)
 
 - ✔️  [Improved incremental resource processing using AAPT2](https://github.com/xamarin/xamarin-android/pull/1573)
 - ✔️  [Android P Support](https://github.com/xamarin/xamarin-android/pull/1821)
@@ -26,7 +26,7 @@ Xamarin.Android also releases servicing updates roughly every week to provide bu
 - ⌛️   [Runtime Performance Improvements](https://github.com/xamarin/xamarin-android/issues?q=is%3Aissue+label%3A%22Area%3A+Performance%22+label%3A%22Area%3A+App+Runtime%22+milestone%3Ad15-8+is%3Aclosed)
 - ⌛️   [Build Performance Improvements](https://github.com/xamarin/xamarin-android/issues?q=is%3Aissue+label%3A%22Area%3A+Performance%22+label%3A%22Area%3A+App%2BLibrary+Build%22+milestone%3Ad15-8+is%3Aclosed)
 
-## Xamarin.Android 9.0 (Visual Studio 2017 15.9)
+## Xamarin.Android 9.1 (Visual Studio 2017 15.9)
 
 - 🛑  [MSBuild project SDK support](https://github.com/xamarin/xamarin-android/projects/5)
 - ✔️  OpenJDK Support
