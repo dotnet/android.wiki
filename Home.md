@@ -10,6 +10,12 @@ Xamarin.Android provides open-source bindings of the Android SDK for use with .N
 - [Submitting Bugs, Feature Requests, and Pull Requests](https://github.com/xamarin/xamarin-android/wiki/Submitting-Bugs,-Feature-Requests,-and-Pull-Requests#where-to-file-an-issue)
 - [How to Contribute Code](https://github.com/xamarin/xamarin-android/wiki/How-to-Contribute-Code)
 
+## Specifications
+
+We need more of these!
+
+- [D8 and R8 Integration](https://github.com/xamarin/xamarin-android/wiki/D8-and-R8-Integration)
+
 ## Getting Help
 
 - [Community Forums](https://forums.xamarin.com/categories/android)
