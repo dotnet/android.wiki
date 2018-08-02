@@ -129,8 +129,8 @@ There should really only be one switch to turn on here, because:
 
 Our reasonable defaults would be:
 - If `AndroidDexGenerator` is omitted, `dx` and `CompileToDalvik` should be used. Until D8/R8 integration is deemed stable and enabled by default.
-- If `AndroidDexGenerator` is `D8` and `AndroidEnableDesugar` is omitted, `AndroidEnableDesugar` should be enabled.
-- If `AndroidLinkTool` is omitted, we should use `r8` if `AndroidDexGenerator` is `d8` and `proguard` if `AndroidEnableProguard` is `true`
+- If `AndroidDexGenerator` is `d8` and `AndroidEnableDesugar` is omitted, `AndroidEnableDesugar` should be enabled.
+- If `AndroidLinkTool` is omitted and `AndroidEnableProguard` is `true`, we should use `r8` if `AndroidDexGenerator` is `d8` and `proguard` if `AndroidDexGenerator` is `dx`
 
 MSBuild properties default to something like:
 ```xml
@@ -148,7 +148,7 @@ If a user specifies a *weird* combination:
   - `AndroidDexGenerator` will get switched to `d8`
 - `AndroidEnableDesugar` is enabled when omitted if either `d8` or `r8` are used
 
-For new projects that want to use D8/R8 and `multidex`, it would make sense to specify:
+For new projects that want to use D8/R8, code shrinking, and `multidex`, it would make sense to specify:
 ```xml
 <Project>
     <PropertyGroup>
