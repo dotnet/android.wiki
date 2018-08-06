@@ -12,6 +12,10 @@ Tips & tricks
 - [Design Time Build System](https://github.com/xamarin/xamarin-android/wiki/Design-Time-Build-System)
 - [Test Cloud](https://github.com/xamarin/xamarin-android/wiki/Test-Cloud)
 
+Specifications
+=============
+- [D8 and R8 Integration](https://github.com/xamarin/xamarin-android/issues/2040)
+
 Release Notes
 =============
 - [Xamarin.Android 8.3.3.2 (Stable)](https://github.com/xamarin/xamarin-android/wiki/Xamarin.Android-8.3.3.2-(Visual-Studio-2017-15.7.3))
