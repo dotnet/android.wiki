@@ -1,0 +1,113 @@
+# Ideas for Improving Build Performance
+
+Xamarin.Android build times are a key pain point for developers.
+
+Parts of the build Xamarin.Android does not have control over:
+- `aapt` to process Android resources
+- `javac` to compile Java code to `*.class` files
+- `dx` (or soon `d8`)  to convert compiled Java code to Android dex
+  format
+
+But there are still quite a few places we *can* improve, so we should
+do that!
+
+# Measuring
+
+We are working on a CI setup. More info to come when that is available.
+
+The idea being:
+- On dedicated hardware benchmark builds on a few apps.
+- We generate some nice-looking graphs in PowerBI.
+- We can have a benchmark of where things stand across different
+  Visual Studio versions.
+- Eventually this could run for CI, PR builds, etc.
+
+@pjcollins is working on this. @jonathanpeppers to assist with getting
+additional data from MSBuild when we get there.
+
+Until then, we will continuing using our [Jenkins Plots]
+(https://jenkins.mono-project.com/view/Xamarin.Android/job/xamarin-android/plot/Build%20times/)
+and do a custom measurements locally.
+
+# Examples of "slow" MSBuild Tasks in Xamarin.Android
+
+Some of the well-known targets that take up time are:
+- [ConvertResourcesCases](https://github.com/xamarin/xamarin-android/blob/d373e31a6c7ca0132ab78d92fc4dfdd5a51be391/src/Xamarin.Android.Build.Tasks/Tasks/ConvertResourcesCases.cs)
+- [GenerateJavaStubs](https://github.com/xamarin/xamarin-android/blob/d373e31a6c7ca0132ab78d92fc4dfdd5a51be391/src/Xamarin.Android.Build.Tasks/Tasks/GenerateJavaStubs.cs)
+
+# Ideas
+
+## Aapt2
+
+We should investigate using a system-wide `Aapt2` cache on NuGet
+packages. This would speed up `<Aapt />` build times across projects.
+
+See the [Github
+issue](https://github.com/xamarin/xamarin-android/issues/2101) for
+details.
+
+## ConvertResourcesCases
+
+This task runs twice during the build:
+- Once before `<Aapt />` to fix casing
+- Once after `<GenerateJavaStubs />` to replace custom view package names
+
+1. The work in this task doesn't need to happen in both places. So we
+   should split this into two MSBuild tasks.
+
+2. The current task uses 2x sets of temp files. When refactoring we
+   should avoid this being needed.
+
+See the [Github issue](https://github.com/xamarin/xamarin-android/issues/2100)
+for more detail.
+
+## GenerateJavaStubs
+
+1. A list of assemblies is passed to
+   [JavaTypeScanner](https://github.com/xamarin/java.interop/blob/80b4f4eb578283a1eefa1f476474dccb15769e5b/src/Java.Interop.Tools.JavaCallableWrappers/Java.Interop.Tools.JavaCallableWrappers/JavaTypeScanner.cs#L30)
+   in Java.Interop. We should investigate if `Parallel.Foreach` would
+   help here.
+
+2. We should investigate if we can pass in *less* assemblies. For
+   example, we don't need to look at `netstandard`, PCLs, etc.
+
+## Mono.Cecil usage
+
+Many times throughout the build, we use
+[DirectoryAssemblyResolver](https://github.com/xamarin/java.interop/blob/master/src/Java.Interop.Tools.Cecil/Java.Interop.Tools.Cecil/DirectoryAssemblyResolver.cs)
+to traverse through all the resolved assemblies.
+
+1. We should do an experiment to be sure if we are using Mono.Cecil
+   most efficiently. If we are just finding assembly references, is
+   Mono.Cecil doing too much? Could a simpler approach find assembly
+   references, etc.?
+
+2. Can we cache a readonly, `InMemory` instance of
+   `DirectoryAssemblyResolver` with everything loaded up? So we don't
+   go find all the assemblies over and over.
+
+## StripEmbeddedLibraries
+
+Related to `Mono.Cecil` usage, the
+[StripEmbeddedLibraries](https://github.com/xamarin/xamarin-android/blob/d373e31a6c7ca0132ab78d92fc4dfdd5a51be391/src/Xamarin.Android.Build.Tasks/Tasks/StripEmbeddedLibraries.cs)
+task can take 1-2 seconds, and it mainly removes
+`__AndroidLibraryProjects__.zip` from assemblies.
+
+1. Can this work be moved to the linker? [Github issue](https://github.com/xamarin/xamarin-android/issues/1092)
+
+2. Should this work also be done for debug builds?
+
+When building a default Xamarin.Forms project template, I noticed
+there are ~9MB of support library assemblies! I suspect a reasonable
+portion of the size could be `AndroidResource` files (we should look).
+Stripping these files will slow down the build, but speed up
+deployment and assembly loading at runtime. The tradeoff could be
+worth it.
+
+Another thing to look into is Xamarin.Form's
+[XamlC](https://github.com/xamarin/Xamarin.Forms/blob/5eef663b39e4e4aca57bc65e4df0277742d895e6/Xamarin.Forms.Build.Tasks/XamlCTask.cs)
+MSBuild task. Xamarin.Forms apps using shared projects are
+considerably slower running `XamlC`, because they have to load the
+~9MB of support libraries. If we end up stripping the assemblies
+during debug builds, we should make sure `XamlC` can take advantage of
+this as well.
