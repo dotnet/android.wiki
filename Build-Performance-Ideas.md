@@ -117,5 +117,7 @@ this as well.
 
 Currently, `CreateMultiDexMainDexClassList` invokes proguard.bat to generate this class. If a user is also using Proguard, it seems we are calling into `proguard.bat` twice. This might be unavoidable and could potentially be improved with R8 support.
 
-`4>     2760 ms  CreateMultiDexMainDexClassList             1 calls`
-`4>     2866 ms  Proguard                                   1 calls`
+```
+4>     2760 ms  CreateMultiDexMainDexClassList             1 calls
+4>     2866 ms  Proguard                                   1 calls
+```
