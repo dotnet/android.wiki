@@ -25,8 +25,7 @@ The idea being:
 @pjcollins is working on this. @jonathanpeppers to assist with getting
 additional data from MSBuild when we get there.
 
-Until then, we will continuing using our [Jenkins Plots]
-(https://jenkins.mono-project.com/view/Xamarin.Android/job/xamarin-android/plot/Build%20times/)
+Until then, we will continuing using our [Jenkins Plots](https://jenkins.mono-project.com/view/Xamarin.Android/job/xamarin-android/plot/Build%20times/)
 and do a custom measurements locally.
 
 # Examples of "slow" MSBuild Tasks in Xamarin.Android
@@ -34,6 +33,8 @@ and do a custom measurements locally.
 Some of the well-known targets that take up time are:
 - [ConvertResourcesCases](https://github.com/xamarin/xamarin-android/blob/d373e31a6c7ca0132ab78d92fc4dfdd5a51be391/src/Xamarin.Android.Build.Tasks/Tasks/ConvertResourcesCases.cs)
 - [GenerateJavaStubs](https://github.com/xamarin/xamarin-android/blob/d373e31a6c7ca0132ab78d92fc4dfdd5a51be391/src/Xamarin.Android.Build.Tasks/Tasks/GenerateJavaStubs.cs)
+
+These are purely under our control, and we should improve them!
 
 # Ideas
 
