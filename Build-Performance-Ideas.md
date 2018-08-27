@@ -40,17 +40,17 @@ These are purely under our control, and we should improve them!
 
 * [PR 2105](https://github.com/xamarin/xamarin-android/pull/2105):
   Java.Interop is no longer a PCL.
-* [PR 2088](https://github.com/xamarin/xamarin-android/pull/2088)
+* [PR 2088](https://github.com/xamarin/xamarin-android/pull/2088):
   Fix incremental builds for Xamarin.Forms projects.
-* [PR 2093](https://github.com/xamarin/xamarin-android/pull/2093)
+* [PR 2093](https://github.com/xamarin/xamarin-android/pull/2093):
   Improve LINQ usage in `ConvertResourcesCases`
 
 # Landed in 15.9
 
-* [PR 1957](https://github.com/xamarin/xamarin-android/pull/1957)
+* [PR 1957](https://github.com/xamarin/xamarin-android/pull/1957):
   Design-time builds were causing *full* builds to "always build" and
   not building incrementally.
-* [PR 1938](https://github.com/xamarin/xamarin-android/pull/1938)
+* [PR 1938](https://github.com/xamarin/xamarin-android/pull/1938):
   `ResolveSdks` caches the output of `java -version` and `javac -version`
   in memory, speeding up builds with multiple Xamarin.Android projects.
 
