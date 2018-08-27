@@ -1,5 +1,3 @@
-# Ideas for Improving Build Performance
-
 Xamarin.Android build times are a key pain point for developers.
 
 Parts of the build Xamarin.Android does not have control over:
