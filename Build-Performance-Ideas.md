@@ -26,7 +26,7 @@ The idea being:
 additional data from MSBuild when we get there.
 
 Until then, we will continuing using our [Jenkins Plots](https://jenkins.mono-project.com/view/Xamarin.Android/job/xamarin-android/plot/Build%20times/)
-and do a custom measurements locally.
+and do custom measurements locally.
 
 # Examples of "slow" MSBuild Tasks in Xamarin.Android
 
