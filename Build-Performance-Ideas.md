@@ -36,6 +36,26 @@ Some of the well-known targets that take up time are:
 
 These are purely under our control, and we should improve them!
 
+# Improvements in progress
+
+* [PR 2105](https://github.com/xamarin/xamarin-android/pull/2105):
+  Java.Interop is no longer a PCL.
+* [PR 2088](https://github.com/xamarin/xamarin-android/pull/2088)
+  Fix incremental builds for Xamarin.Forms projects.
+* [PR 2093](https://github.com/xamarin/xamarin-android/pull/2093)
+  Improve LINQ usage in `ConvertResourcesCases`
+
+# Landed in 15.9
+
+* [PR 1957](https://github.com/xamarin/xamarin-android/pull/1957)
+  Design-time builds were causing *full* builds to "always build" and
+  not building incrementally.
+* [PR 1938](https://github.com/xamarin/xamarin-android/pull/1938)
+  `ResolveSdks` caches the output of `java -version` and `javac -version`
+  in memory, speeding up builds with multiple Xamarin.Android projects.
+
+[Release Notes for Xamarin.Android 9.1](https://developer.xamarin.com/releases/android/xamarin.android_9/xamarin.android_9.1/)
+
 # Ideas
 
 ## Aapt2
