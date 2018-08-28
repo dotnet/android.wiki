@@ -54,7 +54,7 @@ These are purely under our control, and we should improve them!
 
 [Release Notes for Xamarin.Android 9.1](https://developer.xamarin.com/releases/android/xamarin.android_9/xamarin.android_9.1/)
 
-# Ideas
+# Ideas for Future Releases
 
 ## Aapt2
 
