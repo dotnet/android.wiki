@@ -139,3 +139,8 @@ Currently, `CreateMultiDexMainDexClassList` invokes proguard.bat to generate thi
 4>     2760 ms  CreateMultiDexMainDexClassList             1 calls
 4>     2866 ms  Proguard                                   1 calls
 ```
+
+## General Ideas
+
+* Are there any MSBuild tasks that can run in the background? So other tasks can run in parallel while the work is done?
+* One to mention is `GetPrimaryCpuAbi`, which is in the proprietary source of Xamarin.Android.
