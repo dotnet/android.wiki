@@ -67,6 +67,8 @@ See the [Github
 issue](https://github.com/xamarin/xamarin-android/issues/2101) for
 details.
 
+There is a general perf issue, posted [here](https://github.com/xamarin/xamarin-android/issues/2121).
+
 ## ConvertResourcesCases
 
 This task runs twice during the build:
