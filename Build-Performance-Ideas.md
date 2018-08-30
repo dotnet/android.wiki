@@ -151,3 +151,29 @@ Currently, `CreateMultiDexMainDexClassList` invokes proguard.bat to generate thi
 
 * Are there any MSBuild tasks that can run in the background? So other tasks can run in parallel while the work is done?
 * One to mention is `GetPrimaryCpuAbi`, which is in the proprietary source of Xamarin.Android.
+
+## Embrace Reference Assemblies
+
+MSBuild and Roslyn support generating [reference assemblies](https://github.com/dotnet/roslyn/blob/master/docs/features/refout.md) by setting the `$(ProduceReferenceAssembly)` MSBuild property to True.
+
+Why do we care?  What's this mean?
+
+Assume you have a solution with two projects.  Project `Referenced.csproj` has no further references.  Project `Referencer.csproj` has a `@(ProjectReference)` to `Referenced.csproj`.
+
+The developer makes a change to something within `Referenced.csproj`.
+
+Question: Does `Referencer.csproj` need to be rebuilt?
+
+In the "original" MSBuild world -- the world that Xamarin.Android still lives in -- the answer is *yes*, `Referencer.csproj` *must **always*** be rebuilt, because the change to `Referenced.csproj` *may* contain an API breaking change which would prevent `Referencer.csproj` from building.
+
+In the new `$(ProduceReferenceAssembly)=True` world order, the answer is instead ***maybe***: `Referencer.csproj` *only* needs to be built if the reference assembly produced as part of the `Referenced.csproj` build is updated, which in turn only happens when the *public* API changes.  Meaning if a change *doesn't* alter the public API -- adding comments, fixing a method implementation, adding `private`/`internal` members, etc. -- then `Referencer.csproj` need not be rebuilt *at all*.
+
+In more concrete terms, assume you have a Xamarin.Forms solution containing a Xamarin.Forms PCL project and a referencing Android App project.  *Currently*, whenever the PCL project is changed, the App project must *always* be rebuilt.  In a `$(ProduceReferenceAssembly)=True` order, the App project would need to be rebuilt *less often*.
+
+So let's just export `$(ProduceReferenceAssembly)=True`!  What's holding us back?
+
+The problem is that our current build model is that a `.csproj` has *only **one** output*: the assembly.  The assembly contains *everything* useful: native libraries (embedded `.zip` resource), Android Resources (embedded `.zip` resource), environment files, etc.  This means that a reference assembly would be *unusable*: everything requires that the assembly be a *full* assembly, not some stubbed out reference assembly.  Updates to Android Resources would thus be ignored, etc.
+
+Thus, to support `$(ProduceReferenceAssembly)=True`, we need to change our build system's view of `.csproj` files.  They can no longer "just" produce a `.dll`.  Instead, they need to produce *lots* of things: native libraries, Android resources, etc.
+
+*Then* we can update our build system to use reference assemblies for compilation, and go "around" the reference assemblies to pull in referenced assets, as needed.
