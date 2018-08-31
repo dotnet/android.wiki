@@ -42,8 +42,10 @@ These are purely under our control, and we should improve them!
   Fix incremental builds for Xamarin.Forms projects.
 * [PR 2093](https://github.com/xamarin/xamarin-android/pull/2093):
   Improve LINQ usage in `ConvertResourcesCases`
-* [PR 365](https://github.com/xamarin/java.interop/pull/365)
+* [PR 365](https://github.com/xamarin/java.interop/pull/365):
   `JavaTypeScanner` in java.interop can use `Parallel.ForEach`
+* [PR 2128](https://github.com/xamarin/xamarin-android/pull/2128):
+  `_CopyIntermediateAssemblies` improvements
 
 # Landed in 15.9
 
