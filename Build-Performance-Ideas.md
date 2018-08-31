@@ -51,7 +51,7 @@ These are purely under our control, and we should improve them!
 * [PR 2131](https://github.com/xamarin/xamarin-android/pull/2131):
   Remove unnecessary MSBuild target, simplify inputs to `_CompileToDalvik` 
 * [PR 2132](https://github.com/xamarin/xamarin-android/pull/2132):
-  The `_BuildLibraryImportsCache` was *always* running
+  The `_BuildLibraryImportsCache` target was *always* running
 
 # Landed in 15.9
 
@@ -65,6 +65,23 @@ These are purely under our control, and we should improve them!
 [Release Notes for Xamarin.Android 9.1](https://developer.xamarin.com/releases/android/xamarin.android_9/xamarin.android_9.1/)
 
 # Ideas for Future Releases
+
+## New D8/R8 Android Dex Compilers
+
+Java compilation steps in all Android apps do the following:
+1. `javac` compiles to `*.class` files
+2. `*.class` files go to a single `*.jar` (or in Xamarin.Android's case `classes.zip`)
+3. `dx.jar` converts compiled Java bytecode to Android "dex" format
+
+Google has released a new tool to handle step No. 3, [d8](https://android-developers.googleblog.com/2017/08/next-generation-dex-compiler-now-in.html).
+
+It should give us the following benefits:
+- `d8` should have some minor performance improvements over `dx`
+- `r8` (you could think of as an extension of `d8`) can perform code shrinking and dexing at the same time.
+  This gives apps that currently use `ProGuard` a performance boost.
+- Google will likely drop support for `dx` at some point in the future.
+
+We have a spec for supporting `d8`/`r8` in Xamarin.Android [here](https://github.com/xamarin/xamarin-android/issues/2040).
 
 ## Aapt2
 
