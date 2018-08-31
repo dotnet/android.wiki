@@ -48,7 +48,7 @@ These are purely under our control, and we should improve them!
   `_CopyIntermediateAssemblies` improvements
 * [PR 2130](https://github.com/xamarin/xamarin-android/pull/2130):
   Move inline C# MSBuild task to a compiled assembly
-* [PR 2131](https://github.com/xamarin/xamarin-android/pull/2131)
+* [PR 2131](https://github.com/xamarin/xamarin-android/pull/2131):
   Remove unnecessary MSBuild target, simplify inputs to `_CompileToDalvik` 
 
 # Landed in 15.9
