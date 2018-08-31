@@ -46,6 +46,8 @@ These are purely under our control, and we should improve them!
   `JavaTypeScanner` in java.interop can use `Parallel.ForEach`
 * [PR 2128](https://github.com/xamarin/xamarin-android/pull/2128):
   `_CopyIntermediateAssemblies` improvements
+* [PR 2130](https://github.com/xamarin/xamarin-android/pull/2130):
+  Move inline C# MSBuild task to a compiled assembly
 
 # Landed in 15.9
 
