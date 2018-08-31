@@ -50,6 +50,8 @@ These are purely under our control, and we should improve them!
   Move inline C# MSBuild task to a compiled assembly
 * [PR 2131](https://github.com/xamarin/xamarin-android/pull/2131):
   Remove unnecessary MSBuild target, simplify inputs to `_CompileToDalvik` 
+* [PR 2132](https://github.com/xamarin/xamarin-android/pull/2132):
+  The `_BuildLibraryImportsCache` was *always* running
 
 # Landed in 15.9
 
