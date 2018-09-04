@@ -42,8 +42,6 @@ These are purely under our control, and we should improve them!
   Fix incremental builds for Xamarin.Forms projects.
 * [PR 2093](https://github.com/xamarin/xamarin-android/pull/2093):
   Improve LINQ usage in `ConvertResourcesCases`
-* [PR 365](https://github.com/xamarin/java.interop/pull/365):
-  `JavaTypeScanner` in java.interop can use `Parallel.ForEach`
 * [PR 2128](https://github.com/xamarin/xamarin-android/pull/2128):
   `_CopyIntermediateAssemblies` improvements
 * [PR 2130](https://github.com/xamarin/xamarin-android/pull/2130):
@@ -111,17 +109,20 @@ for more detail.
 
 ## GenerateJavaStubs
 
-1. A list of assemblies is passed to
+1. ~A list of assemblies is passed to
    [JavaTypeScanner](https://github.com/xamarin/java.interop/blob/80b4f4eb578283a1eefa1f476474dccb15769e5b/src/Java.Interop.Tools.JavaCallableWrappers/Java.Interop.Tools.JavaCallableWrappers/JavaTypeScanner.cs#L30)
    in Java.Interop. We should investigate if `Parallel.ForEach` would
-   help here.
+   help here.~
 
-[PR 365 here](https://github.com/xamarin/java.interop/pull/365)
+~[PR 365 here](https://github.com/xamarin/java.interop/pull/365)~
 
-2. We should investigate if we can pass in *less* assemblies. For
-   example, we don't need to look at `netstandard`, PCLs, etc.
+_It turns out it is not possible to implement this with Mono.Cecil not
+being thread-safe. See discussion [here](https://github.com/xamarin/java.interop/pull/365#pullrequestreview-152080665)._
 
-_NOTE: after investigation, I determined most all of these assemblies were
+2. ~We should investigate if we can pass in *less* assemblies. For
+   example, we don't need to look at `netstandard`, PCLs, etc.~
+
+_After investigation, I determined most all of these assemblies were
 TargetFrameworkIdentifier=MonoAndroid anyway. No. 2 did not appear to help any._
 
 ## Mono.Cecil usage
