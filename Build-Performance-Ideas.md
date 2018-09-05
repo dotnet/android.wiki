@@ -50,6 +50,7 @@ These are purely under our control, and we should improve them!
 * [PR 1938](https://github.com/xamarin/xamarin-android/pull/1938):
   `ResolveSdks` caches the output of `java -version` and `javac -version`
   in memory, speeding up builds with multiple Xamarin.Android projects.
+
 15.9 P3 (future):
 * [PR 2088](https://github.com/xamarin/xamarin-android/pull/2088):
   Fix incremental builds for Xamarin.Forms projects.
