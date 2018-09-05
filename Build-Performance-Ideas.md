@@ -38,12 +38,23 @@ These are purely under our control, and we should improve them!
 
 * [PR 2105](https://github.com/xamarin/xamarin-android/pull/2105):
   Java.Interop is no longer a PCL.
+* [PR 2128](https://github.com/xamarin/xamarin-android/pull/2128):
+  `_CopyIntermediateAssemblies` improvements
+
+# Improvements Released
+
+15.9 P1/P2:
+* [PR 1957](https://github.com/xamarin/xamarin-android/pull/1957):
+  Design-time builds were causing *full* builds to "always build" and
+  not building incrementally.
+* [PR 1938](https://github.com/xamarin/xamarin-android/pull/1938):
+  `ResolveSdks` caches the output of `java -version` and `javac -version`
+  in memory, speeding up builds with multiple Xamarin.Android projects.
+15.9 P3 (future):
 * [PR 2088](https://github.com/xamarin/xamarin-android/pull/2088):
   Fix incremental builds for Xamarin.Forms projects.
 * [PR 2093](https://github.com/xamarin/xamarin-android/pull/2093):
   Improve LINQ usage in `ConvertResourcesCases`
-* [PR 2128](https://github.com/xamarin/xamarin-android/pull/2128):
-  `_CopyIntermediateAssemblies` improvements
 * [PR 2130](https://github.com/xamarin/xamarin-android/pull/2130):
   Move inline C# MSBuild task to a compiled assembly
 * [PR 2131](https://github.com/xamarin/xamarin-android/pull/2131):
@@ -52,15 +63,6 @@ These are purely under our control, and we should improve them!
   The `_BuildLibraryImportsCache` target was *always* running
 * [PR 2140](https://github.com/xamarin/xamarin-android/pull/2140)
   Leave `classes.zip` uncompressed, to speed up `javac` and `dx`
-
-# Landed in 15.9
-
-* [PR 1957](https://github.com/xamarin/xamarin-android/pull/1957):
-  Design-time builds were causing *full* builds to "always build" and
-  not building incrementally.
-* [PR 1938](https://github.com/xamarin/xamarin-android/pull/1938):
-  `ResolveSdks` caches the output of `java -version` and `javac -version`
-  in memory, speeding up builds with multiple Xamarin.Android projects.
 
 [Release Notes for Xamarin.Android 9.1](https://developer.xamarin.com/releases/android/xamarin.android_9/xamarin.android_9.1/)
 
