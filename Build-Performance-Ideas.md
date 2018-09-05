@@ -34,7 +34,7 @@ Some of the well-known targets that take up time are:
 
 These are purely under our control, and we should improve them!
 
-# Improvements in progress
+# Improvements In Progress
 
 * [PR 2105](https://github.com/xamarin/xamarin-android/pull/2105):
   Java.Interop is no longer a PCL.
