@@ -50,6 +50,8 @@ These are purely under our control, and we should improve them!
   Remove unnecessary MSBuild target, simplify inputs to `_CompileToDalvik` 
 * [PR 2132](https://github.com/xamarin/xamarin-android/pull/2132):
   The `_BuildLibraryImportsCache` target was *always* running
+* [PR 2140](https://github.com/xamarin/xamarin-android/pull/2140)
+  Leave `classes.zip` uncompressed, to speed up `javac` and `dx`
 
 # Landed in 15.9
 
