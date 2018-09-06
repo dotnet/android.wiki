@@ -9,7 +9,25 @@ Parts of the build Xamarin.Android does not have control over:
 But there are still quite a few places we *can* improve, so we should
 do that!
 
-# Measuring
+# Where are we today?
+
+I used a fork of the SmartHotel360 sample app, with a quick powershell script to build [here](https://github.com/jonathanpeppers/SmartHotel360-mobile-desktop-apps/compare/master...jonathanpeppers:msbuild-timing).
+
+Here are the results of Visual Studio 15.8.2 on my machine:
+
+| Build        | Time     | Logs                              |
+| ---          | ---      | ---                               |
+| First build  | 1:27.765 | [binlog](logs/first-15.8.binlog)  |
+| Second build | 0:28.311 | [binlog](logs/second-15.8.binlog) |
+| Third build  | 0:35.838 | [binlog](logs/third-15.8.binlog)  |
+
+_TODO: we will soon have a Xamarin.Android build of what will be in 15.9 P3, and I will add numbers for comparison here_
+
+* First build: similates a build after an initial checkout, after nuget restore.
+* Second build: a build with no changes
+* Third build: modify a XAML file, build
+
+# In-Depth Measurements
 
 We are working on a CI setup. More info to come when that is available.
 
