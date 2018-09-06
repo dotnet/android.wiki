@@ -15,17 +15,17 @@ I used a fork of the SmartHotel360 sample app, with a quick powershell script to
 
 Here are the results of Visual Studio 15.8.2 on my machine:
 
-| Build                     | Time     | Logs                                      |
-| ---                       | ---      | ---                                       |
-| First build (fresh)       | 01:24.93 | [binlog](logs/first-build-15.8.binlog)    |
-| First package             | 00:28.81 | [binlog](logs/first-package-15.8.binlog)  |
-| First install             | 00:34.09 | [binlog](logs/first-install-15.8.binlog)  |
-| Second build (no changes) | 00:22.20 | [binlog](logs/second-build-15.8.binlog)   |
-| Second package            | 00:28.70 | [binlog](logs/second-package-15.8.binlog) |
-| Second install            | 00:34.27 | [binlog](logs/second-install-15.8.binlog) |
-| Third build (change XAML) | 00:34.45 | [binlog](logs/third-build-15.8.binlog)    |
-| Third package             | 00:33.12 | [binlog](logs/third-package-15.8.binlog)  |
-| Third install             | 00:40.62 | [binlog](logs/third-install-15.8.binlog)  |
+| Build                     | Time     | Logs                                                    |
+| ---                       | ---      | ---                                                     |
+| First build (fresh)       | 01:24.93 | [binlog](logs/smarthotel360/first-build-15.8.binlog)    |
+| First package             | 00:28.81 | [binlog](logs/smarthotel360/first-package-15.8.binlog)  |
+| First install             | 00:34.09 | [binlog](logs/smarthotel360/first-install-15.8.binlog)  |
+| Second build (no changes) | 00:22.20 | [binlog](logs/smarthotel360/second-build-15.8.binlog)   |
+| Second package            | 00:28.70 | [binlog](logs/smarthotel360/second-package-15.8.binlog) |
+| Second install            | 00:34.27 | [binlog](logs/smarthotel360/second-install-15.8.binlog) |
+| Third build (change XAML) | 00:34.45 | [binlog](logs/smarthotel360/third-build-15.8.binlog)    |
+| Third package             | 00:33.12 | [binlog](logs/smarthotel360/third-package-15.8.binlog)  |
+| Third install             | 00:40.62 | [binlog](logs/smarthotel360/third-install-15.8.binlog)  |
 
 _TODO: we will soon have a Xamarin.Android build of what will be in 15.9 P3, and I will add numbers for comparison here_
 
@@ -40,6 +40,22 @@ Targets:
 * Install: the `/t:Install` target
 
 _NOTE: `Install` depends on `SignAndroidPackage`, and `SignAndroidPackage` depends on `Build`. If some of Xamarin.Android's targets are "running always" that time will be present in all three top-level targets. A developer could commonly hit Ctrl+B (build) and then later hit F5 (play button), so they will experience this._
+
+"Hello World", a second example:
+
+| Build                     | Time     | Logs                                                 |
+| ---                       | ---      | ---                                                  |
+| First build (fresh)       | 00:36.06 | [binlog](logs/helloworld/first-build-15.8.binlog)    |
+| First package             | 00:05.29 | [binlog](logs/helloworld/first-package-15.8.binlog)  |
+| First install             | 00:04.40 | [binlog](logs/helloworld/first-install-15.8.binlog)  |
+| Second build (no changes) | 00:02.20 | [binlog](logs/helloworld/second-build-15.8.binlog)   |
+| Second package            | 00:02.17 | [binlog](logs/helloworld/second-package-15.8.binlog) |
+| Second install            | 00:02.20 | [binlog](logs/helloworld/second-install-15.8.binlog) |
+| Third build (change AXML) | 00:07.37 | [binlog](logs/helloworld/third-build-15.8.binlog)    |
+| Third package             | 00:07.35 | [binlog](logs/helloworld/third-package-15.8.binlog)  |
+| Third install             | 00:07.02 | [binlog](logs/helloworld/third-install-15.8.binlog)  |
+
+Source code for this found [here](https://github.com/jonathanpeppers/HelloWorld). The only difference being I changed an Android XML file instead of a XAML file.
 
 # In-Depth Measurements
 
