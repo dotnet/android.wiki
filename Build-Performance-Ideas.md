@@ -44,7 +44,7 @@ These are purely under our control, and we should improve them!
   Split up the work in `ConvertResourcesCases`, so some can be skipped
 * [PR 2150](https://github.com/xamarin/xamarin-android/pull/2150):
   More cleanup in `ConvertResourcesCases`
-* [PR 2148](https://github.com/xamarin/xamarin-android/pull/2148)
+* [PR 2148](https://github.com/xamarin/xamarin-android/pull/2148):
   Improve Mono.Cecil usage in `BuildApk` task
 
 # Improvements Released
