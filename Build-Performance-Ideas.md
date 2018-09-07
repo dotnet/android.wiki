@@ -57,6 +57,34 @@ _NOTE: `Install` depends on `SignAndroidPackage`, and `SignAndroidPackage` depen
 
 Source code for this found [here](https://github.com/jonathanpeppers/HelloWorld). The only difference being I changed an Android XML file instead of a XAML file.
 
+# What can developers do today?
+
+The SmartHotel360 app was using Xamarin.Forms 2.5.x and Xamarin.Build.Download 0.4.7.
+
+We have MSBuild improvements in both of these packages. After the [changes here](https://github.com/jonathanpeppers/SmartHotel360-mobile-desktop-apps/commit/fa0f0b9b7103d8e5756f888c62e3df9cd71e6f60), I saw drastic improvements to incremental build times:
+
+| Build                     | Time     | Logs                                                          |
+| ---                       | ---      | ---                                                           |
+| First build (fresh)       | 01:11.05 | [binlog](logs/smarthotel360-nuget/first-build-15.8.binlog)    |
+| First package             | 00:10.47 | [binlog](logs/smarthotel360-nuget/first-package-15.8.binlog)  |
+| First install             | 00:15.64 | [binlog](logs/smarthotel360-nuget/first-install-15.8.binlog)  |
+| Second build (no changes) | 00:03.41 | [binlog](logs/smarthotel360-nuget/second-build-15.8.binlog)   |
+| Second package            | 00:03.42 | [binlog](logs/smarthotel360-nuget/second-package-15.8.binlog) |
+| Second install            | 00:03.42 | [binlog](logs/smarthotel360-nuget/second-install-15.8.binlog) |
+| Third build (change XAML) | 00:11.05 | [binlog](logs/smarthotel360-nuget/third-build-15.8.binlog)    |
+| Third package             | 00:07.91 | [binlog](logs/smarthotel360-nuget/third-package-15.8.binlog)  |
+| Third install             | 00:08.29 | [binlog](logs/smarthotel360-nuget/third-install-15.8.binlog)  |
+
+Changes that made this possible:
+* [Xamarin.Forms PR #2230](https://github.com/xamarin/Xamarin.Forms/pull/2230):
+  XamlC builds incrementally
+* [Xamarin.Forms PR #2755](https://github.com/xamarin/Xamarin.Forms/pull/2755)
+  XamlG builds incrementally
+* [Xamarin.Build.Download commit fe5b0aeba](https://github.com/xamarin/XamarinComponents/commit/fe5b0aeba5f68cb36ea88481adc297f171b3c5dc#diff-332b748ec103017f77d412b153b7937c)
+  Added stamp files to `FileWrites`, otherwise caused targets to always re-run
+
+Update your NuGet packages!
+
 # In-Depth Measurements
 
 We are working on a CI setup. More info to come when that is available.
