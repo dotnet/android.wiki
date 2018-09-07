@@ -80,6 +80,10 @@ Changes that made this possible:
   XamlC builds incrementally
 * [Xamarin.Forms PR #2755](https://github.com/xamarin/Xamarin.Forms/pull/2755):
   XamlG builds incrementally
+* General XamlC perf improvements in Xamarin.Forms:
+[PR #1875](https://github.com/xamarin/Xamarin.Forms/pull/1875), 
+[PR #1899](https://github.com/xamarin/Xamarin.Forms/pull/1899), 
+[PR #2025](https://github.com/xamarin/Xamarin.Forms/pull/2025)
 * [Xamarin.Build.Download commit fe5b0aeba](https://github.com/xamarin/XamarinComponents/commit/fe5b0aeba5f68cb36ea88481adc297f171b3c5dc#diff-332b748ec103017f77d412b153b7937c):
   Added stamp files to `FileWrites`, otherwise caused targets to always re-run
 
