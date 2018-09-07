@@ -63,17 +63,17 @@ The SmartHotel360 app was using Xamarin.Forms 2.5.x and Xamarin.Build.Download 0
 
 We have MSBuild improvements in both of these packages. After the [changes here](https://github.com/jonathanpeppers/SmartHotel360-mobile-desktop-apps/commit/fa0f0b9b7103d8e5756f888c62e3df9cd71e6f60), I saw drastic improvements to incremental build times:
 
-| Build                     | Time     | Logs                                                          |
-| ---                       | ---      | ---                                                           |
-| First build (fresh)       | 01:11.05 | [binlog](logs/smarthotel360-nuget/first-build-15.8.binlog)    |
-| First package             | 00:10.47 | [binlog](logs/smarthotel360-nuget/first-package-15.8.binlog)  |
-| First install             | 00:15.64 | [binlog](logs/smarthotel360-nuget/first-install-15.8.binlog)  |
-| Second build (no changes) | 00:03.41 | [binlog](logs/smarthotel360-nuget/second-build-15.8.binlog)   |
-| Second package            | 00:03.42 | [binlog](logs/smarthotel360-nuget/second-package-15.8.binlog) |
-| Second install            | 00:03.42 | [binlog](logs/smarthotel360-nuget/second-install-15.8.binlog) |
-| Third build (change XAML) | 00:11.05 | [binlog](logs/smarthotel360-nuget/third-build-15.8.binlog)    |
-| Third package             | 00:07.91 | [binlog](logs/smarthotel360-nuget/third-package-15.8.binlog)  |
-| Third install             | 00:08.29 | [binlog](logs/smarthotel360-nuget/third-install-15.8.binlog)  |
+| Build                     | Before   | After    | Logs (After)                                                  |
+| ---                       | ---      | ---      | ---                                                           |
+| First build (fresh)       | 01:24.93 | 01:11.05 | [binlog](logs/smarthotel360-nuget/first-build-15.8.binlog)    |
+| First package             | 00:28.81 | 00:10.47 | [binlog](logs/smarthotel360-nuget/first-package-15.8.binlog)  |
+| First install             | 00:34.09 | 00:15.64 | [binlog](logs/smarthotel360-nuget/first-install-15.8.binlog)  |
+| Second build (no changes) | 00:22.20 | 00:03.41 | [binlog](logs/smarthotel360-nuget/second-build-15.8.binlog)   |
+| Second package            | 00:28.70 | 00:03.42 | [binlog](logs/smarthotel360-nuget/second-package-15.8.binlog) |
+| Second install            | 00:34.27 | 00:03.42 | [binlog](logs/smarthotel360-nuget/second-install-15.8.binlog) |
+| Third build (change XAML) | 00:34.45 | 00:11.05 | [binlog](logs/smarthotel360-nuget/third-build-15.8.binlog)    |
+| Third package             | 00:33.12 | 00:07.91 | [binlog](logs/smarthotel360-nuget/third-package-15.8.binlog)  |
+| Third install             | 00:40.62 | 00:08.29 | [binlog](logs/smarthotel360-nuget/third-install-15.8.binlog)  |
 
 Changes that made this possible:
 * [Xamarin.Forms PR #2230](https://github.com/xamarin/Xamarin.Forms/pull/2230):
