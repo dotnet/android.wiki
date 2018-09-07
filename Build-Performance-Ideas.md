@@ -41,7 +41,7 @@ Targets:
 
 _NOTE: `Install` depends on `SignAndroidPackage`, and `SignAndroidPackage` depends on `Build`. If some of Xamarin.Android's targets are "running always" that time will be present in all three top-level targets. A developer could commonly hit Ctrl+B (build) and then later hit F5 (play button), so they will experience this._
 
-"Hello World", a second example:
+"Hello World" Xamarin.Android app (not Xamarin.Forms), a second example:
 
 | Build                     | Time     | Logs                                                 |
 | ---                       | ---      | ---                                                  |
