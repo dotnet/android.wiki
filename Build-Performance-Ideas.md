@@ -78,9 +78,9 @@ We have MSBuild improvements in both of these packages. After the [changes here]
 Changes that made this possible:
 * [Xamarin.Forms PR #2230](https://github.com/xamarin/Xamarin.Forms/pull/2230):
   XamlC builds incrementally
-* [Xamarin.Forms PR #2755](https://github.com/xamarin/Xamarin.Forms/pull/2755)
+* [Xamarin.Forms PR #2755](https://github.com/xamarin/Xamarin.Forms/pull/2755):
   XamlG builds incrementally
-* [Xamarin.Build.Download commit fe5b0aeba](https://github.com/xamarin/XamarinComponents/commit/fe5b0aeba5f68cb36ea88481adc297f171b3c5dc#diff-332b748ec103017f77d412b153b7937c)
+* [Xamarin.Build.Download commit fe5b0aeba](https://github.com/xamarin/XamarinComponents/commit/fe5b0aeba5f68cb36ea88481adc297f171b3c5dc#diff-332b748ec103017f77d412b153b7937c):
   Added stamp files to `FileWrites`, otherwise caused targets to always re-run
 
 Update your NuGet packages!
