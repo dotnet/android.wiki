@@ -126,6 +126,8 @@ These are purely under our control, and we should improve them!
   More cleanup in `ConvertResourcesCases`
 * [PR 2148](https://github.com/xamarin/xamarin-android/pull/2148):
   Improve Mono.Cecil usage in `BuildApk` task
+* [PR 2162](https://github.com/xamarin/xamarin-android/pull/2162):
+  Consolidate `StripEmbeddedLibraries` task with the linker, helps release builds
 
 # Improvements Released
 
@@ -239,6 +241,8 @@ task can take 1-2 seconds, and it mainly removes
 `__AndroidLibraryProjects__.zip` from assemblies.
 
 1. Can this work be moved to the linker? [Github issue](https://github.com/xamarin/xamarin-android/issues/1092)
+
+[PR 2162](https://github.com/xamarin/xamarin-android/pull/2162)
 
 2. Should this work also be done for debug builds?
 
