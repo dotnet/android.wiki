@@ -300,3 +300,7 @@ The problem is that our current build model is that a `.csproj` has *only **one*
 Thus, to support `$(ProduceReferenceAssembly)=True`, we need to change our build system's view of `.csproj` files.  They can no longer "just" produce a `.dll`.  Instead, they need to produce *lots* of things: native libraries, Android resources, etc.
 
 *Then* we can update our build system to use reference assemblies for compilation, and go "around" the reference assemblies to pull in referenced assets, as needed.
+
+# Silly Ideas:
+
+Should we move the linker to a separate process?
