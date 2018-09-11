@@ -128,6 +128,8 @@ These are purely under our control, and we should improve them!
   Improve Mono.Cecil usage in `BuildApk` task
 * [PR 2162](https://github.com/xamarin/xamarin-android/pull/2162):
   Consolidate `StripEmbeddedLibraries` task with the linker, helps release builds
+* [PR 2174](https://github.com/xamarin/xamarin-android/pull/2174):
+  Merge the `CheckTargetFrameworks` task into `ResolveAssemblies`
 
 # Improvements Released
 
