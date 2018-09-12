@@ -272,10 +272,54 @@ Currently, `CreateMultiDexMainDexClassList` invokes proguard.bat to generate thi
 4>     2866 ms  Proguard                                   1 calls
 ```
 
+## ResolveLibraryProjectImports and GetAdditionalResourcesFromAssemblies
+
+The `ResolveLibraryProjectImports` MSBuild task runs before `Compile`,
+and its main job is to extract `__AndroidLibraryProjects__.zip` for
+all referenced assemblies.
+
+`GetAdditionalResourcesFromAssemblies` runs after
+`ResolveLibraryProjectImports`, and mostly provides functionality for
+downloading files for older versions of the support libraries (24.x
+and older). Newer versions of the support library use
+Xamarin.Build.Download in its place.
+
+Both of these MSBuild tasks uses Mono.Cecil to open every assembly.
+
+Some thoughts to speed things up:
+- Could we run a task at the beginning of the build, in which its main
+  job is to look at incoming assemblies and "classify" them with
+  existing metadata?
+- Could these tasks be skipped entirely in some cases?
+
+Classifications for each assembly such as:
+- Does the assembly need `GetAdditionalResourcesFromAssemblies`?
+- Does the assembly need `ResolveLibraryProjectImports`?
+- Does the assembly have native libraries? (To be used in `BuildApks`)
+
+## BuildApks
+
+This MSBuild task's main job is to create the final APK file.
+
+One of the parts that could use improvement, is that `BuildApk` uses
+Mono.Cecil to look at every referenced assembly and copy native
+libraries (so files) directory from `EmbeddedResource` to the APK
+file.
+
+Some ideas:
+- Could this happen in an earlier task?
+- Could we extract these files to disk so this work can be done
+  incrementally?
+
+The goal here would be that we shouldn't need to look at every
+assembly each time an APK is built, but only during the first build.
+
 ## General Ideas
 
-* Are there any MSBuild tasks that can run in the background? So other tasks can run in parallel while the work is done?
-* One to mention is `GetPrimaryCpuAbi`, which is in the proprietary source of Xamarin.Android.
+* Are there any MSBuild tasks that can run in the background? So other
+  tasks can run in parallel while the work is done?
+* One to mention is `GetPrimaryCpuAbi`, which is in the proprietary
+  source of Xamarin.Android.
 
 ## Embrace Reference Assemblies
 
