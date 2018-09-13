@@ -187,20 +187,20 @@ details.
 
 There is a general perf issue, posted [here](https://github.com/xamarin/xamarin-android/issues/2121).
 
-## ConvertResourcesCases
+## ~ConvertResourcesCases~ [DONE]
 
-This task runs twice during the build:
-- Once before `<Aapt />` to fix casing
-- Once after `<GenerateJavaStubs />` to replace custom view package names
+~This task runs twice during the build:~
+- ~Once before `<Aapt />` to fix casing~
+- ~Once after `<GenerateJavaStubs />` to replace custom view package names~
 
-1. The work in this task doesn't need to happen in both places. So we
-   should split this into two MSBuild tasks.
+1. ~The work in this task doesn't need to happen in both places. So we
+   should split this into two MSBuild tasks.~
 
-2. The current task uses 2x sets of temp files. When refactoring we
-   should avoid this being needed.
+2. ~The current task uses 2x sets of temp files. When refactoring we
+   should avoid this being needed.~
 
-See the [Github issue](https://github.com/xamarin/xamarin-android/issues/2100)
-for more detail.
+~See the [Github issue](https://github.com/xamarin/xamarin-android/issues/2100)
+for more detail.~
 
 ## GenerateJavaStubs
 
