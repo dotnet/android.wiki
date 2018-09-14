@@ -116,8 +116,6 @@ These are purely under our control, and we should improve them!
 
 # Improvements In Progress
 
-* [PR 2105](https://github.com/xamarin/xamarin-android/pull/2105):
-  Java.Interop is no longer a PCL.
 * [PR 2128](https://github.com/xamarin/xamarin-android/pull/2128):
   `_CopyIntermediateAssemblies` improvements
 * [PR 2129](https://github.com/xamarin/xamarin-android/pull/2129):
@@ -154,6 +152,8 @@ These are purely under our control, and we should improve them!
   The `_BuildLibraryImportsCache` target was *always* running
 * [PR 2140](https://github.com/xamarin/xamarin-android/pull/2140)
   Leave `classes.zip` uncompressed, to speed up `javac` and `dx`
+* [PR 2105](https://github.com/xamarin/xamarin-android/pull/2105):
+  Java.Interop is no longer a PCL.
 
 [Release Notes for Xamarin.Android 9.1](https://developer.xamarin.com/releases/android/xamarin.android_9/xamarin.android_9.1/)
 
