@@ -22,6 +22,14 @@ To see specific details about changes made see what was shipped in
 15.9 P3
 [here](https://github.com/xamarin/xamarin-android/wiki/Build-Performance-Ideas#improvements-released).
 
+# MSBuild Targets Timed
+
+* `Build` or build
+* `SignAndroidPackage` or package, this creates the Android APK file and signs it
+* `Install` or deploy, this deploys the APK to the attached device
+
+I performed all of these timings with a USB-connected Pixel 2 device.
+
 # Improvements to Incremental Build Times
 
 | App                         | 15.8     | 15.8 Log                                                    | 15.9     | 15.9 Log                                                    |
@@ -70,6 +78,10 @@ could be skipped (or improved).
 
 Since these timings run build, package, and deploy in three distinct
 steps, this overhead is present in all three builds.
+
+There are some additional changes in master that will improve initial
+build times. These are still in progress, but should be coming soon!
+I'll update the numbers as they are available.
 
 # Lessons learned
 
