@@ -16,6 +16,7 @@ We need more of these!
 
 - [D8 and R8 Integration](https://github.com/xamarin/xamarin-android/issues/2040)
 - [Build Performance Ideas](https://github.com/xamarin/xamarin-android/wiki/Build-Performance-Ideas)
+- [Runtime Performance](https://github.com/xamarin/xamarin-android/wiki/Runtime-Performance-Ideas)
 
 ## Getting Help
 
