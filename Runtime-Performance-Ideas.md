@@ -18,6 +18,8 @@ Type of measurements we use to analyze the runtime performance
 
 * Assemblies loading - do not try to load AOT'ed assemblies when we know they are not in the apk (Release configuration)
 
+* Measure performance regularly on devices as well - today we only use Android emulator to run the tests by the build bots. It might be also worth to run performance measurements on dedicated machine and collect data on mobile devices and emulators. That might be more stable compared to the build bots.
+
 # Improvements in progress
 
 * PR [2153](https://github.com/xamarin/xamarin-android/pull/2153) Generate JNI marshal methods
