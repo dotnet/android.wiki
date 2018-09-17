@@ -17,7 +17,9 @@ Type of measurements we use to analyze the runtime performance
 
 * Run some of the regular tests with profiling. Process and use the data in the [time plots](https://jenkins.mono-project.com/view/Xamarin.Android/job/xamarin-android/plot/Tests%20times/)
 
-* Assemblies loading - do not try to load AOT'ed assemblies when we know they are not in the apk (Release configuration)
+* Assemblies loading 
+   * do not try to load AOT'ed assemblies when we know they are not in the apk (Release configuration)
+   * Let Mono know where it can look for assemblies in general (e.g. skip the GAC, skip **compile time host** locations). We know exactly where the assemblies may be. This would limit calls to `monodroid_dlopen` and `dlopen`
 
 * Measure performance regularly on devices as well - today we only use Android emulator to run the tests by the build bots. It might be also worth to run performance measurements on dedicated machine and collect data on mobile devices and emulators. That might be more stable compared to the build bots.
 
