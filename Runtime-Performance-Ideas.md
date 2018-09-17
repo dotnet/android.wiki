@@ -7,6 +7,7 @@ Type of measurements we use to analyze the runtime performance
 * Regular test measurements with [time](https://jenkins.mono-project.com/view/Xamarin.Android/job/xamarin-android/plot/Tests%20times/) and [size](https://jenkins.mono-project.com/view/Xamarin.Android/job/xamarin-android/plot/Tests%20size/) plots
 
 * Profiler - we use manual measurements with profiler to analyze the performance of the managed code. Usually the calls, alloc and sample reports.
+   * NDK [native profiler](https://android.googlesource.com/platform/system/extras/+/master/simpleperf/doc/README.md) can be used to profile Mono + Xamarin.Android native runtimes
 
 # Ideas
 
