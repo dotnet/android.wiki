@@ -84,6 +84,8 @@ These are purely under our control, and we should improve them!
   Consolidate `StripEmbeddedLibraries` task with the linker, helps release builds
 * [PR 2174](https://github.com/xamarin/xamarin-android/pull/2174):
   Merge the `CheckTargetFrameworks` task into `ResolveAssemblies`
+* [PR 2223](https://github.com/xamarin/xamarin-android/pull/2223):
+  Optimize MSBuild `$(AssemblySearchPaths)`
 
 # Improvements Released
 
