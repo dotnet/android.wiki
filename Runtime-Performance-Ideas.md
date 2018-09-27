@@ -24,7 +24,7 @@ Type of measurements we use to analyze the runtime performance
 * Measure performance regularly on devices as well - today we only use Android emulator to run the tests by the build bots. It might be also worth to run performance measurements on dedicated machine and collect data on mobile devices and emulators. That might be more stable compared to the build bots.
 
 * Improve the way we use the `typemap.{jm,mj}` files.
-  Currently they use the `bsearch` and `strcmp` to compare strings, thus recalculating string hashes continuously and the lookup function is called very often. It **might** be faster to enhance the typemap format with a precalculated hash of the string and then use an `int -> typemap_entry` dictionary/map to 
+  Currently they use the `bsearch` and `strcmp` to compare strings, thus comparing strings continuously character by character and the lookup function is called very often. It **might** be faster to enhance the typemap format with a precalculated hash of the string and then use an `int -> typemap_entry` dictionary/map to 
   cut the number of hash calculations in half. With C++ we could use for instance [sparsehash](https://github.com/sparsehash/sparsehash-c11/) to make the comparisons faster than they are now.
 
 # Improvements in progress
