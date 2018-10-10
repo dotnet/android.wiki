@@ -178,6 +178,12 @@ being thread-safe. See discussion [here](https://github.com/xamarin/java.interop
 _After investigation, I determined most all of these assemblies were
 TargetFrameworkIdentifier=MonoAndroid anyway. No. 2 did not appear to help any._
 
+3. We should optimize `<GenerateJavaStubs/>` so that it takes assemblies into consideration, so that it skips processing of assemblies which have not changed.
+
+    For example, perhaps we should have a per-assembly output directory + .stamp file, and only update that directory if the assembly has changed.
+
+    We should also skip processing of assemblies which are not `MonoAndroid`-profile assemblies, e.g. Xamarin.Forms .NETStandard assemblies.
+
 ## Mono.Cecil usage
 
 Many times throughout the build, we use
