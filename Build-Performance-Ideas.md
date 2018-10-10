@@ -199,6 +199,8 @@ to traverse through all the resolved assemblies.
    `DirectoryAssemblyResolver` with everything loaded up? So we don't
    go find all the assemblies over and over.
 
+In theory, multithreaded Cecil usage *is* possible, but would require that we have a *per-thread* `DirectoryAssemblyResolver` instance, each instance of which loads assemblies with `FileShare.Read`, so that each thread can separately load assemblies.  You can then imagine splitting up the User assemblies to process across N threads, each thread processing its set of assemblies and separately loading all dependencies.  Dependencies would thus be "duplicated" across threads, but things should actually work safely.
+
 ## StripEmbeddedLibraries
 
 Related to `Mono.Cecil` usage, the
