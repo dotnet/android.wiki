@@ -86,6 +86,8 @@ These are purely under our control, and we should improve them!
   Merge the `CheckTargetFrameworks` task into `ResolveAssemblies`
 * [PR 2223](https://github.com/xamarin/xamarin-android/pull/2223):
   Optimize MSBuild `$(AssemblySearchPaths)`
+* [PR 2309](https://github.com/xamarin/xamarin-android/pull/2309):
+  Remove unused `Inputs` and `Outputs` from MSBuild targets
 
 # Improvements Released
 
@@ -97,7 +99,7 @@ These are purely under our control, and we should improve them!
   `ResolveSdks` caches the output of `java -version` and `javac -version`
   in memory, speeding up builds with multiple Xamarin.Android projects.
 
-15.9 P3 (future):
+15.9 P3:
 * [PR 2088](https://github.com/xamarin/xamarin-android/pull/2088):
   Fix incremental builds for Xamarin.Forms projects.
 * [PR 2093](https://github.com/xamarin/xamarin-android/pull/2093):
