@@ -1,5 +1,5 @@
-This is a comparison between Visual Studio 15.8.4 and what will be
-shipped 15.9 Preview 3.
+This is a comparison between Visual Studio 15.8.4 and what was
+shipped in 15.9 Preview 3.
 
 Our core focus here is improving the developer loop, in cases such as:
 - You have a currently built/deployed Xamarin.Forms app.
