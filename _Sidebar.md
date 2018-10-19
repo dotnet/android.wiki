@@ -17,6 +17,7 @@ Specifications
 - [D8 and R8 Integration](https://github.com/xamarin/xamarin-android/issues/2040)
 - [Build Performance Ideas](https://github.com/xamarin/xamarin-android/wiki/Build-Performance-Ideas)
 - [Runtime Performance](https://github.com/xamarin/xamarin-android/wiki/Runtime-Performance-Ideas)
+- [MSBuild Best Practices](https://github.com/xamarin/xamarin-android/blob/master/Documentation/guides/MSBuildBestPractices.md)
 
 Release Notes
 =============
