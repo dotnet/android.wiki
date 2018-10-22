@@ -88,6 +88,8 @@ These are purely under our control, and we should improve them!
   Optimize MSBuild `$(AssemblySearchPaths)`
 * [PR 2309](https://github.com/xamarin/xamarin-android/pull/2309):
   Remove unused `Inputs` and `Outputs` from MSBuild targets
+* [PR 2328](https://github.com/xamarin/xamarin-android/pull/2328):
+  `ConvertResourcesCases` task, `RegexOptions.Compiled` and removed more LINQ usage
 
 # Improvements Released
 
