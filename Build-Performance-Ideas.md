@@ -326,6 +326,17 @@ Thus, to support `$(ProduceReferenceAssembly)=True`, we need to change our build
 
 *Then* we can update our build system to use reference assemblies for compilation, and go "around" the reference assemblies to pull in referenced assets, as needed.
 
-# Silly Ideas:
+## Whitelist the Support Libraries?
+
+The Android support libraries that Xamarin provides on NuGet are generally in every app. They are also quite large if using all of them: totaling around 9MB of assemblies.
+
+The thought here is if we could "skip" looking at these assemblies in various places during the build. Because we *know* for certain they may not need to be looked at.
+
+Examples are:
+- `ConvertResourcesCases`
+- `ConvertCustomView`
+- `LinkAssemblies` in debug mode. Can we skip the `FixAbstractMethodsStep` step?
+
+## Silly Ideas:
 
 Should we move the linker to a separate process?
