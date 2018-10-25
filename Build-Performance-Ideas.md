@@ -164,6 +164,15 @@ There is a general perf issue, posted [here](https://github.com/xamarin/xamarin-
 ~See the [Github issue](https://github.com/xamarin/xamarin-android/issues/2100)
 for more detail.~
 
+## ConvertResourcesCases
+
+How about we make sure that Library projects and Bindings package the already 
+converted assets in the .zip files. Then we can skip these in the main app
+as they were already converted. 
+
+We might need to figure out how to deal with Custom Views. But support 
+libraries should not include those afaik
+
 ## GenerateJavaStubs
 
 1. ~A list of assemblies is passed to
