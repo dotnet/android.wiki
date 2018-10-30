@@ -138,7 +138,7 @@ It should give us the following benefits:
   This gives apps that currently use `ProGuard` a performance boost.
 - Google will likely drop support for `dx` at some point in the future.
 
-We have a spec for supporting `d8`/`r8` in Xamarin.Android [here](https://github.com/xamarin/xamarin-android/issues/2040).
+We have merged support for `d8`/`r8` in Xamarin.Android [here](https://github.com/xamarin/xamarin-android/pull/2019).
 
 ## Aapt2
 

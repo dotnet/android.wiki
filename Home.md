@@ -14,7 +14,7 @@ Xamarin.Android provides open-source bindings of the Android SDK for use with .N
 
 We need more of these!
 
-- [D8 and R8 Integration](https://github.com/xamarin/xamarin-android/issues/2040)
+- [D8 and R8 Integration](https://github.com/xamarin/xamarin-android/blob/master/Documentation/guides/D8andR8.md)
 - [Build Performance Ideas](https://github.com/xamarin/xamarin-android/wiki/Build-Performance-Ideas)
 - [Runtime Performance](https://github.com/xamarin/xamarin-android/wiki/Runtime-Performance-Ideas)
 - [MSBuild Best Practices](https://github.com/xamarin/xamarin-android/blob/master/Documentation/guides/MSBuildBestPractices.md)
