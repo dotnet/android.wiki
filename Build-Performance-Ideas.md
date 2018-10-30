@@ -90,6 +90,8 @@ These are purely under our control, and we should improve them!
   Remove unused `Inputs` and `Outputs` from MSBuild targets
 * [PR 2328](https://github.com/xamarin/xamarin-android/pull/2328):
   `ConvertResourcesCases` task, `RegexOptions.Compiled` and removed more LINQ usage
+* [PR 2348](https://github.com/xamarin/xamarin-android/pull/2348)
+  Whitelist support libraries, so `ConvertResourcesCases` will not run against them
 
 # Improvements Released
 
