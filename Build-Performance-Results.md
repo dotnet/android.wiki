@@ -34,7 +34,7 @@ To see specific details about changes made see what was shipped in
 I performed all of these timings with a USB-connected Pixel 2 device.
 
 From the logs, what are first/second/third builds?
-* First: similates a build after an initial checkout, after nuget restore.
+* First: simulates a build after an initial checkout, after nuget restore.
 * Second: a build with no changes
 * Third: modify a XAML file, build
 
