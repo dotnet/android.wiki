@@ -1,9 +1,9 @@
 This is a comparison between:
 
-* Visual Studio 15.8.4
-* Visual Studio 15.9 Preview 3 - soon to be released as Visual Studio
+* Visual Studio 15.8.4, Xamarin.Android 9.0.x
+* Visual Studio 15.9 Preview 3, Xamarin.Android 9.1.0.x - soon to be released as Visual Studio
   2017 15.9.0 stable
-* Visual Studio 16.0 Preview 2 - soon to be released as Visual Studio
+* Visual Studio 16.0 Preview 2, Xamarin.Android 9.1.199.x - soon to be released as Visual Studio
   2019* or the next version of Visual Studio "Dev16".
 
 Our core focus here is improving the developer loop, in cases such as:
@@ -102,7 +102,7 @@ times, so there is certainly some tradeoff here.
 | Xamarin.Forms (package) | 00:18.70 | [binlog](logs/xamarin.forms/first-package-15.8.binlog) | 00:18.19 | [binlog](logs/xamarin.forms/first-package-15.9.binlog) | 00:16.49 | [binlog](logs/xamarin.forms/first-package-16.0.binlog) |
 | Xamarin.Forms (deploy)  | 00:19.30 | [binlog](logs/xamarin.forms/first-install-15.8.binlog) | 00:13.76 | [binlog](logs/xamarin.forms/first-install-15.9.binlog) | 00:14.43 | [binlog](logs/xamarin.forms/first-install-16.0.binlog) |
 
-## Improvements with D8 / R8
+## D8 / R8 Performance Comparison
 
 Xamarin.Android has support starting in 16.0 Preview 2 for Google's
 new [d8 and r8][d8_r8] dex compiler. In addition to supporting the
@@ -122,6 +122,34 @@ The following times are using 16.0 Preview 2:
 | Xamarin.Forms (release / proguard) | 02:24.06 | [binlog](logs/xamarin.forms/first-build-16.0-proguard.binlog) | 02:40.94 | [binlog](logs/xamarin.forms/first-build-16.0-r8.binlog) |
 
 [d8_r8]: https://github.com/xamarin/xamarin-android/blob/master/Documentation/guides/D8andR8.md
+
+## Aapt2 Performance Comparison
+
+Xamarin.Android has had initial support for `aapt2` starting in 15.9.
+The prospect is that using `aapt2` will make incremental builds
+involving `AndroidResource` files much faster. This is a bigger
+benefit to "classic" Xamarin.Android apps, since they heavily rely on
+`AndroidResource` files. Xamarin.Forms apps will still see a benefit
+when `AndroidResource` files are modified in the Xamarin.Android head
+project.
+
+In order to test this, I modified my scripts slightly to do the
+following:
+- Time `SignAndroidPackage`, so `Build` and the APK creation happen at
+  the same time.
+- Incremental builds modify an `AndroidResource` file, instead of C#
+  code/XAML.
+
+Results from 16.0 Preview 2:
+
+| App                        | Aapt     | Aapt Log                                             | Aapt2    | Aapt2 Log                                             |
+| ---                        | ---      | ---                                                  | ---      | ---                                                   |
+| Xamarin.Forms (initial)    | 02:16.04 | [binlog](logs/xamarin.forms/first-16.0-aapt.binlog)  | 02:04.67 | [binlog](logs/xamarin.forms/first-16.0-aapt2.binlog)  |
+| Xamarin.Forms (no changes) | 00:10.76 | [binlog](logs/xamarin.forms/second-16.0-aapt.binlog) | 00:10.65 | [binlog](logs/xamarin.forms/second-16.0-aapt2.binlog) |
+| Xamarin.Forms (XML change) | 00:40.98 | [binlog](logs/xamarin.forms/third-16.0-aapt.binlog)  | 00:38.42 | [binlog](logs/xamarin.forms/third-16.0-aapt2.binlog)  |
+
+_NOTE: Further exploration is needed here, since all the projects
+tested in this document are Xamarin.Forms projects._
 
 ## Other Notes
 
