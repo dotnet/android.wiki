@@ -11,7 +11,7 @@ do that!
 
 # Where are we today?
 
-For an in-depth comparison between Visual Studio 2017 15.8.4 and what will ship in 15.9 Preview 3, see [results here](Build-Performance-Results).
+For an in-depth comparison between Visual Studio 2017 15.8.4 and what will ship in 15.9 or 16.0, see [results here](Build-Performance-Results).
 
 # What can developers do today?
 
