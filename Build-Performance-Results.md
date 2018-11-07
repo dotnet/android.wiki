@@ -1,5 +1,10 @@
-This is a comparison between Visual Studio 15.8.4 and what was
-shipped in 15.9 Preview 3.
+This is a comparison between:
+
+* Visual Studio 15.8.4
+* Visual Studio 15.9 Preview 3 - soon to be released as Visual Studio
+  2017 15.9.0 stable
+* Visual Studio 16.0 Preview 2 - soon to be released as Visual Studio
+  2019* or the next version of Visual Studio "Dev16".
 
 Our core focus here is improving the developer loop, in cases such as:
 - You have a currently built/deployed Xamarin.Forms app.
@@ -21,8 +26,8 @@ builds, that would be a bonus.
   The "control gallery" sample project has around 7 Xamarin.Android
   library projects and includes building Xamarin.Forms itself.
 
-To see specific details about changes made see what was shipped in
-15.9 P3
+Specific details about changes mades made in each version of Visual
+Studio can be found
 [here](https://github.com/xamarin/xamarin-android/wiki/Build-Performance-Ideas#improvements-released).
 
 # MSBuild Targets Timed
@@ -35,56 +40,88 @@ I performed all of these timings with a USB-connected Pixel 2 device.
 
 From the logs, what are first/second/third builds?
 * First: simulates a build after an initial checkout, after nuget restore.
-* Second: a build with no changes
-* Third: modify a XAML file, build
+* Second: a build with no changes.
+* Third: modify a XAML file, build.
 
 # Improvements to Incremental Build Times
 
-| App                         | 15.8     | 15.8 Log                                              | 15.9     | 15.9 Log                                              |
-| ---                         | ---      | ---                                                   | ---      | ---                                                   |
-| Hello Forms (no changes)    | 00:02.99 | [binlog](logs/helloforms/second-build-15.8.binlog)    | 00:02.75 | [binlog](logs/helloforms/second-build-15.9.binlog)    |
-| Hello Forms (XAML change)   | 00:08.03 | [binlog](logs/helloforms/third-build-15.8.binlog)     | 00:06.63 | [binlog](logs/helloforms/third-build-15.9.binlog)     |
-| SmartHotel360 (no changes)  | 00:03.74 | [binlog](logs/smarthotel360/second-build-15.8.binlog) | 00:03.54 | [binlog](logs/smarthotel360/second-build-15.9.binlog) |
-| SmartHotel360 (XAML change) | 00:10.62 | [binlog](logs/smarthotel360/third-build-15.8.binlog)  | 00:08.34 | [binlog](logs/smarthotel360/third-build-15.9.binlog)  |
-| Xamarin.Forms (no changes)  | 00:16.48 | [binlog](logs/xamarin.forms/second-build-15.8.binlog) | 00:11.20 | [binlog](logs/xamarin.forms/second-build-15.9.binlog) |
-| Xamarin.Forms (XAML change) | 00:52.53 | [binlog](logs/xamarin.forms/third-build-15.8.binlog)  | 00:35.34 | [binlog](logs/xamarin.forms/third-build-15.9.binlog)  |
+| App                         | 15.8     | 15.8 Log                                              | 15.9     | 15.9 Log                                              | 16.0     | 16.0 Log                                              |
+| ---                         | ---      | ---                                                   | ---      | ---                                                   | ---      | ---                                                   |
+| Hello Forms (no changes)    | 00:02.99 | [binlog](logs/helloforms/second-build-15.8.binlog)    | 00:02.75 | [binlog](logs/helloforms/second-build-15.9.binlog)    | 00:02.39 | [binlog](logs/helloforms/second-build-16.0.binlog)    |
+| Hello Forms (XAML change)   | 00:08.03 | [binlog](logs/helloforms/third-build-15.8.binlog)     | 00:06.63 | [binlog](logs/helloforms/third-build-15.9.binlog)     | 00:04.34 | [binlog](logs/helloforms/third-build-16.0.binlog)     |
+| SmartHotel360 (no changes)  | 00:03.74 | [binlog](logs/smarthotel360/second-build-15.8.binlog) | 00:03.54 | [binlog](logs/smarthotel360/second-build-15.9.binlog) | 00:02.52 | [binlog](logs/smarthotel360/second-build-16.0.binlog) |
+| SmartHotel360 (XAML change) | 00:10.62 | [binlog](logs/smarthotel360/third-build-15.8.binlog)  | 00:08.34 | [binlog](logs/smarthotel360/third-build-15.9.binlog)  | 00:07.17 | [binlog](logs/smarthotel360/third-build-16.0.binlog)  |
+| Xamarin.Forms (no changes)  | 00:16.48 | [binlog](logs/xamarin.forms/second-build-15.8.binlog) | 00:11.20 | [binlog](logs/xamarin.forms/second-build-15.9.binlog) | 00:12.40 | [binlog](logs/xamarin.forms/second-build-16.0.binlog) |
+| Xamarin.Forms (XAML change) | 00:52.53 | [binlog](logs/xamarin.forms/third-build-15.8.binlog)  | 00:35.34 | [binlog](logs/xamarin.forms/third-build-15.9.binlog)  | 00:36.16 | [binlog](logs/xamarin.forms/third-build-16.0.binlog)  |
+
+_NOTE: 16.0p2 has a performance regression in the `ResolveSdks` MSBuild task, as seen in the Xamarin.Forms project._
+```
+# 15.9
+ 80 ms  ResolveSdks                                7 calls
+# 16.0
+127 ms  ResolveSdks                                7 calls
+```
+Hopefully we can get this resolved by the next 16.0 preview.
 
 # Improvements to Deploy Times
 
-| App                         | 15.8     | 15.8 Log                                                | 15.9     | 15.9 Log                                                |
-| ---                         | ---      | ---                                                     | ---      | ---                                                     |
-| Hello Forms (first)         | 00:15.22 | [binlog](logs/helloforms/first-install-15.8.binlog)     | 00:12.90 | [binlog](logs/helloforms/first-install-15.9.binlog)     |
-| Hello Forms (no changes)    | 00:03.07 | [binlog](logs/helloforms/second-install-15.8.binlog)    | 00:02.83 | [binlog](logs/helloforms/second-install-15.9.binlog)    |
-| Hello Forms (XAML change)   | 00:07.06 | [binlog](logs/helloforms/third-install-15.8.binlog)     | 00:06.63 | [binlog](logs/helloforms/third-install-15.9.binlog)     |
-| SmartHotel360 (first)       | 00:17.39 | [binlog](logs/smarthotel360/first-install-15.8.binlog)  | 00:15.65 | [binlog](logs/smarthotel360/first-install-15.9.binlog)  |
-| SmartHotel360 (no changes)  | 00:03.88 | [binlog](logs/smarthotel360/second-install-15.8.binlog) | 00:03.69 | [binlog](logs/smarthotel360/second-install-15.9.binlog) |
-| SmartHotel360 (XAML change) | 00:09.03 | [binlog](logs/smarthotel360/third-install-15.8.binlog)  | 00:05.10 | [binlog](logs/smarthotel360/third-install-15.9.binlog)  |
-| Xamarin.Forms (first)       | 00:19.30 | [binlog](logs/xamarin.forms/first-install-15.8.binlog)  | 00:13.76 | [binlog](logs/xamarin.forms/first-install-15.9.binlog)  |
-| Xamarin.Forms (no changes)  | 00:16.82 | [binlog](logs/xamarin.forms/second-install-15.8.binlog) | 00:11.90 | [binlog](logs/xamarin.forms/second-install-15.9.binlog) |
-| Xamarin.Forms (XAML change) | 00:21.21 | [binlog](logs/xamarin.forms/third-install-15.8.binlog)  | 00:15.07 | [binlog](logs/xamarin.forms/third-install-15.9.binlog)  |
+| App                         | 15.8     | 15.8 Log                                                | 15.9     | 15.9 Log                                                | 16.0     | 16.0 Log                                                |
+| ---                         | ---      | ---                                                     | ---      | ---                                                     | ---      | ---                                                     |
+| Hello Forms (first)         | 00:15.22 | [binlog](logs/helloforms/first-install-15.8.binlog)     | 00:12.90 | [binlog](logs/helloforms/first-install-15.9.binlog)     | 00:06.95 | [binlog](logs/helloforms/first-install-16.0.binlog)     |
+| Hello Forms (no changes)    | 00:03.07 | [binlog](logs/helloforms/second-install-15.8.binlog)    | 00:02.83 | [binlog](logs/helloforms/second-install-15.9.binlog)    | 00:02.14 | [binlog](logs/helloforms/second-install-16.0.binlog)    |
+| Hello Forms (XAML change)   | 00:07.06 | [binlog](logs/helloforms/third-install-15.8.binlog)     | 00:06.63 | [binlog](logs/helloforms/third-install-15.9.binlog)     | 00:02.94 | [binlog](logs/helloforms/third-install-16.0.binlog)     |
+| SmartHotel360 (first)       | 00:17.39 | [binlog](logs/smarthotel360/first-install-15.8.binlog)  | 00:15.65 | [binlog](logs/smarthotel360/first-install-15.9.binlog)  | 00:12.78 | [binlog](logs/smarthotel360/first-install-16.0.binlog)  |
+| SmartHotel360 (no changes)  | 00:03.88 | [binlog](logs/smarthotel360/second-install-15.8.binlog) | 00:03.69 | [binlog](logs/smarthotel360/second-install-15.9.binlog) | 00:02.61 | [binlog](logs/smarthotel360/second-install-16.0.binlog) |
+| SmartHotel360 (XAML change) | 00:09.03 | [binlog](logs/smarthotel360/third-install-15.8.binlog)  | 00:05.10 | [binlog](logs/smarthotel360/third-install-15.9.binlog)  | 00:04.03 | [binlog](logs/smarthotel360/third-install-16.0.binlog)  |
+| Xamarin.Forms (first)       | 00:19.30 | [binlog](logs/xamarin.forms/first-install-15.8.binlog)  | 00:13.76 | [binlog](logs/xamarin.forms/first-install-15.9.binlog)  | 00:14.43 | [binlog](logs/xamarin.forms/first-install-16.0.binlog)  |
+| Xamarin.Forms (no changes)  | 00:16.82 | [binlog](logs/xamarin.forms/second-install-15.8.binlog) | 00:11.90 | [binlog](logs/xamarin.forms/second-install-15.9.binlog) | 00:10.91 | [binlog](logs/xamarin.forms/second-install-16.0.binlog) |
+| Xamarin.Forms (XAML change) | 00:21.21 | [binlog](logs/xamarin.forms/third-install-15.8.binlog)  | 00:15.07 | [binlog](logs/xamarin.forms/third-install-15.9.binlog)  | 00:14.33 | [binlog](logs/xamarin.forms/third-install-16.0.binlog)  |
 
 # Initial Build Times
 
-We regressed very slightly on the initial build time here. Reviewing
-the build logs, I believe this was due to #deletebinobj related fixes.
-_These are fixes for "correctness" of our build, where developers
-could get a strange error that is resolved by deleting their `bin` and
-`obj` directories._ I believe these fixes have added time to the
-build, but it is important to be correct _before_ optimizing things.
-We also improved the first deployment times, so there is certainly
-some tradeoff here.
+We regressed very slightly on the initial build time in 15.9, but
+improved in 16.0.
 
-| App                     | 15.8     | 15.8 Log                                               | 15.9     | 15.9 Log                                               |
-| ---                     | ---      | ---                                                    | ---      | ---                                                    |
-| Hello Forms (build)     | 00:35.93 | [binlog](logs/helloforms/first-build-15.8.binlog)      | 00:37.33 | [binlog](logs/helloforms/first-build-15.9.binlog)      |
-| Hello Forms (package)   | 00:07.74 | [binlog](logs/helloforms/first-package-15.8.binlog)    | 00:07.33 | [binlog](logs/helloforms/first-package-15.9.binlog)    |
-| Hello Forms (deploy)    | 00:15.22 | [binlog](logs/helloforms/first-install-15.8.binlog)    | 00:12.90 | [binlog](logs/helloforms/first-install-15.9.binlog)    |
-| SmartHotel360 (build)   | 01:04.20 | [binlog](logs/smarthotel360/first-build-15.8.binlog)   | 01:05.90 | [binlog](logs/smarthotel360/first-build-15.9.binlog)   |
-| SmartHotel360 (package) | 00:10.65 | [binlog](logs/smarthotel360/first-package-15.8.binlog) | 00:10.53 | [binlog](logs/smarthotel360/first-package-15.9.binlog) |
-| SmartHotel360 (deploy)  | 00:17.39 | [binlog](logs/smarthotel360/first-install-15.8.binlog) | 00:15.65 | [binlog](logs/smarthotel360/first-install-15.9.binlog) |
-| Xamarin.Forms (build)   | 02:51.11 | [binlog](logs/xamarin.forms/first-build-15.8.binlog)   | 02:59.56 | [binlog](logs/xamarin.forms/first-build-15.9.binlog)   |
-| Xamarin.Forms (package) | 00:18.70 | [binlog](logs/xamarin.forms/first-package-15.8.binlog) | 00:18.19 | [binlog](logs/xamarin.forms/first-package-15.9.binlog) |
-| Xamarin.Forms (deploy)  | 00:19.30 | [binlog](logs/xamarin.forms/first-install-15.8.binlog) | 00:13.76 | [binlog](logs/xamarin.forms/first-install-15.9.binlog) |
+Reviewing the build logs from 15.9, I believe this was due to
+`#deletebinobj` related fixes. _These are fixes for "correctness" of
+our build, where developers could get a strange error that is resolved
+by deleting their `bin` and `obj` directories._ I believe these fixes
+have added time to the build, but it is important to be correct
+_before_ optimizing things. We also improved the first deployment
+times, so there is certainly some tradeoff here.
+
+| App                     | 15.8     | 15.8 Log                                               | 15.9     | 15.9 Log                                               | 16.0     | 16.0 Log                                               |
+| ---                     | ---      | ---                                                    | ---      | ---                                                    | ---      | ---                                                    |
+| Hello Forms (build)     | 00:35.93 | [binlog](logs/helloforms/first-build-15.8.binlog)      | 00:37.33 | [binlog](logs/helloforms/first-build-15.9.binlog)      | 00:27.81 | [binlog](logs/helloforms/first-build-16.0.binlog)      |
+| Hello Forms (package)   | 00:07.74 | [binlog](logs/helloforms/first-package-15.8.binlog)    | 00:07.33 | [binlog](logs/helloforms/first-package-15.9.binlog)    | 00:06.80 | [binlog](logs/helloforms/first-package-16.0.binlog)    |
+| Hello Forms (deploy)    | 00:15.22 | [binlog](logs/helloforms/first-install-15.8.binlog)    | 00:12.90 | [binlog](logs/helloforms/first-install-15.9.binlog)    | 00:06.95 | [binlog](logs/helloforms/first-install-16.0.binlog)    |
+| SmartHotel360 (build)   | 01:04.20 | [binlog](logs/smarthotel360/first-build-15.8.binlog)   | 01:05.90 | [binlog](logs/smarthotel360/first-build-15.9.binlog)   | 00:53.30 | [binlog](logs/smarthotel360/first-build-16.0.binlog)   |
+| SmartHotel360 (package) | 00:10.65 | [binlog](logs/smarthotel360/first-package-15.8.binlog) | 00:10.53 | [binlog](logs/smarthotel360/first-package-15.9.binlog) | 00:10.16 | [binlog](logs/smarthotel360/first-package-16.0.binlog) |
+| SmartHotel360 (deploy)  | 00:17.39 | [binlog](logs/smarthotel360/first-install-15.8.binlog) | 00:15.65 | [binlog](logs/smarthotel360/first-install-15.9.binlog) | 00:12.78 | [binlog](logs/smarthotel360/first-install-16.0.binlog) |
+| Xamarin.Forms (build)   | 02:51.11 | [binlog](logs/xamarin.forms/first-build-15.8.binlog)   | 02:59.56 | [binlog](logs/xamarin.forms/first-build-15.9.binlog)   | 02:04.28 | [binlog](logs/xamarin.forms/first-build-16.0.binlog)   |
+| Xamarin.Forms (package) | 00:18.70 | [binlog](logs/xamarin.forms/first-package-15.8.binlog) | 00:18.19 | [binlog](logs/xamarin.forms/first-package-15.9.binlog) | 00:16.49 | [binlog](logs/xamarin.forms/first-package-16.0.binlog) |
+| Xamarin.Forms (deploy)  | 00:19.30 | [binlog](logs/xamarin.forms/first-install-15.8.binlog) | 00:13.76 | [binlog](logs/xamarin.forms/first-install-15.9.binlog) | 00:14.43 | [binlog](logs/xamarin.forms/first-install-16.0.binlog) |
+
+## Improvements with D8 / R8
+
+Xamarin.Android has support starting in 16.0 Preview 2 for Google's
+new [d8 and r8][d8_r8] dex compiler. In addition to supporting the
+feature set of d8, in some cases the `_CompileToDalvik` MSBuild target
+will have a 15-20% speed increase. This will add up to better initial
+build times.
+
+The following times are using 16.0 Preview 2:
+
+| App                                | Before   | Before Log                                                    | d8 / r8  | d8 / r8 Log                                             |
+| ---                                | ---      | ---                                                           | ---      | ---                                                     |
+| Hello Forms (debug / default)      | 00:27.81 | [binlog](logs/helloforms/first-build-16.0.binlog)             | 00:23.49 | [binlog](logs/helloforms/first-build-16.0-d8.binlog)    |
+| Hello Forms (release / proguard)   | 00:33.38 | [binlog](logs/helloforms/first-build-16.0-proguard.binlog)    | 00:32.61 | [binlog](logs/helloforms/first-build-16.0-r8.binlog)    |
+| SmartHotel360 (debug / default)    | 00:53.30 | [binlog](logs/smarthotel360/first-build-16.0.binlog)          | 00:48.76 | [binlog](logs/smarthotel360/first-build-16.0-d8.binlog) |
+| SmartHotel360 (release / proguard) | 01:06.06 | [binlog](logs/smarthotel360/first-build-16.0-proguard.binlog) | 01:03.79 | [binlog](logs/smarthotel360/first-build-16.0-r8.binlog) |
+| Xamarin.Forms (debug / default)    | 02:04.28 | [binlog](logs/xamarin.forms/first-build-16.0.binlog)          | 01:57.71 | [binlog](logs/xamarin.forms/first-build-16.0-d8.binlog) |
+| Xamarin.Forms (release / proguard) | 02:24.06 | [binlog](logs/xamarin.forms/first-build-16.0-proguard.binlog) | 02:40.94 | [binlog](logs/xamarin.forms/first-build-16.0-r8.binlog) |
+
+[d8_r8]: https://github.com/xamarin/xamarin-android/blob/master/Documentation/guides/D8andR8.md
 
 ## Other Notes
 
