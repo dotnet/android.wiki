@@ -72,26 +72,7 @@ These are purely under our control, and we should improve them!
 
 # Improvements In Progress
 
-* [PR 2128](https://github.com/xamarin/xamarin-android/pull/2128):
-  `_CopyIntermediateAssemblies` improvements
-* [PR 2129](https://github.com/xamarin/xamarin-android/pull/2129):
-  Split up the work in `ConvertResourcesCases`, so some can be skipped
-* [PR 2150](https://github.com/xamarin/xamarin-android/pull/2150):
-  More cleanup in `ConvertResourcesCases`
-* [PR 2148](https://github.com/xamarin/xamarin-android/pull/2148):
-  Improve Mono.Cecil usage in `BuildApk` task
-* [PR 2162](https://github.com/xamarin/xamarin-android/pull/2162):
-  Consolidate `StripEmbeddedLibraries` task with the linker, helps release builds
-* [PR 2174](https://github.com/xamarin/xamarin-android/pull/2174):
-  Merge the `CheckTargetFrameworks` task into `ResolveAssemblies`
-* [PR 2223](https://github.com/xamarin/xamarin-android/pull/2223):
-  Optimize MSBuild `$(AssemblySearchPaths)`
-* [PR 2309](https://github.com/xamarin/xamarin-android/pull/2309):
-  Remove unused `Inputs` and `Outputs` from MSBuild targets
-* [PR 2328](https://github.com/xamarin/xamarin-android/pull/2328):
-  `ConvertResourcesCases` task, `RegexOptions.Compiled` and removed more LINQ usage
-* [PR 2348](https://github.com/xamarin/xamarin-android/pull/2348)
-  Whitelist support libraries, so `ConvertResourcesCases` will not run against them
+More coming soon!
 
 # Improvements Released
 
@@ -118,6 +99,34 @@ These are purely under our control, and we should improve them!
   Leave `classes.zip` uncompressed, to speed up `javac` and `dx`
 * [PR 2105](https://github.com/xamarin/xamarin-android/pull/2105):
   Java.Interop is no longer a PCL.
+
+16.0 P1 (future):
+* [PR 2128](https://github.com/xamarin/xamarin-android/pull/2128):
+  `_CopyIntermediateAssemblies` improvements
+* [PR 2129](https://github.com/xamarin/xamarin-android/pull/2129):
+  Split up the work in `ConvertResourcesCases`, so some can be skipped
+* [PR 2150](https://github.com/xamarin/xamarin-android/pull/2150):
+  More cleanup in `ConvertResourcesCases`
+* [PR 2148](https://github.com/xamarin/xamarin-android/pull/2148):
+  Improve Mono.Cecil usage in `BuildApk` task
+* [PR 2162](https://github.com/xamarin/xamarin-android/pull/2162):
+  Consolidate `StripEmbeddedLibraries` task with the linker, helps release builds
+* [PR 2174](https://github.com/xamarin/xamarin-android/pull/2174):
+  Merge the `CheckTargetFrameworks` task into `ResolveAssemblies`
+* [PR 2223](https://github.com/xamarin/xamarin-android/pull/2223):
+  Optimize MSBuild `$(AssemblySearchPaths)`
+* [PR 2309](https://github.com/xamarin/xamarin-android/pull/2309):
+  Remove unused `Inputs` and `Outputs` from MSBuild targets
+
+16.0 P2 (future):
+* [PR 2019](https://github.com/xamarin/xamarin-android/pull/2019):
+  D8/R8 integration
+* [PR 2328](https://github.com/xamarin/xamarin-android/pull/2328):
+  `ConvertResourcesCases` task, `RegexOptions.Compiled` and removed more LINQ usage
+* [PR 2348](https://github.com/xamarin/xamarin-android/pull/2348)
+  Whitelist support libraries, so `ConvertResourcesCases` will not run against them
+* [PR 2367](https://github.com/xamarin/xamarin-android/pull/2367):
+  Fix an issue on first build when enabling `$(AndroidUseAapt2)`
 
 [Release Notes for Xamarin.Android 9.1](https://developer.xamarin.com/releases/android/xamarin.android_9/xamarin.android_9.1/)
 
