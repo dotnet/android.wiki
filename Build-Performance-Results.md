@@ -61,7 +61,7 @@ _NOTE: 16.0p2 has a performance regression in the `ResolveSdks` MSBuild task, as
 # 16.0
 127 ms  ResolveSdks                                7 calls
 ```
-Hopefully we can get this resolved by the next 16.0 preview.
+This should be resolved by [PR #2420](https://github.com/xamarin/xamarin-android/pull/2420) in the next 16.0 preview.
 
 # Improvements to Deploy Times
 
