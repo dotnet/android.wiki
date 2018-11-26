@@ -27,6 +27,11 @@ Type of measurements we use to analyze the runtime performance
   Currently they use the `bsearch` and `strcmp` to compare strings, thus comparing strings continuously character by character and the lookup function is called very often. It **might** be faster to enhance the typemap format with a precalculated hash of the string and then use an `int -> typemap_entry` dictionary/map to 
   cut the number of hash calculations in half. With C++ we could use for instance [sparsehash](https://github.com/sparsehash/sparsehash-c11/) to make the comparisons faster than they are now.
 
+* p/invoke optimization
+  Mono runtime uses `dlsym` to look up native functions in DSOs whenever the `p/invoke` is used. The same thing happens on Android, especially for all the `__Internal` externals. However, this is completely unnecessary since by the time Mono runtime is initialized by us, we already know addresses of all the exported functions. The idea is to inform Mono about the addresses of those functions so that it can skip the lookup. This requires changes to the Mono runtime.
+
+* `Xamarin.Android` runtime uses JNI's `FindClass` method quite a lot to look up Java classes during startup. This might not be necessary if we store references to those classes in the Java `mono.android.Runtime` class which calls into our native initialization sequence. This way we can skip the "reflection" part and let ART do the job for us before our native code runs.
+
 # Improvements in progress
 
 * PR [2153](https://github.com/xamarin/xamarin-android/pull/2153) Generate JNI marshal methods
