@@ -13,6 +13,7 @@ Type of measurements we use to analyze the runtime performance
 
 * Not preloading all app assemblies during runtime init (`Java_mono_android_Runtime_init` in `monodroid-glue.cc`) buys us 100ms.
 * Application started via an Intent is ~2.5x **slower** than one started "normally" by clicking the app icon in the launcher (sometimes even slower than that - e.g. logger initialization in managed code takes ~4ms with normal startup, 28ms with the "Intent" one). Measured on Pixel 3 XL. Nobody knows why it happens, yet.
+* `Xamarin.Forms` apparently attempt to reflection-load all the assemblies in the app, this causes our savings in the native init code to disappear once we hit the managed land.
 
 # Ideas
 
