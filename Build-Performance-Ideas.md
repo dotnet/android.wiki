@@ -337,6 +337,18 @@ Thus, to support `$(ProduceReferenceAssembly)=True`, we need to change our build
 
 *Then* we can update our build system to use reference assemblies for compilation, and go "around" the reference assemblies to pull in referenced assets, as needed.
 
+### Update for Reference Assemblies
+
+@jonathanpeppers found out that the following scenario wasn't working as expected:
+1. Create a Xamarin.Forms project + NetStandard
+2. Add `<ProduceReferenceAssembly>True</ProduceReferenceAssembly>` to the NetStandard library
+3. Build
+4. Modify XAML, Build Again
+
+It turns out that the reference assembly contains `EmbeddedResource` inside it! So modifying XAML causes the Xamarin.Android head to rebuild! This prevents the feature from helping us at all...
+
+Issue is being fixed in the next Dev16 release: https://github.com/dotnet/roslyn/issues/31197
+
 ## Whitelist the Support Libraries?
 
 The Android support libraries that Xamarin provides on NuGet are generally in every app. They are also quite large if using all of them: totaling around 9MB of assemblies.
