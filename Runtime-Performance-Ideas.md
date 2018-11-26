@@ -9,6 +9,11 @@ Type of measurements we use to analyze the runtime performance
 * Profiler - we use manual measurements with profiler to analyze the performance of the managed code. Usually the calls, alloc and sample reports.
    * NDK [native profiler](https://android.googlesource.com/platform/system/extras/+/master/simpleperf/doc/README.md) can be used to profile Mono + Xamarin.Android native runtimes
 
+# Findings
+
+* Not preloading all app assemblies during runtime init (`Java_mono_android_Runtime_init` in `monodroid-glue.cc`) buys us 100ms.
+* Application started via an Intent is ~2.5x **slower** than one started "normally" by clicking the app icon in the launcher (sometimes even slower than that - e.g. logger initialization in managed code takes ~4ms with normal startup, 28ms with the "Intent" one). Measured on Pixel 3 XL. Nobody knows why it happens, yet.
+
 # Ideas
 
 * [New JNI marshal methods](https://github.com/xamarin/xamarin-android/issues/2138) to speedup startup by avoiding System.Reflection.Emit use. That would hopefully provide faster marshal methods registration and reduce the JIT time and apk size
@@ -31,6 +36,8 @@ Type of measurements we use to analyze the runtime performance
   Mono runtime uses `dlsym` to look up native functions in DSOs whenever the `p/invoke` is used. The same thing happens on Android, especially for all the `__Internal` externals. However, this is completely unnecessary since by the time Mono runtime is initialized by us, we already know addresses of all the exported functions. The idea is to inform Mono about the addresses of those functions so that it can skip the lookup. This requires changes to the Mono runtime.
 
 * `Xamarin.Android` runtime uses JNI's `FindClass` method quite a lot to look up Java classes during startup. This might not be necessary if we store references to those classes in the Java `mono.android.Runtime` class which calls into our native initialization sequence. This way we can skip the "reflection" part and let ART do the job for us before our native code runs.
+
+* Limit unnecessary logging. We currently call e.g. `log_info (LOG_DEFAULT, ...)` a lot without checking whether the `DEFAULT` category is enabled. This is costly, as logcat is costly, but it also sometimes requires code to run in order to prepare parameters for the logger call, only to discard everything because the category is disabled. We need to actively check whether a category is enabled before logging. Doesn't apply to `log_warn` or higher.
 
 # Improvements in progress
 
