@@ -360,6 +360,77 @@ Examples are:
 - `ConvertCustomView`
 - `LinkAssemblies` in debug mode. Can we skip the `FixAbstractMethodsStep` step?
 
+## Running Tasks in Parallel
+
+One of the idea we have had is to kick off some long running tasks in the background while the 
+build is running. 
+
+Examples might be
+- Fast Deployment of items to device
+- Patching of Resources.
+- Parallelise Building of the Base apk and compilation of Java code.
+
+The problem is MSBuild does not really support building Tasks or Targets in Parallel only projects.
+So we need a way to kick off a background task and wait for it to complete later in the build
+process. The idea is to use `GetRegisteredTaskObject` to register a global `TaskManager` which
+can be used to register background tasks with. We can then use the `AsyncTask` in conjunction 
+with `Task.WhenAll` to wait later in the build for those tasks to complete. 
+
+```
+public class TaskManager {
+
+	ConcurrentBag<TPL.Task> tasks = new ConcurrentBag<TPL.Task> ();
+
+	public void RegisterTask (TPL.Task task)
+	{
+		tasks.Add (task);
+	}
+
+	public TPL.Task [] Tasks {
+		get {
+			return tasks.ToArray ();
+		}
+	}
+
+	public int Count => tasks.Count; 
+}
+```
+
+We can then use code like this within a MSBuild `Task` to run a background task and
+instantly return back to MSBuild.
+
+```
+var manager = (TaskManager)BuildEngine4.GetRegisteredTaskObject ("TaskManager", RegisteredTaskObjectLifetime.Build);
+if (manager == null) {
+	manager = new TaskManager ();
+	BuildEngine4.RegisterTaskObject ("TaskManager", manager, RegisteredTaskObjectLifetime.Build, allowEarlyCollection: false);
+}
+var task =  TPL.Task.Run (async () => {
+	await TPL.Task.Delay (10000);	
+});
+manager.RegisterTask (task);
+```
+
+The in the `Execute` method of an `AsyncTask` derived task we can do something like
+```
+manager = (TaskManager)BuildEngine4.GetRegisteredTaskObject ("TaskManager", RegisteredTaskObjectLifetime.Build);
+TPL.Task task;
+if (manager == null || manager.Count == 0) {
+	task = TPL.Task.CompletedTask;
+} else {
+       task = TPL.Task.WhenAll (manager.Tasks);
+}
+task.ContinueWith(Complete);
+base.Execute ();
+```
+
+This can either be in a specific task, say `WhenAll` or bolted into an existing task like `InstallPackagedAssemblies`. 
+
+One this we need to figure out is how to deal with Logging. Since its a background task we
+cannot access the normal MSBuild `Log.LogXXXX` methods. So we will need some way to collect
+all the logging from the task and then emit the messages, warnings and errors when the 
+task completes.
+
 ## Silly Ideas:
 
 Should we move the linker to a separate process?
