@@ -19,7 +19,7 @@ Type of measurements we use to analyze the runtime performance
 
 * [New JNI marshal methods](https://github.com/xamarin/xamarin-android/issues/2138) to speedup startup by avoiding System.Reflection.Emit use. That would hopefully provide faster marshal methods registration and reduce the JIT time and apk size
 
-* Profiled AOT - the idea is to AOT just the startup code to make apk size smaller, while preserve fast startup. (AOT startup is about 2 times faster)
+* [Profiled AOT](https://github.com/xamarin/xamarin-android/issues/2504) - the idea is to AOT just the startup code to make apk size smaller, while preserve fast startup. (AOT startup is about 2 times faster)
 
 * Run some of the regular tests with profiling. Process and use the data in the [time plots](https://jenkins.mono-project.com/view/Xamarin.Android/job/xamarin-android/plot/Tests%20times/)
 
