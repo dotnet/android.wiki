@@ -377,13 +377,15 @@ can be used to register background tasks with. We can then use the `AsyncTask` i
 with `Task.WhenAll` to wait later in the build for those tasks to complete. 
 
 ```
-public class TaskManager {
+public class TaskManager : IDisposable {
 
-	ConcurrentBag<TPL.Task> tasks = new ConcurrentBag<TPL.Task> ();
+	SynchronizedCollection<TPL.Task> tasks = new SynchronizedCollection<TPL.Task> ();
+        CancellationTokenSource tcs = new CancellationTokenSource ();
 
 	public void RegisterTask (TPL.Task task)
 	{
-		tasks.Add (task);
+                lock (tasks.SyncRoot)
+		    tasks.Add (task);
 	}
 
 	public TPL.Task [] Tasks {
@@ -391,6 +393,13 @@ public class TaskManager {
 			return tasks.ToArray ();
 		}
 	}
+   
+        public void Dispose ()
+        {
+            tcs.Cancel ();
+        }
+
+        public CancellationToken Token { get { return tcs.Token; } }
 
 	public int Count => tasks.Count; 
 }
@@ -430,6 +439,8 @@ One this we need to figure out is how to deal with Logging. Since its a backgrou
 cannot access the normal MSBuild `Log.LogXXXX` methods. So we will need some way to collect
 all the logging from the task and then emit the messages, warnings and errors when the 
 task completes.
+
+One of the other problems we thought of was "What if the user cancels the build when a Task is not running". Or if the build is NOT in the WaitAll task.. The solution there is to implement `IDisposable` on the `TaskManager`. Because we are registering it as part of `RegisteredTaskObjectLifetime.Build`, it should be disposed of if the user cancels or when the build completes. If the build completes then we should have got through the `Wait` Task already so all the registered tasks will be complete. On Cancellation, the `CancellationTokenSource` on the `TaskManager` should be Canceled. 
 
 ## Silly Ideas:
 
