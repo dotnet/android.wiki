@@ -123,7 +123,7 @@ More coming soon!
   D8/R8 integration
 * [PR 2328](https://github.com/xamarin/xamarin-android/pull/2328):
   `ConvertResourcesCases` task, `RegexOptions.Compiled` and removed more LINQ usage
-* [PR 2348](https://github.com/xamarin/xamarin-android/pull/2348)
+* [PR 2348](https://github.com/xamarin/xamarin-android/pull/2348):
   Whitelist support libraries, so `ConvertResourcesCases` will not run against them
 * [PR 2367](https://github.com/xamarin/xamarin-android/pull/2367):
   Fix an issue on first build when enabling `$(AndroidUseAapt2)`
