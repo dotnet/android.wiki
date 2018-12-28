@@ -42,8 +42,9 @@ Type of measurements we use to analyze the runtime performance
 
 # Improvements in progress
 
-* PR [2153](https://github.com/xamarin/xamarin-android/pull/2153) Generate JNI marshal methods
-* PR [1886](https://github.com/xamarin/xamarin-android/pull/1886) Do not fallback in GetJavaToManagedType 
+* PR [1886](https://github.com/xamarin/xamarin-android/pull/1886) Do not fallback in GetJavaToManagedType
+* PR [2515](https://github.com/xamarin/xamarin-android/pull/2515) Runtime startup performance improvements
+* PR [2454](https://github.com/xamarin/xamarin-android/pull/2454) jnimarshalmethod-gen.exe Windows support
 
 # Planned improvements
 
@@ -53,6 +54,7 @@ Type of measurements we use to analyze the runtime performance
 
 # Finished improvements
 
+* PR [2153](https://github.com/xamarin/xamarin-android/pull/2153) Generate JNI marshal methods
 * PR [2008](https://github.com/xamarin/xamarin-android/pull/2008) Faster native members registration
 * PR [1890](https://github.com/xamarin/xamarin-android/pull/1890) Use the faster java type name mapping
 * PR [1872](https://github.com/xamarin/xamarin-android/pull/1872) Avoid using Guid.NewGuid () for dynamic constructor names
