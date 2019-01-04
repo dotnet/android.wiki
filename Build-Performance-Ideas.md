@@ -127,14 +127,16 @@ More coming soon!
   Whitelist support libraries, so `ConvertResourcesCases` will not run against them
 * [PR 2367](https://github.com/xamarin/xamarin-android/pull/2367):
   Fix an issue on first build when enabling `$(AndroidUseAapt2)`
-
-[Release Notes for Xamarin.Android 9.1](https://developer.xamarin.com/releases/android/xamarin.android_9/xamarin.android_9.1/)
-
-16.1? (future):
 * [PR 2535](https://github.com/xamarin/xamarin-android/pull/2535):
   Remove all usage of temp files in `GenerateJavaStubs`
 * [PR 2540](https://github.com/xamarin/xamarin-android/pull/2540):
   Use less temp files in `ResolveLibraryProjectImports`
+
+[Release Notes for Xamarin.Android 9.1](https://developer.xamarin.com/releases/android/xamarin.android_9/xamarin.android_9.1/)
+
+16.1? (future):
+* [PR 2590](https://github.com/xamarin/xamarin-android/pull/2590):
+  Linker improvements in Debug mode.
 
 # Ideas for Future Releases
 
