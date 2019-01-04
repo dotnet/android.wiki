@@ -52,8 +52,8 @@ From the logs, what are first/second/third builds?
 | Hello Forms (XAML change)   | 00:08.03 | [binlog](logs/helloforms/third-build-15.8.binlog)     | 00:06.63 | [binlog](logs/helloforms/third-build-15.9.binlog)     | 00:04.45 | [binlog](logs/helloforms/third-build-16.0.binlog)     |
 | SmartHotel360 (no changes)  | 00:03.74 | [binlog](logs/smarthotel360/second-build-15.8.binlog) | 00:03.54 | [binlog](logs/smarthotel360/second-build-15.9.binlog) | 00:03.44 | [binlog](logs/smarthotel360/second-build-16.0.binlog) |
 | SmartHotel360 (XAML change) | 00:10.62 | [binlog](logs/smarthotel360/third-build-15.8.binlog)  | 00:08.34 | [binlog](logs/smarthotel360/third-build-15.9.binlog)  | 00:07.47 | [binlog](logs/smarthotel360/third-build-16.0.binlog)  |
-| Xamarin.Forms (no changes)  | 00:16.48 | [binlog](logs/xamarin.forms/second-build-15.8.binlog) | 00:11.20 | [binlog](logs/xamarin.forms/second-build-15.9.binlog) | 00:08.27 | [binlog](logs/xamarin.forms/second-build-16.0.binlog) |
-| Xamarin.Forms (XAML change) | 00:52.53 | [binlog](logs/xamarin.forms/third-build-15.8.binlog)  | 00:35.34 | [binlog](logs/xamarin.forms/third-build-15.9.binlog)  | 00:27.92 | [binlog](logs/xamarin.forms/third-build-16.0.binlog)  |
+| Xamarin.Forms (no changes)  | 00:16.48 | [binlog](logs/xamarin.forms/second-build-15.8.binlog) | 00:11.20 | [binlog](logs/xamarin.forms/second-build-15.9.binlog) | 00:08.48 | [binlog](logs/xamarin.forms/second-build-16.0.binlog) |
+| Xamarin.Forms (XAML change) | 00:52.53 | [binlog](logs/xamarin.forms/third-build-15.8.binlog)  | 00:35.34 | [binlog](logs/xamarin.forms/third-build-15.9.binlog)  | 00:27.80 | [binlog](logs/xamarin.forms/third-build-16.0.binlog)  |
 
 # Improvements to Deploy Times
 
@@ -65,9 +65,9 @@ From the logs, what are first/second/third builds?
 | SmartHotel360 (first)       | 00:17.39 | [binlog](logs/smarthotel360/first-install-15.8.binlog)  | 00:15.65 | [binlog](logs/smarthotel360/first-install-15.9.binlog)  | 00:08.88 | [binlog](logs/smarthotel360/first-install-16.0.binlog)  |
 | SmartHotel360 (no changes)  | 00:03.88 | [binlog](logs/smarthotel360/second-install-15.8.binlog) | 00:03.69 | [binlog](logs/smarthotel360/second-install-15.9.binlog) | 00:03.44 | [binlog](logs/smarthotel360/second-install-16.0.binlog) |
 | SmartHotel360 (XAML change) | 00:09.03 | [binlog](logs/smarthotel360/third-install-15.8.binlog)  | 00:05.10 | [binlog](logs/smarthotel360/third-install-15.9.binlog)  | 00:04.44 | [binlog](logs/smarthotel360/third-install-16.0.binlog)  |
-| Xamarin.Forms (first)       | 00:19.30 | [binlog](logs/xamarin.forms/first-install-15.8.binlog)  | 00:13.76 | [binlog](logs/xamarin.forms/first-install-15.9.binlog)  | 00:10.92 | [binlog](logs/xamarin.forms/first-install-16.0.binlog)  |
-| Xamarin.Forms (no changes)  | 00:16.82 | [binlog](logs/xamarin.forms/second-install-15.8.binlog) | 00:11.90 | [binlog](logs/xamarin.forms/second-install-15.9.binlog) | 00:08.32 | [binlog](logs/xamarin.forms/second-install-16.0.binlog) |
-| Xamarin.Forms (XAML change) | 00:21.21 | [binlog](logs/xamarin.forms/third-install-15.8.binlog)  | 00:15.07 | [binlog](logs/xamarin.forms/third-install-15.9.binlog)  | 00:11.23 | [binlog](logs/xamarin.forms/third-install-16.0.binlog)  |
+| Xamarin.Forms (first)       | 00:19.30 | [binlog](logs/xamarin.forms/first-install-15.8.binlog)  | 00:13.76 | [binlog](logs/xamarin.forms/first-install-15.9.binlog)  | 00:11.31 | [binlog](logs/xamarin.forms/first-install-16.0.binlog)  |
+| Xamarin.Forms (no changes)  | 00:16.82 | [binlog](logs/xamarin.forms/second-install-15.8.binlog) | 00:11.90 | [binlog](logs/xamarin.forms/second-install-15.9.binlog) | 00:08.28 | [binlog](logs/xamarin.forms/second-install-16.0.binlog) |
+| Xamarin.Forms (XAML change) | 00:21.21 | [binlog](logs/xamarin.forms/third-install-15.8.binlog)  | 00:15.07 | [binlog](logs/xamarin.forms/third-install-15.9.binlog)  | 00:11.08 | [binlog](logs/xamarin.forms/third-install-16.0.binlog)  |
 
 # Initial Build Times
 
@@ -90,9 +90,9 @@ times, so there is certainly some tradeoff here.
 | SmartHotel360 (build)   | 01:04.20 | [binlog](logs/smarthotel360/first-build-15.8.binlog)   | 01:05.90 | [binlog](logs/smarthotel360/first-build-15.9.binlog)   | 00:50.13 | [binlog](logs/smarthotel360/first-build-16.0.binlog)   |
 | SmartHotel360 (package) | 00:10.65 | [binlog](logs/smarthotel360/first-package-15.8.binlog) | 00:10.53 | [binlog](logs/smarthotel360/first-package-15.9.binlog) | 00:10.81 | [binlog](logs/smarthotel360/first-package-16.0.binlog) |
 | SmartHotel360 (deploy)  | 00:17.39 | [binlog](logs/smarthotel360/first-install-15.8.binlog) | 00:15.65 | [binlog](logs/smarthotel360/first-install-15.9.binlog) | 00:08.88 | [binlog](logs/smarthotel360/first-install-16.0.binlog) |
-| Xamarin.Forms (build)   | 02:51.11 | [binlog](logs/xamarin.forms/first-build-15.8.binlog)   | 02:59.56 | [binlog](logs/xamarin.forms/first-build-15.9.binlog)   | 01:55.04 | [binlog](logs/xamarin.forms/first-build-16.0.binlog)   |
-| Xamarin.Forms (package) | 00:18.70 | [binlog](logs/xamarin.forms/first-package-15.8.binlog) | 00:18.19 | [binlog](logs/xamarin.forms/first-package-15.9.binlog) | 00:13.43 | [binlog](logs/xamarin.forms/first-package-16.0.binlog) |
-| Xamarin.Forms (deploy)  | 00:19.30 | [binlog](logs/xamarin.forms/first-install-15.8.binlog) | 00:13.76 | [binlog](logs/xamarin.forms/first-install-15.9.binlog) | 00:10.92 | [binlog](logs/xamarin.forms/first-install-16.0.binlog) |
+| Xamarin.Forms (build)   | 02:51.11 | [binlog](logs/xamarin.forms/first-build-15.8.binlog)   | 02:59.56 | [binlog](logs/xamarin.forms/first-build-15.9.binlog)   | 01:42.73 | [binlog](logs/xamarin.forms/first-build-16.0.binlog)   |
+| Xamarin.Forms (package) | 00:18.70 | [binlog](logs/xamarin.forms/first-package-15.8.binlog) | 00:18.19 | [binlog](logs/xamarin.forms/first-package-15.9.binlog) | 00:13.60 | [binlog](logs/xamarin.forms/first-package-16.0.binlog) |
+| Xamarin.Forms (deploy)  | 00:19.30 | [binlog](logs/xamarin.forms/first-install-15.8.binlog) | 00:13.76 | [binlog](logs/xamarin.forms/first-install-15.9.binlog) | 00:11.31 | [binlog](logs/xamarin.forms/first-install-16.0.binlog) |
 
 ## D8 / R8 Performance Comparison
 
