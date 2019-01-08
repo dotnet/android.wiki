@@ -40,6 +40,8 @@ Type of measurements we use to analyze the runtime performance
 
 * Limit unnecessary logging. We currently call e.g. `log_info (LOG_DEFAULT, ...)` a lot without checking whether the `DEFAULT` category is enabled. This is costly, as logcat is costly, but it also sometimes requires code to run in order to prepare parameters for the logger call, only to discard everything because the category is disabled. We need to actively check whether a category is enabled before logging. Doesn't apply to `log_warn` or higher.
 
+* Stop reading Android system properties on startup (and in general - we shouldn't need to use them at all in our runtime code). Android implements property store as a kernel driver and accessing the store is full of context switches, uses socket polling as well as puts up write barriers. We should replace use of system properties with a set of files to store them in the application directory.
+
 # Improvements in progress
 
 * PR [1886](https://github.com/xamarin/xamarin-android/pull/1886) Do not fallback in GetJavaToManagedType
