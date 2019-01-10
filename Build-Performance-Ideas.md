@@ -216,6 +216,14 @@ TargetFrameworkIdentifier=MonoAndroid anyway. No. 2 did not appear to help any._
 
     We should also skip processing of assemblies which are not `MonoAndroid`-profile assemblies, e.g. Xamarin.Forms .NETStandard assemblies.
 
+## Direct `.dex` generation
+
+Various bits of our build system produce `.java` files which are then compiled with `javac`, then "re-compiled" into `.dex` files.  (Such parts include `<GenerateJavaStubs/>` and `<GeneratePackageManagerJava/>`, among others.)
+
+It should be possible to directly emit `.dex` files within some contexts.  (Not *easy*, mind, but *possible*.)  This would avoid the overhead of invoking `javac` and `dx`.
+
+`@(AndroidJavaSource)` will still require the `javac` and `dx` invocations, and the `@(AndroidJavaLibrary)`/`@(EmbeddedJar)`/`@(EmbeddedReferenceJar)` build actions will still require `dx` invocations
+
 ## Mono.Cecil usage
 
 Many times throughout the build, we use
