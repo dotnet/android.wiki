@@ -131,6 +131,8 @@ More coming soon!
   Remove all usage of temp files in `GenerateJavaStubs`
 * [PR 2540](https://github.com/xamarin/xamarin-android/pull/2540):
   Use less temp files in `ResolveLibraryProjectImports`
+* [PR 2612](https://github.com/xamarin/xamarin-android/pull/2612)
+  Use System.Reflection.Metadata in the `<ResolveAssemblies/>` MSBuild task
 
 [Release Notes for Xamarin.Android 9.1](https://developer.xamarin.com/releases/android/xamarin.android_9/xamarin.android_9.1/)
 
