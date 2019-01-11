@@ -42,6 +42,8 @@ Type of measurements we use to analyze the runtime performance
 
 * Stop reading Android system properties on startup (and in general - we shouldn't need to use them at all in our runtime code). Android implements property store as a kernel driver and accessing the store is full of context switches, uses socket polling as well as puts up write barriers. We should replace use of system properties with a set of files to store them in the application directory. It might still be relevant, but on Pixel 3 we spend a total of `33462ns` (max `41357ns`, min `30105ns`) averaged over 20 runs (app rebuild, install, cold start) during our runtime init. That's `0.03ms` and doesn't seem worth spending time on **right now**
 
+* Interpreter?  Rumor has it that [mono's new interpreter](https://www.mono-project.com/news/2017/11/13/mono-interpreter/) is "reasonably fast," in that it can execute some methods in less time than it would take to normally JIT + execute that same method.  This makes it potentially interesting during process startup, when many methods are executed *only once*, e.g. `JNIEnv.Initialize()`, the `AndroidRuntime` constructor, and some others.  This would have a "cost" in larger `.apk` sizes (to include the interpreter), but the tradeoff may very well be worth it.
+
 # Improvements in progress
 
 * PR [1886](https://github.com/xamarin/xamarin-android/pull/1886) Do not fallback in GetJavaToManagedType
