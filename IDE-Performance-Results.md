@@ -64,7 +64,7 @@ This is a comparison between:
 
 # Conclusion
 
-The results seems support what we are seeing when profiling MSBuild
+The results seem to support what we are seeing when profiling MSBuild
 command-line, such as [Build Performance Results][results]. There is
 an element of the timings being *better* than command-line, since
 `MSBuild.exe` is reused and other build-related performance caching
