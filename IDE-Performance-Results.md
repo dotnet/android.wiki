@@ -61,3 +61,12 @@ This is a comparison between:
 | Third (xaml change) | 16.0 P2    | 00:32.5          | 00:02.7     | 00:35.2    |
 
 [results]: https://github.com/xamarin/xamarin-android/wiki/Build-Performance-Results
+
+# Conclusion
+
+The results seems support what we are seeing when profiling MSBuild
+command-line, such as [Build Performance Results][results].
+
+We think there might be a ~1 second performance regression in `Launch
+Time` in 16.0 P2. @jonathanpeppers will follow up with the IDE team to
+figure out what is happening there.
