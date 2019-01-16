@@ -10,15 +10,15 @@ picture of the devloop, as well as the exact experience developers get
 
 In each timing, I am merely pushing the "play" button (F5). We have
 timings for:
-- Preparation Time: Build + Deploy, the time it took for the
+- `Preparation Time`: Build + Deploy, the time it took for the
   Xamarin.Android MSBuild targets
-- Launch Time: app started + Mono debugging session started
-- Total Time: Preparation Time + Launch Time
+- `Launch Time`: app started + Mono debugging session started
+- `Total Time`: Preparation Time + Launch Time
 
 From the table, what are first/second/third?
-* First: start a debugging session after an initial checkout, after nuget restore.
-* Second: stop, new debugging session with no changes.
-* Third: stop, modify a XAML file, start debugging again.
+* `First`: start a debugging session after an initial checkout, after nuget restore.
+* `Second`: stop, new debugging session with no changes.
+* `Third`: stop, modify a XAML file, start debugging again.
 
 I used the same projects from [Build Performance Results][results]
 with a physical Google Pixel 3 device connected via USB.
