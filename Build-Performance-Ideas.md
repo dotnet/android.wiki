@@ -137,8 +137,12 @@ More coming soon!
 16.1? (future):
 * ~~[PR 2590](https://github.com/xamarin/xamarin-android/pull/2590):
   Linker improvements in Debug mode.~~
-* [PR 2612](https://github.com/xamarin/xamarin-android/pull/2612)
+* [PR 2612](https://github.com/xamarin/xamarin-android/pull/2612):
   Use System.Reflection.Metadata in the `<ResolveAssemblies/>` MSBuild task
+* [PR 2624](https://github.com/xamarin/xamarin-android/pull/2624):
+  Use System.Reflection.Metadata in the `<GetAdditionalResourcesFromAssemblies/>` MSBuild task.
+* [PR 2626](https://github.com/xamarin/xamarin-android/pull/2626):
+  `Install` can skip `Build` inside of IDEs.
 
 # Ideas for Future Releases
 
