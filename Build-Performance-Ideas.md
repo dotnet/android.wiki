@@ -189,7 +189,9 @@ There is a general perf issue, posted [here](https://github.com/xamarin/xamarin-
 ~See the [Github issue](https://github.com/xamarin/xamarin-android/issues/2100)
 for more detail.~
 
-## ~ConvertResourcesCases~ [DONE] (PR 2348)[https://github.com/xamarin/xamarin-android/pull/2348]
+## ~ConvertResourcesCases~ [DONE]
+
+Implemented in (PR 2348)[https://github.com/xamarin/xamarin-android/pull/2348]
 
 ~How about we make sure that Library projects and Bindings package the already~ 
 ~converted assets in the .zip files. Then we can skip these in the main app~
