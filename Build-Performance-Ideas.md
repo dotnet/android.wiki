@@ -464,6 +464,13 @@ task completes.
 
 One of the other problems we thought of was "What if the user cancels the build when a Task is not running". Or if the build is NOT in the WaitAll task.. The solution there is to implement `IDisposable` on the `TaskManager`. Because we are registering it as part of `RegisteredTaskObjectLifetime.Build`, it should be disposed of if the user cancels or when the build completes. If the build completes then we should have got through the `Wait` Task already so all the registered tasks will be complete. On Cancellation, the `CancellationTokenSource` on the `TaskManager` should be Canceled. 
 
+## Allow users to fast dev custom debug files
+
+Currently the fast dev `.__override__` directory can only be used by our build system. Should we look at
+expanding it to allow users to fast deploy custom files to the fast deployment directory. Files such as test sqlite databases, game textures and models or Json files. This could be handled via the `@(Content)` item group or via a new `@(FastDevUserFiles)` item group. 
+
+We could then perhaps provide support for loading such files by overriding the `AppContext.BaseDirectory` to point at the `.__override__` directory so users can use a normal `File.Open`. 
+
 ## Silly Ideas:
 
 Should we move the linker to a separate process?
