@@ -134,7 +134,7 @@ More coming soon!
 
 [Release Notes for Xamarin.Android 9.1](https://developer.xamarin.com/releases/android/xamarin.android_9/xamarin.android_9.1/)
 
-16.1? (future):
+16.1 (future):
 * ~~[PR 2590](https://github.com/xamarin/xamarin-android/pull/2590):
   Linker improvements in Debug mode.~~
 * [PR 2612](https://github.com/xamarin/xamarin-android/pull/2612):
@@ -143,6 +143,8 @@ More coming soon!
   Use System.Reflection.Metadata in the `<GetAdditionalResourcesFromAssemblies/>` MSBuild task.
 * [PR 2626](https://github.com/xamarin/xamarin-android/pull/2626):
   `Install` can skip `Build` inside of IDEs.
+* [PR 2643](https://github.com/xamarin/xamarin-android/pull/2643):
+  `<GenerateJavaStubs/>` should only load/evaluate `TargetFrameworkIdentifier=MonoAndroid` assemblies.
 
 # Ideas for Future Releases
 
