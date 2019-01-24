@@ -478,3 +478,26 @@ We could then perhaps provide support for loading such files by overriding the `
 ## Silly Ideas:
 
 Should we move the linker to a separate process?
+
+## Can we support a "daemon" mode?
+
+On Windows, `dotnet build`, etc. long-lived processes are used to improve build performance. `MSBuild.exe` and `VBCSCompiler.exe` (Roslyn) stay running, so their startup time is avoided during incremental builds. Can we use this idea in Xamarin.Android?
+
+### aapt2
+
+`aapt2` has a new "daemon mode" feature in the [latest 2.19 release](https://android.googlesource.com/platform/frameworks/base/+/master/tools/aapt2/readme.md). We
+
+In order to use this for `aapt2` we would need to:
+- Download the latest bits for `aapt2` from Maven, and ship them (their license should be OK). The Android SDK ships outdated versions of `aapt2`, and customers can use different versions of the Android SDK anyway...
+- Add daemon-mode support for `<Aapt2Compile/>` and `<Aapt2Link/>` MSBuild tasks
+
+### Java
+
+Can we keep a Java daemon running all the time?
+
+We call `java.exe` to run various jar files:
+- `apksigner.jar`
+- `dx.jar` (or `r8.jar`)
+- `proguard.jar`
+
+Can we use a daemon to reduce JVM startup time? gradle does this. Can we actually use gradle (or something else) to make this work?
