@@ -485,7 +485,7 @@ On Windows, `dotnet build`, etc. long-lived processes are used to improve build 
 
 ### aapt2
 
-`aapt2` has a new "daemon mode" feature in the [latest 2.19 release](https://android.googlesource.com/platform/frameworks/base/+/master/tools/aapt2/readme.md). We
+`aapt2` has a new "daemon mode" feature in the [latest 2.19 release](https://android.googlesource.com/platform/frameworks/base/+/master/tools/aapt2/readme.md).
 
 In order to use this for `aapt2` we would need to:
 - Download the latest bits for `aapt2` from Maven, and ship them (their license should be OK). The Android SDK ships outdated versions of `aapt2`, and customers can use different versions of the Android SDK anyway...
