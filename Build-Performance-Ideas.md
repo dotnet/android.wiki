@@ -497,6 +497,7 @@ Can we keep a Java daemon running all the time?
 
 We call `java.exe` to run various jar files:
 - `apksigner.jar`
+- `desugar_deploy.jar`
 - `dx.jar` (or `r8.jar`)
 - `proguard.jar`
 
