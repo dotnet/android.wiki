@@ -9,11 +9,18 @@ Type of measurements we use to analyze the runtime performance
 * Profiler - we use manual measurements with profiler to analyze the performance of the managed code. Usually the calls, alloc and sample reports.
    * NDK [native profiler](https://android.googlesource.com/platform/system/extras/+/master/simpleperf/doc/README.md) can be used to profile Mono + Xamarin.Android native runtimes
 
+* JIT times measurements
+  We can now measure the JIT time per method, using the `debug.mono.log=timing` property and on device `methods.txt` output.
+
+  * Example of [JIT times](https://gist.github.com/radekdoulik/fdb355af0ea4ae34ac46200f6b1c8a48) on Pixel XL 2, when running [Xamarin.Forms test](https://github.com/xamarin/xamarin-android/tree/master/tests/Xamarin.Forms-Performance-Integration)
+
 # Findings
 
 * Not preloading all app assemblies during runtime init (`Java_mono_android_Runtime_init` in `monodroid-glue.cc`) buys us 100ms.
 * Application started via an Intent is ~2.5x **slower** than one started "normally" by clicking the app icon in the launcher (sometimes even slower than that - e.g. logger initialization in managed code takes ~4ms with normal startup, 28ms with the "Intent" one). Measured on Pixel 3 XL. Nobody knows why it happens, yet.
 * `Xamarin.Forms` apparently attempt to reflection-load all the assemblies in the app, this causes our savings in the native init code to disappear once we hit the managed land.
+
+* It is important to consider the time to JIT as it takes about 50% of the app startup time
 
 # Ideas
 
