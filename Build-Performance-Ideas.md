@@ -100,7 +100,7 @@ More coming soon!
 * [PR 2105](https://github.com/xamarin/xamarin-android/pull/2105):
   Java.Interop is no longer a PCL.
 
-16.0 P1:
+Visual Studio 2019 RC (16.0):
 * [PR 2128](https://github.com/xamarin/xamarin-android/pull/2128):
   `_CopyIntermediateAssemblies` improvements
 * [PR 2129](https://github.com/xamarin/xamarin-android/pull/2129):
@@ -117,8 +117,6 @@ More coming soon!
   Optimize MSBuild `$(AssemblySearchPaths)`
 * [PR 2309](https://github.com/xamarin/xamarin-android/pull/2309):
   Remove unused `Inputs` and `Outputs` from MSBuild targets
-
-16.0 P2 (future):
 * [PR 2019](https://github.com/xamarin/xamarin-android/pull/2019):
   D8/R8 integration
 * [PR 2328](https://github.com/xamarin/xamarin-android/pull/2328):
@@ -132,7 +130,7 @@ More coming soon!
 * [PR 2540](https://github.com/xamarin/xamarin-android/pull/2540):
   Use less temp files in `ResolveLibraryProjectImports`
 
-[Release Notes for Xamarin.Android 9.1](https://developer.xamarin.com/releases/android/xamarin.android_9/xamarin.android_9.1/)
+[Release Notes for Xamarin.Android 9.2](https://docs.microsoft.com/en-us/xamarin/android/release-notes/9/9.2)
 
 16.1 (future):
 * ~~[PR 2590](https://github.com/xamarin/xamarin-android/pull/2590):
@@ -145,6 +143,8 @@ More coming soon!
   `Install` can skip `Build` inside of IDEs.
 * [PR 2643](https://github.com/xamarin/xamarin-android/pull/2643):
   `<GenerateJavaStubs/>` should only load/evaluate `TargetFrameworkIdentifier=MonoAndroid` assemblies.
+* [PR 2896](https://github.com/xamarin/xamarin-android/pull/2896):
+  We don't need to invoke `aapt` to create `R.java` for libraries.
 
 # Ideas for Future Releases
 
