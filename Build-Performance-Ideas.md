@@ -143,6 +143,8 @@ Visual Studio 2019 RC (16.0):
   `Install` can skip `Build` inside of IDEs.
 * [PR 2643](https://github.com/xamarin/xamarin-android/pull/2643):
   `<GenerateJavaStubs/>` should only load/evaluate `TargetFrameworkIdentifier=MonoAndroid` assemblies.
+
+16.2 (future):
 * [PR 2896](https://github.com/xamarin/xamarin-android/pull/2896):
   We don't need to invoke `aapt` to create `R.java` for libraries.
 
