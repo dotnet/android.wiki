@@ -76,15 +76,13 @@ More coming soon!
 
 # Improvements Released
 
-15.9 P1/P2:
+Visual Studio 2019 (15.9):
 * [PR 1957](https://github.com/xamarin/xamarin-android/pull/1957):
   Design-time builds were causing *full* builds to "always build" and
   not building incrementally.
 * [PR 1938](https://github.com/xamarin/xamarin-android/pull/1938):
   `ResolveSdks` caches the output of `java -version` and `javac -version`
   in memory, speeding up builds with multiple Xamarin.Android projects.
-
-15.9 P3:
 * [PR 2088](https://github.com/xamarin/xamarin-android/pull/2088):
   Fix incremental builds for Xamarin.Forms projects.
 * [PR 2093](https://github.com/xamarin/xamarin-android/pull/2093):
@@ -99,6 +97,8 @@ More coming soon!
   Leave `classes.zip` uncompressed, to speed up `javac` and `dx`
 * [PR 2105](https://github.com/xamarin/xamarin-android/pull/2105):
   Java.Interop is no longer a PCL.
+
+[Release Notes for Xamarin.Android 9.1](https://docs.microsoft.com/en-us/xamarin/android/release-notes/9/9.1)
 
 Visual Studio 2019 RC (16.0):
 * [PR 2128](https://github.com/xamarin/xamarin-android/pull/2128):
