@@ -147,6 +147,8 @@ Visual Studio 2019 RC (16.0):
 16.2 (future):
 * [PR 2896](https://github.com/xamarin/xamarin-android/pull/2896):
   We don't need to invoke `aapt` to create `R.java` for libraries.
+* [PR 2930](https://github.com/xamarin/xamarin-android/pull/2930):
+  Perf improvements for `<GetImportedLibraries/>`
 
 # Ideas for Future Releases
 
