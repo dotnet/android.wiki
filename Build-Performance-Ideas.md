@@ -151,6 +151,8 @@ Visual Studio 2019 RC (16.0):
   Perf improvements for `<GetImportedLibraries/>`
 * [PR 2934](https://github.com/xamarin/xamarin-android/pull/2934):
   Filter for `TargetFrameworkIdentifer=MonoAndroid` for two MSBuild targets
+* [PR 2945](https://github.com/xamarin/xamarin-android/pull/2945):
+  `_LinkAssembliesNoShrink` MSBuild target can skip non-MonoAndroid assemblies in Debug mode.
 
 # Ideas for Future Releases
 
