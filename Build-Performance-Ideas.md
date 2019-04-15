@@ -155,6 +155,8 @@ Visual Studio 2019 RC (16.0):
   `_LinkAssembliesNoShrink` MSBuild target can skip non-MonoAndroid assemblies in Debug mode.~~
 * [PR 2952](https://github.com/xamarin/xamarin-android/pull/2952):
   Removed *lots* of unnecessary log messages.
+* [PR 2975](https://github.com/xamarin/xamarin-android/pull/2975):
+  Cache `aapt2 version` call across builds
 
 # Ideas for Future Releases
 
