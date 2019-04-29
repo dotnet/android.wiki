@@ -162,7 +162,8 @@ Visual Studio 2019 RC (16.0):
 
 xamarin-android/master:
 
-* [PR 3044]: https://github.com/xamarin/xamarin-android/pull/3044
+* [PR 3044](https://github.com/xamarin/xamarin-android/pull/3044):
+  Don't generate the `linksrc` directory for Debug builds
 
 # Ideas for Future Releases
 
