@@ -132,7 +132,7 @@ Visual Studio 2019 RC (16.0):
 
 [Release Notes for Xamarin.Android 9.2](https://docs.microsoft.com/en-us/xamarin/android/release-notes/9/9.2)
 
-16.1 (future):
+16.1:
 * ~~[PR 2590](https://github.com/xamarin/xamarin-android/pull/2590):
   Linker improvements in Debug mode.~~
 * [PR 2612](https://github.com/xamarin/xamarin-android/pull/2612):
@@ -157,6 +157,10 @@ Visual Studio 2019 RC (16.0):
   Removed *lots* of unnecessary log messages.
 * [PR 2975](https://github.com/xamarin/xamarin-android/pull/2975):
   Cache `aapt2 version` call across builds
+
+xamarin-android/master:
+
+* [PR 3044]: https://github.com/xamarin/xamarin-android/pull/3044
 
 # Ideas for Future Releases
 
