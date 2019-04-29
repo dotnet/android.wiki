@@ -144,6 +144,8 @@ Visual Studio 2019 RC (16.0):
 * [PR 2643](https://github.com/xamarin/xamarin-android/pull/2643):
   `<GenerateJavaStubs/>` should only load/evaluate `TargetFrameworkIdentifier=MonoAndroid` assemblies.
 
+[Release Notes for Xamarin.Android 9.3](https://docs.microsoft.com/en-us/xamarin/android/release-notes/9/9.3)
+
 16.2 (future):
 * [PR 2896](https://github.com/xamarin/xamarin-android/pull/2896):
   We don't need to invoke `aapt` to create `R.java` for libraries.
