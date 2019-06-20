@@ -1,6 +1,7 @@
 Xamarin.Android build times are a key pain point for developers.
 
 Parts of the build Xamarin.Android does not have control over:
+
 - `aapt` to process Android resources
 - `javac` to compile Java code to `*.class` files
 - `dx` (or soon `d8`)  to convert compiled Java code to Android dex
@@ -69,10 +70,6 @@ Some of the well-known targets that take up time are:
 - [GenerateJavaStubs](https://github.com/xamarin/xamarin-android/blob/d373e31a6c7ca0132ab78d92fc4dfdd5a51be391/src/Xamarin.Android.Build.Tasks/Tasks/GenerateJavaStubs.cs)
 
 These are purely under our control, and we should improve them!
-
-# Improvements In Progress
-
-More coming soon!
 
 # Improvements Released
 
@@ -167,24 +164,7 @@ xamarin-android/master:
 
 # Ideas for Future Releases
 
-## New D8/R8 Android Dex Compilers
-
-Java compilation steps in all Android apps do the following:
-1. `javac` compiles to `*.class` files
-2. `*.class` files go to a single `*.jar` (or in Xamarin.Android's case `classes.zip`)
-3. `dx.jar` converts compiled Java bytecode to Android "dex" format
-
-Google has released a new tool to handle step No. 3, [d8](https://android-developers.googleblog.com/2017/08/next-generation-dex-compiler-now-in.html).
-
-It should give us the following benefits:
-- `d8` should have some minor performance improvements over `dx`
-- `r8` (you could think of as an extension of `d8`) can perform code shrinking and dexing at the same time.
-  This gives apps that currently use `ProGuard` a performance boost.
-- Google will likely drop support for `dx` at some point in the future.
-
-We have merged support for `d8`/`r8` in Xamarin.Android [here](https://github.com/xamarin/xamarin-android/pull/2019).
-
-## Aapt2
+## System-Wide Aapt2 Caches
 
 We should investigate using a system-wide `Aapt2` cache on NuGet
 packages. This would speed up `<Aapt />` build times across projects.
@@ -195,159 +175,39 @@ details.
 
 There is a general perf issue, posted [here](https://github.com/xamarin/xamarin-android/issues/2121).
 
-## ~ConvertResourcesCases~ [DONE]
-
-~This task runs twice during the build:~
-- ~Once before `<Aapt />` to fix casing~
-- ~Once after `<GenerateJavaStubs />` to replace custom view package names~
-
-1. ~The work in this task doesn't need to happen in both places. So we
-   should split this into two MSBuild tasks.~
-
-2. ~The current task uses 2x sets of temp files. When refactoring we
-   should avoid this being needed.~
-
-~See the [Github issue](https://github.com/xamarin/xamarin-android/issues/2100)
-for more detail.~
-
-## ~ConvertResourcesCases~ [DONE]
-
-Implemented in (PR 2348)[https://github.com/xamarin/xamarin-android/pull/2348]
-
-~How about we make sure that Library projects and Bindings package the already~ 
-~converted assets in the .zip files. Then we can skip these in the main app~
-~as they were already converted.~ 
-
-~We might need to figure out how to deal with Custom Views. But support~ 
-~libraries should not include those afaik~
-
 ## GenerateJavaStubs
 
-1. ~A list of assemblies is passed to
-   [JavaTypeScanner](https://github.com/xamarin/java.interop/blob/80b4f4eb578283a1eefa1f476474dccb15769e5b/src/Java.Interop.Tools.JavaCallableWrappers/Java.Interop.Tools.JavaCallableWrappers/JavaTypeScanner.cs#L30)
-   in Java.Interop. We should investigate if `Parallel.ForEach` would
-   help here.~
+We should optimize `<GenerateJavaStubs/>` so that it takes assemblies
+into consideration, so that it skips processing of assemblies which
+have not changed.
 
-~[PR 365 here](https://github.com/xamarin/java.interop/pull/365)~
+For example, perhaps we should have a per-assembly output directory +
+`.stamp` file, and only update that directory if the assembly has
+changed.
 
-_It turns out it is not possible to implement this with Mono.Cecil not
-being thread-safe. See discussion [here](https://github.com/xamarin/java.interop/pull/365#pullrequestreview-152080665)._
-
-2. ~We should investigate if we can pass in *less* assemblies. For
-   example, we don't need to look at `netstandard`, PCLs, etc.~
-
-_After investigation, I determined most all of these assemblies were
-TargetFrameworkIdentifier=MonoAndroid anyway. No. 2 did not appear to help any._
-
-3. We should optimize `<GenerateJavaStubs/>` so that it takes assemblies into consideration, so that it skips processing of assemblies which have not changed.
-
-    For example, perhaps we should have a per-assembly output directory + .stamp file, and only update that directory if the assembly has changed.
-
-    We should also skip processing of assemblies which are not `MonoAndroid`-profile assemblies, e.g. Xamarin.Forms .NETStandard assemblies.
+We should also skip processing of assemblies which are not
+`MonoAndroid`-profile assemblies, e.g. Xamarin.Forms .NETStandard
+assemblies.
 
 ## Direct `.dex` generation
 
-Various bits of our build system produce `.java` files which are then compiled with `javac`, then "re-compiled" into `.dex` files.  (Such parts include `<GenerateJavaStubs/>` and `<GeneratePackageManagerJava/>`, among others.)
+Various bits of our build system produce `.java` files which are then
+compiled with `javac`, then "re-compiled" into `.dex` files.  (Such
+parts include `<GenerateJavaStubs/>` and
+`<GeneratePackageManagerJava/>`, among others.)
 
-It should be possible to directly emit `.dex` files within some contexts.  (Not *easy*, mind, but *possible*.)  This would avoid the overhead of invoking `javac` and `dx`.
+It should be possible to directly emit `.dex` files within some
+contexts.  (Not *easy*, mind, but *possible*.)  This would avoid the
+overhead of invoking `javac` and `dx`.
 
-`@(AndroidJavaSource)` will still require the `javac` and `dx` invocations, and the `@(AndroidJavaLibrary)`/`@(EmbeddedJar)`/`@(EmbeddedReferenceJar)` build actions will still require `dx` invocations
+`@(AndroidJavaSource)` will still require the `javac` and `dx`
+invocations, and the
+`@(AndroidJavaLibrary)`/`@(EmbeddedJar)`/`@(EmbeddedReferenceJar)`
+build actions will still require `dx` invocations.
 
-## Mono.Cecil usage
-
-Many times throughout the build, we use
-[DirectoryAssemblyResolver](https://github.com/xamarin/java.interop/blob/master/src/Java.Interop.Tools.Cecil/Java.Interop.Tools.Cecil/DirectoryAssemblyResolver.cs)
-to traverse through all the resolved assemblies.
-
-1. We should do an experiment to be sure if we are using Mono.Cecil
-   most efficiently. If we are just finding assembly references, is
-   Mono.Cecil doing too much? Could a simpler approach find assembly
-   references, etc.?
-
-2. Can we cache a readonly, `InMemory` instance of
-   `DirectoryAssemblyResolver` with everything loaded up? So we don't
-   go find all the assemblies over and over.
-
-In theory, multithreaded Cecil usage *is* possible, but would require that we have a *per-thread* `DirectoryAssemblyResolver` instance, each instance of which loads assemblies with `FileShare.Read`, so that each thread can separately load assemblies.  You can then imagine splitting up the User assemblies to process across N threads, each thread processing its set of assemblies and separately loading all dependencies.  Dependencies would thus be "duplicated" across threads, but things should actually work safely.
-
-## StripEmbeddedLibraries
-
-Related to `Mono.Cecil` usage, the
-[StripEmbeddedLibraries](https://github.com/xamarin/xamarin-android/blob/d373e31a6c7ca0132ab78d92fc4dfdd5a51be391/src/Xamarin.Android.Build.Tasks/Tasks/StripEmbeddedLibraries.cs)
-task can take 1-2 seconds, and it mainly removes
-`__AndroidLibraryProjects__.zip` from assemblies.
-
-1. ~Can this work be moved to the linker? [Github issue](https://github.com/xamarin/xamarin-android/issues/1092)~
-
-~[PR 2162](https://github.com/xamarin/xamarin-android/pull/2162)~
-
-2. Should this work also be done for debug builds?
-
-When building a default Xamarin.Forms project template, I noticed
-there are ~9MB of support library assemblies! I suspect a reasonable
-portion of the size could be `AndroidResource` files (we should look).
-Stripping these files will slow down the build, but speed up
-deployment and assembly loading at runtime. The tradeoff could be
-worth it.
-
-Another thing to look into is Xamarin.Form's
-[XamlC](https://github.com/xamarin/Xamarin.Forms/blob/5eef663b39e4e4aca57bc65e4df0277742d895e6/Xamarin.Forms.Build.Tasks/XamlCTask.cs)
-MSBuild task. Xamarin.Forms apps using shared projects are
-considerably slower running `XamlC`, because they have to load the
-~9MB of support libraries. If we end up stripping the assemblies
-during debug builds, we should make sure `XamlC` can take advantage of
-this as well.
-
-## CreateMultiDexMainDexClassList
-
-Currently, `CreateMultiDexMainDexClassList` invokes proguard.bat to generate this class. If a user is also using Proguard, it seems we are calling into `proguard.bat` twice. This might be unavoidable and could potentially be improved with R8 support.
-
-```
-4>     2760 ms  CreateMultiDexMainDexClassList             1 calls
-4>     2866 ms  Proguard                                   1 calls
-```
-
-## ResolveLibraryProjectImports and GetAdditionalResourcesFromAssemblies
-
-The `ResolveLibraryProjectImports` MSBuild task runs before `Compile`,
-and its main job is to extract `__AndroidLibraryProjects__.zip` for
-all referenced assemblies.
-
-`GetAdditionalResourcesFromAssemblies` runs after
-`ResolveLibraryProjectImports`, and mostly provides functionality for
-downloading files for older versions of the support libraries (24.x
-and older). Newer versions of the support library use
-Xamarin.Build.Download in its place.
-
-Both of these MSBuild tasks uses Mono.Cecil to open every assembly.
-
-Some thoughts to speed things up:
-- Could we run a task at the beginning of the build, in which its main
-  job is to look at incoming assemblies and "classify" them with
-  existing metadata?
-- Could these tasks be skipped entirely in some cases?
-
-Classifications for each assembly such as:
-- Does the assembly need `GetAdditionalResourcesFromAssemblies`?
-- Does the assembly need `ResolveLibraryProjectImports`?
-- Does the assembly have native libraries? (To be used in `BuildApks`)
-
-## BuildApks
-
-This MSBuild task's main job is to create the final APK file.
-
-One of the parts that could use improvement, is that `BuildApk` uses
-Mono.Cecil to look at every referenced assembly and copy native
-libraries (so files) directory from `EmbeddedResource` to the APK
-file.
-
-Some ideas:
-- Could this happen in an earlier task?
-- Could we extract these files to disk so this work can be done
-  incrementally?
-
-The goal here would be that we shouldn't need to look at every
-assembly each time an APK is built, but only during the first build.
+_NOTE: this is likely not a viable option. The Android designer needs
+`.class` files, it does not operate against Android-specific `.dex`
+files._
 
 ## General Ideas
 
@@ -393,17 +253,6 @@ Thus, to support `$(ProduceReferenceAssembly)=True`, we need to change our build
 It turns out that the reference assembly contains `EmbeddedResource` inside it! So modifying XAML causes the Xamarin.Android head to rebuild! This prevents the feature from helping us at all...
 
 Issue is being fixed in the next Dev16 release: https://github.com/dotnet/roslyn/issues/31197
-
-## Whitelist the Support Libraries?
-
-The Android support libraries that Xamarin provides on NuGet are generally in every app. They are also quite large if using all of them: totaling around 9MB of assemblies.
-
-The thought here is if we could "skip" looking at these assemblies in various places during the build. Because we *know* for certain they may not need to be looked at.
-
-Examples are:
-- `ConvertResourcesCases`
-- `ConvertCustomView`
-- `LinkAssemblies` in debug mode. Can we skip the `FixAbstractMethodsStep` step?
 
 ## Running Tasks in Parallel
 
@@ -494,7 +343,7 @@ expanding it to allow users to fast deploy custom files to the fast deployment d
 
 We could then perhaps provide support for loading such files by overriding the `AppContext.BaseDirectory` to point at the `.__override__` directory so users can use a normal `File.Open`. 
 
-## Silly Ideas:
+## Silly Ideas
 
 Should we move the linker to a separate process?
 
@@ -502,7 +351,7 @@ Should we move the linker to a separate process?
 
 On Windows, `dotnet build`, etc. long-lived processes are used to improve build performance. `MSBuild.exe` and `VBCSCompiler.exe` (Roslyn) stay running, so their startup time is avoided during incremental builds. Can we use this idea in Xamarin.Android?
 
-### aapt2
+### Aapt2 Daemon Mode
 
 `aapt2` has a new "daemon mode" feature in the [latest 2.19 release](https://android.googlesource.com/platform/frameworks/base/+/master/tools/aapt2/readme.md).
 
@@ -510,7 +359,7 @@ In order to use this for `aapt2` we would need to:
 - Download the latest bits for `aapt2` from Maven, and ship them (their license should be OK). The Android SDK ships outdated versions of `aapt2`, and customers can use different versions of the Android SDK anyway...
 - Add daemon-mode support for `<Aapt2Compile/>` and `<Aapt2Link/>` MSBuild tasks
 
-### Java
+### Java Daemon
 
 Can we keep a Java daemon running all the time?
 
@@ -520,4 +369,22 @@ We call `java.exe` to run various jar files:
 - `dx.jar` (or `r8.jar`)
 - `proguard.jar`
 
-Can we use a daemon to reduce JVM startup time? gradle does this. Can we actually use gradle (or something else) to make this work?
+Can we use a daemon to reduce JVM startup time? gradle does this. Can
+we use an existing tool to do this?
+
+@jonathanpeppers did an experiment using Facebook's nailgun:
+
+https://github.com/facebook/nailgun
+
+It is a Java daemon used by Facebook's [Buck](https://buck.build/)
+build system.
+
+A comparison of running `d8.jar` through a running nailgun server:
+
+* 1st (cold): ~12 seconds
+* 2nd: ~7 seconds
+* 3rd: ~5 seconds
+
+Beyond the 3rd run, it was stable at ~5 seconds.
+
+Unfortunately nailgun opens a TCP port on localhost to function. We may need to avoid doing this and implement something ourselves instead.
