@@ -143,7 +143,7 @@ Visual Studio 2019 RC (16.0):
 
 [Release Notes for Xamarin.Android 9.3](https://docs.microsoft.com/en-us/xamarin/android/release-notes/9/9.3)
 
-16.2 (future):
+16.2:
 * [PR 2896](https://github.com/xamarin/xamarin-android/pull/2896):
   We don't need to invoke `aapt` to create `R.java` for libraries.
 * [PR 2930](https://github.com/xamarin/xamarin-android/pull/2930):
@@ -156,11 +156,6 @@ Visual Studio 2019 RC (16.0):
   Removed *lots* of unnecessary log messages.
 * [PR 2975](https://github.com/xamarin/xamarin-android/pull/2975):
   Cache `aapt2 version` call across builds
-
-xamarin-android/master:
-
-* [PR 3044](https://github.com/xamarin/xamarin-android/pull/3044):
-  Don't generate the `linksrc` directory for Debug builds
 
 # Ideas for Future Releases
 
