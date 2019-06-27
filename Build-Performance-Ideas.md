@@ -366,6 +366,21 @@ expanding it to allow users to fast deploy custom files to the fast deployment d
 
 We could then perhaps provide support for loading such files by overriding the `AppContext.BaseDirectory` to point at the `.__override__` directory so users can use a normal `File.Open`. 
 
+## Make ManagedResourceParser support incremental building.
+
+Currently the `ManagedResourceParser` has two modes. First as the quickest is it will
+parse the `R.txt` from the `$(IntermediateOutputPath)` which `aapt(2)` produces. 
+The second mode is to open and parser ALL the resources in both the app and any
+support/referenced libraries. 
+
+One of the things that happens is if the user updates a layout, we can not use
+the `R.txt` file as it could be out of date. So we need to run the second mode. 
+But do we really need to parse the ALL the resources again? No!!!
+
+In order to do this we need to know which id's came from which files. Once we
+have that information we can figure out which layout file changed and then 
+make sure those id's are all correct (add/remove etc). 
+
 ## Silly Ideas
 
 Should we move the linker to a separate process?
