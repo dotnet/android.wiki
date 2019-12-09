@@ -118,4 +118,4 @@ Counters:
 		Methods JITted using LLVM      : 0
 ```
 
-We can not take a look at the data and see where the time is going.
+We can now take a look at the data and see where the time is going.
