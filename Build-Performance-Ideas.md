@@ -397,6 +397,14 @@ In order to use this for `aapt2` we would need to:
 - ~~Download the latest bits for `aapt2` from Maven, and ship them (their license should be OK). The Android SDK ships outdated versions of `aapt2`, and customers can use different versions of the Android SDK anyway...~~
 - Add daemon-mode support for `<Aapt2Compile/>` and `<Aapt2Link/>` MSBuild tasks
 
+### Aapt2 Compile --zip
+
+`aapt2 compile` now has a `--zip` argument. This takes a zip file which can then be used to 
+build the `flata` archive. We should investigate if we can pass `.aar` files to this directly
+AND also rework our internal AndroidManagedArchive.zip file thingy to contain a folder structure
+which is compatible. That way we might be able to save some `ms` by not unpacking this data to 
+disk.
+
 ### Java Daemon
 
 Can we keep a Java daemon running all the time?
