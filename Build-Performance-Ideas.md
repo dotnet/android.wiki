@@ -395,7 +395,7 @@ On Windows, `dotnet build`, etc. long-lived processes are used to improve build 
 
 In order to use this for `aapt2` we would need to:
 - ~~Download the latest bits for `aapt2` from Maven, and ship them (their license should be OK). The Android SDK ships outdated versions of `aapt2`, and customers can use different versions of the Android SDK anyway...~~
-- Add daemon-mode support for `<Aapt2Compile/>` and `<Aapt2Link/>` MSBuild tasks
+- Add daemon-mode support for `<Aapt2Compile/>` and `<Aapt2Link/>` MSBuild tasks [PR 4190](https://github.com/xamarin/xamarin-android/pull/4190)
 
 ### Aapt2 Compile --zip
 
