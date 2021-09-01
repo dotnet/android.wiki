@@ -57,7 +57,7 @@ Within Visual Studio 2019:
 
  1. Click **Tools** > **Options…**
  2. Within the left-hand tree of the **Options** dialog box, select **Xamarin** > **Android Settings**:
-    ![Visual Studio 2019 Options Dialog](iamges/vswin-options-dialog.png)
+    ![Visual Studio 2019 Options Dialog](images/vswin-options-dialog.png)
  3. Within the right-hand panel of the **Options** dialog box, click the ***…*** button next to the **Java Development Kit Location** path.  This presents the **JDK Configuration** dialog box:
     ![Visual Studio 2019 JDK Configuration Didalog](images/vswin-jdk-configuration.png)
  4. Within the **JDK Configuration** dialog box, select the **Configure an existing JDK installation (Advanced Users)** radio button, then click the **Browse** button.
