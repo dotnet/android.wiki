@@ -25,11 +25,11 @@ The [Xamarin.Android Designer](https://docs.microsoft.com/en-us/xamarin/android/
 
 In Visual Studio 2019, the Xamarin.Android Designer will display:
 
-TODO: image
+![Xamarin.Android Designer error message on Windows](images/vswin-designer-error.png)
 
 In Visual Studio for Mac 8.10, the Xamarin.Android Designer will display:
 
-TODO: image
+![Xamarin.Android Designer error message on macOS](images/vsmac-designer-error.png)
 
 # Configuring JDK-11
 
@@ -56,8 +56,10 @@ Once JDK-11 has been installed, the JDK path can be configured within Visual Stu
 Within Visual Studio 2019:
 
  1. Click **Tools** > **Options…**
- 2. Within the left-hand tree of the **Options** dialog box, select **Xamarin** > **Android Settings**
- 3. Within the right-hand panel of the **Options** dialog box, click the ***…*** button next to the **Java Development Kit Location** path.  This presents the **JDK Configuration** dialog box.
+ 2. Within the left-hand tree of the **Options** dialog box, select **Xamarin** > **Android Settings**:
+    ![Visual Studio 2019 Options Dialog](iamges/vswin-options-dialog.png)
+ 3. Within the right-hand panel of the **Options** dialog box, click the ***…*** button next to the **Java Development Kit Location** path.  This presents the **JDK Configuration** dialog box:
+    ![Visual Studio 2019 JDK Configuration Didalog](iamges/vswin-jdk-configuration.png)
  4. Within the **JDK Configuration** dialog box, select the **Configure an existing JDK installation (Advanced Users)** radio button, then click the **Browse** button.
  5. Within the **Browse For Folder** dialog box, navigate to *C:\Program Files\Microsoft\jdk-11.0.12.7-hotspot*, then click **OK**.
  6. Back within the **JDK Configuration** dialog box, click **Continue**
@@ -76,9 +78,12 @@ Within Visual Studio for Mac 8.10:
  1. Click **Visual Studio** > **Preferences…**
  2. Within the left-hand tree of the the **Preferences** dialog, select **Projects** > **SDK Locations** > **Android**.
  3. Within the right-hand panel of the **Preferences** dialog, select the **Locations** tab.
+    ![Visual Studio for Mac Preferences Dialog](images/vsmac-preferences.png)
  4. Click the **…** button to the right of **Java SDK (JDK) Location**.  This opens a directory selection window.
  5. Within the directory selection window, press Command+Shift+G and Go to the folder */Library/Java/JavaVirtualMachines/microsoft-11.jdk/Contents/Home*, then click **Select Directory**.
  6. Within the **Preferences** dialog, click **OK**.
+
+Builds after this point will use JDK-11.
 
 To use JDK 1.8, follow steps (1)…(3), then click the **Reset to Defaults** button.
 
