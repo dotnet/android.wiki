@@ -1,14 +1,10 @@
 Xamarin.Android 12.0 adds support for [Android 12](https://developer.android.com/about/versions/12)/API-31.
 
-APIs added to Android 12/API-31 may be used by changing the `$(TargetFrameworkVersion)` MSBuild property to `v12.0`:
+To use the APIs added in Android 12/API-31, the following steps must be done:
 
-```xml
-<PropertyGroup>
-  <TargetFrameworkVersion>12.0</TargetFrameworkVersion>
-</PropertyGroup>
-```
-
-Building for Android 12/API-31 *requires* the use of JDK-11 in order to build apps.  See the [Installing JDK-11](#installing-jdk-11) section for details.
+ 1. [Install JDK-11 and configure Visual Studio to use JDK-11](#install-jdk).
+ 2. [Install API-31](#install-platform)
+ 3. [Set `$(TargetFrameworkVersion)` to v12.0](#set-tfv).
 
 *However*, configuring [Visual Studio 2019](https://visualstudio.microsoft.com/vs/) or [Visual Studio for Mac 8](https://visualstudio.microsoft.com/vs/mac/) to use JDK-11 will prevent other features from working correctly.  See the [JDK 11-Caused Regressions](#regressions) section for details.  It will not be possible to target Android 12.0/API-31 and use e.g. the Xamarin.Android Designer at the same time.  This will be fixed in a future release.
 
@@ -31,7 +27,10 @@ In Visual Studio for Mac 8.10, the Xamarin.Android Designer will display:
 
 ![Xamarin.Android Designer error message on macOS](images/vsmac-designer-error.png)
 
-# Configuring JDK-11
+
+<a name="install-jdk" />
+
+# Install JDK-11 and Configure Visual Studio to use JDK-11
 
 JDK-11 will *not* be installed by default in Visual Studio 2019 and Visual Studio for Mac 8.10.
 
@@ -87,3 +86,47 @@ Builds after this point will use JDK-11.
 
 To use JDK 1.8, follow steps (1)…(3), then click the **Reset to Defaults** button.
 
+
+<a name="install-platform" />
+
+# Install API-31
+
+In order to use Android 12/API-31 APIs, an appropriate `android.jar` must be installed.  This can be done within the *Android SDK Manager*.
+
+To open the Android SDK Manager within Visual Studio 2019, click **Tools** > **Android** > **Android SDK Manager…**.
+
+To open the Android SDK Manager within Visual Studio for Mac 8.10, click **Tools** > **SDK Manager**.
+
+Within the Android SDK Manager, click the "gear" icon toward the bottom of the window, then click **Repository** > **Full List (Unsupported)**.  Once the window refreshes, click the checkbox next to **Android 12.0 - S** > **Android SDK Platform 31**.
+
+Click **Apply Changes**.
+
+
+<a name="set-tfv" >
+
+The `$(TargetFrameworkVersion)` MSBuild property must be set to v12.0 in order to use Android 12 APIs.
+
+```xml
+<PropertyGroup>
+  <TargetFrameworkVersion>12.0</TargetFrameworkVersion>
+</PropertyGroup>
+```
+
+
+## Visual Studio 2019
+
+Within Visual Studio 2019:
+
+ 1. Click **Project** > ***Project Name* Properties**.
+ 2. Select the **Application** tab.
+ 3. In the **Compile using Android version: (Target Framework)** drop-down, select *Android 12.0 (S)*.
+ 4. Save changes.
+
+## Visual Studio for Mac 8.10
+
+Within Visual Studio for Mac 8.10:
+
+ 1. Click **Project** > ***Project Name* Options**
+ 2. In the left-hand tree of the **Project Options** dialog, select **Build** > **General**.
+ 3. In the right-hand panel of the **Project Options** dialog, in the **Compile using Android version: (Target Framework)** drop-down, select *Android 12.0 (S)*.
+ 4. Click **OK**.
