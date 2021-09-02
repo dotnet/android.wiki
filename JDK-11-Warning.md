@@ -58,7 +58,7 @@ Within Visual Studio 2019:
  2. Within the left-hand tree of the **Options** dialog box, select **Xamarin** > **Android Settings**:
     ![Visual Studio 2019 Options Dialog](images/vswin-options-dialog.png)
  3. Within the right-hand panel of the **Options** dialog box, click the ***…*** button next to the **Java Development Kit Location** path.  This presents the **JDK Configuration** dialog box:
-    ![Visual Studio 2019 JDK Configuration Didalog](images/vswin-jdk-configuration.png)
+    ![Visual Studio 2019 JDK Configuration Dialog](images/vswin-jdk-configuration.png)
  4. Within the **JDK Configuration** dialog box, select the **Configure an existing JDK installation (Advanced Users)** radio button, then click the **Browse** button.
  5. Within the **Browse For Folder** dialog box, navigate to *C:\Program Files\Microsoft\jdk-11.0.12.7-hotspot*, then click **OK**.
  6. Back within the **JDK Configuration** dialog box, click **Continue**
@@ -97,7 +97,11 @@ To open the Android SDK Manager within Visual Studio 2019, click **Tools** > **A
 
 To open the Android SDK Manager within Visual Studio for Mac 8.10, click **Tools** > **SDK Manager**.
 
-Within the Android SDK Manager, click the "gear" icon toward the bottom of the window, then click **Repository** > **Full List (Unsupported)**.  Once the window refreshes, click the checkbox next to **Android 12.0 - S** > **Android SDK Platform 31**.
+Within the Android SDK Manager, click the "gear" icon toward the bottom of the window, then click **Repository** > **Full List (Unsupported)**:
+
+![Android SDK Manager 'gear' icon](images/sdk-manager-gear-icon.jpg)
+
+Once the window refreshes, click the checkbox next to **Android 12.0 - S** > **Android SDK Platform 31**.
 
 Click **Apply Changes**.
 
