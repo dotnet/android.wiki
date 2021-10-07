@@ -1,5 +1,7 @@
 General
 ========
+- [Blueprint: structure of Xamarin.Android, and how pieces fit together](https://github.com/xamarin/xamarin-android/wiki/Blueprint)
+
 
 Contributing
 ========
