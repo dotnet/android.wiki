@@ -27,6 +27,82 @@ See also:
   * https://docs.microsoft.com/en-us/xamarin/android/platform/binding-java-library/
   * https://docs.microsoft.com/en-us/xamarin/android/deploy-test/building-apps/build-items#androidlibrary
 
+## Java Type Registration
+
+Java Type Registration requires that [On-Android Process Startup](#on-android-process-startup) has completed, so that `mono.android.Runtime` is initialized and usable.  This means that Java types which are instantiated *before* our Content Provider is executed cannot participate in "normal" Java Type Registration.  This constraint is primarily limited to `Application` subclasses, support for which will be detailed "later".
+
+During the [App Build Process](#app-build-process), [Java Callable Wrappers](https://docs.microsoft.com/en-us/xamarin/android/platform/java-integration/android-callable-wrappers) are created.  Among other things, the Java Callable Wrapper class constructor contains a `Runtime.register()` invocation, which lists all Java `native` methods which need to be registered:
+
+```java
+/* partial */ class MainActivity {
+	static {
+		__md_methods = 
+			"n_onCreate:(Landroid/os/Bundle;)V:GetOnCreate_Landroid_os_Bundle_Handler\n" +
+			"";
+		mono.android.Runtime.register ("HelloWorld.MainActivity, HelloWorld", MainActivity.class, __md_methods);
+	}
+
+	private native void n_onCreate (android.os.Bundle p0);
+}
+```
+
+`Runtime.register()` is [`Java_mono_android_Runtime_register()`](https://github.com/xamarin/xamarin-android/blob/05ca38c7248b9af926c3c314bb99bf5cc22c3bd3/src/monodroid/jni/monodroid-glue.cc#L2402-L2406), which eventually invokes [`JNIEnv. RegisterJniNatives()`](https://github.com/xamarin/xamarin-android/blob/05ca38c7248b9af926c3c314bb99bf5cc22c3bd3/src/Mono.Android/Android.Runtime/JNIEnv.cs#L122-L140) and [`AndroidTypeManager.RegisterNativeMembers()`](https://github.com/xamarin/xamarin-android/blob/05ca38c7248b9af926c3c314bb99bf5cc22c3bd3/src/Mono.Android/Android.Runtime/AndroidRuntime.cs#L379-L432).  `AndroidTypeManager.RegisterNativeMembers()` is in turn an unholy mess of string splitting and Reflection: the `__md_methods` value from the Java Callable Wrapper is split on `\n`, one line per method to register, and each line is in turn split on `:`, to extract:
+
+  * The Java `native` method name to register.
+  * The JNI signature of the method to register.
+  * A "Locator" for where to get a Delegate which contains the *marshal method* to register.
+  * (Optional) the type that the Locator method is declared on.  (Only used if the method was declared on an interface.)
+
+This process in turn relies on internal implementation details of [`generator`](#generator) output: the Locator method *must* exist either in the type (or base type) of the Managed type being registered -- `HelloWorld.MainActivity, HelloWorld`, for the above example -- *or* must exist in the explicit 4th parameter.  The Locator method must also be:
+
+ 1. `static`
+ 2. Return `System.Delegate`
+ 3. Take no parameters.
+
+For example:
+
+```csharp
+namespace Android.App {
+	public partial class Activity {
+
+		static Delegate? cb_onCreate_Landroid_os_Bundle_;
+#pragma warning disable 0169
+		static Delegate GetOnCreate_Landroid_os_Bundle_Handler ()
+		{
+			if (cb_onCreate_Landroid_os_Bundle_ == null)
+				cb_onCreate_Landroid_os_Bundle_ = JNINativeWrapper.CreateDelegate ((_JniMarshal_PPL_V) n_OnCreate_Landroid_os_Bundle_);
+			return cb_onCreate_Landroid_os_Bundle_;
+		}
+
+		static void n_OnCreate_Landroid_os_Bundle_ (IntPtr jnienv, IntPtr native__this, IntPtr native_savedInstanceState)
+		{
+			var __this = global::Java.Lang.Object.GetObject<Android.App.Activity> (jnienv, native__this, JniHandleOwnership.DoNotTransfer)!;
+			var savedInstanceState = global::Java.Lang.Object.GetObject<Android.OS.Bundle> (native_savedInstanceState, JniHandleOwnership.DoNotTransfer);
+			__this.OnCreate (savedInstanceState);
+		}
+#pragma warning restore 0169
+	}
+}
+```
+
+Once all the Java `native` methods to register have been found, along with their corresponding Locator methods, the Locator methods are invoked (via Reflection), and the resulting value stored into a [`JniNativeMethodRegistration`](https://github.com/xamarin/java.interop/blob/4277ac96eb4f2dd191e86f7bc1b72f7bdd4fbb0c/src/Java.Interop/Java.Interop/JniNativeMethodRegistration.cs) array, which is used to invoke [`JNIEnv::RegisterNatives()`](https://docs.oracle.com/javase/1.5.0/docs/guide/jni/spec/functions.html#wp5833).
+
+Once this has been completed, Java code can invoke the Java `native` methods, which will cause the marshal method to be invoked (e.g. `Activity.n_OnCreate_Landroid_os_Bundle_()`), which will cause the Managed `override` method to be invoked (e.g. `MainActivity.OnCreate()`).
+
+See also:
+
+  * https://docs.microsoft.com/en-us/xamarin/android/platform/java-integration/android-callable-wrappers
+  * https://github.com/xamarin/java.interop/tree/main/tools/jnimarshalmethod-gen
+
+Primary source code locations:
+
+  * https://github.com/xamarin/java.interop/tree/main/src/Java.Interop.Tools.JavaCallableWrappers
+  * https://github.com/xamarin/xamarin-android/blob/main/src/java-runtime/java/mono/android/Runtime.java
+  * https://github.com/xamarin/xamarin-android/blob/main/src/monodroid/jni/monodroid-glue.cc
+  * https://github.com/xamarin/java.interop/blob/main/src/Java.Interop/Java.Interop/JniNativeMethodRegistration.cs
+  * https://github.com/xamarin/xamarin-android/blob/main/src/Mono.Android/Android.Runtime/JNIEnv.cs
+  * https://github.com/xamarin/xamarin-android/blob/main/src/Mono.Android/Android.Runtime/AndroidRuntime.cs
+
 ## On-Android Process Startup
 
 TODO: Determine of the [App Startup AndroidX Library](https://developer.android.com/topic/libraries/app-startup) should change how we do things.
