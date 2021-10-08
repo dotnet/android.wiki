@@ -6,6 +6,10 @@ What are the various "pieces" of Xamarin.Android, and what are their relationshi
 
 # Relations
 
+## App Build Process
+
+TODO
+
 ## Java Library Binding Process
 
 The Xamarin.Android binding process, broadly speaking, involves three steps:
@@ -23,6 +27,46 @@ See also:
   * https://docs.microsoft.com/en-us/xamarin/android/platform/binding-java-library/
   * https://docs.microsoft.com/en-us/xamarin/android/deploy-test/building-apps/build-items#androidlibrary
 
+## On-Android Process Startup
+
+TODO: Determine of the [App Startup AndroidX Library](https://developer.android.com/topic/libraries/app-startup) should change how we do things.
+
+TODO: Find some sources to elaborate on the "pre-Xamarin startup" bits.
+
+  * https://developer.android.com/guide/components/activities/process-lifecycle
+
+When the user taps on an App icon on an Android device, the `Activity` associated with that App is looked up.  If a process for that `Activity` doesn't already exist, a process will be created (somewhere) in [`Zygote.java`](https://android.googlesource.com/platform/frameworks/base.git/+/master/core/java/com/android/internal/os/Zygote.java), an [`Application`](https://developer.android.com/reference/android/app/Application) singleton instance is created based on the contents of [`//application/@android:name`](https://developer.android.com/guide/topics/manifest/application-element#nm) attribute within [`AndroidManifest.xml`](https://developer.android.com/guide/topics/manifest/manifest-intro), and *eventually* all relevant [`<provider/>`s](https://developer.android.com/guide/topics/manifest/provider-element) will be constructed.
+
+This is where xamarin-android enters the picture: during the [App Build Process](#app-build-process), a `<provider/>` is *always* added to `AndroidManifest.xml`, one per detected process name:
+
+```xml
+<provider android:name="mono.MonoRuntimeProvider" android:exported="false" android:initOrder="1999999999" android:authorities="com.xamarin.android.helloworld.mono.MonoRuntimeProvider.__mono_init__" />
+```
+
+This XML fragment causes `MonoRuntimeProvider` to be instantiated, and the [Content Provider](https://developer.android.com/guide/topics/providers/content-providers) lifecycle to be started.  We don't use `<provider/>` to actually add a Content Provider; we use it because this was the earliest point we could find during Android process startup through which we could execute code.
+
+When `MonoRuntimeProvider.attachInfo()` is invoked by Android, xamarin-android has an opportunity to load Mono.  This is done via `MonoPackageManager.LoadApplication()`, which is the primary *Java-side* startup code path.
+
+`MonoPackageManager.LoadApplication()` loads various native libraries, including [`libmonodroid.so`](https://github.com/xamarin/xamarin-android/tree/main/src/monodroid/jni).  Once `libmonodroid.so` has been loaded, `mono.android.Runtime` methods can be invoked, in particular `Runtime.initInternal()`.  Through the [glory of JNI native method resolution](https://docs.oracle.com/javase/1.5.0/docs/guide/jni/spec/design.html#wp679), `Runtime.initInternal()` is resolved as the C symbol [`Java_mono_android_Runtime_initInternal()`](https://github.com/xamarin/xamarin-android/blob/05ca38c7248b9af926c3c314bb99bf5cc22c3bd3/src/monodroid/jni/monodroid-glue.cc#L2322-L2339).
+
+`Runtime.initInternal()` is responsible for preparing the process for managed code execution:
+
+  * Initialize MonoVM
+  * Find assemblies included with the App
+  * etc., etc.
+
+Once MonoVM has been initialized, `Mono.Android.dll` is loaded, then [`JNIEnv.Initialize()`](https://github.com/xamarin/xamarin-android/blob/05ca38c7248b9af926c3c314bb99bf5cc22c3bd3/src/Mono.Android/Android.Runtime/JNIEnv.cs#L142-L202) is [invoked](https://github.com/xamarin/xamarin-android/blob/05ca38c7248b9af926c3c314bb99bf5cc22c3bd3/src/monodroid/jni/monodroid-glue.cc#L1071-L1137).  This gives `Mono.Android.dll` a chance to perform initialization.
+
+Once `Runtime.initInternal()` completes, `MonoPackageManager.attachInfo()` returns, and normal Android app startup resumes.
+
+Primary source code locations:
+
+  * https://github.com/xamarin/xamarin-android/blob/main/src/Xamarin.Android.Build.Tasks/Resources/MonoRuntimeProvider.Bundled.java
+  * https://github.com/xamarin/xamarin-android/blob/main/src/java-runtime/java/mono/android/MonoPackageManager.java
+  * https://github.com/xamarin/xamarin-android/tree/main/src/monodroid/jni
+  * https://github.com/xamarin/xamarin-android/blob/main/src/monodroid/jni/monodroid-glue.cc
+  * https://github.com/xamarin/xamarin-android/blob/main/src/java-runtime/java/mono/android/Runtime.java
+  * https://github.com/xamarin/xamarin-android/blob/main/src/Mono.Android/Android.Runtime/JNIEnv.cs
 
 # Pieces
 
