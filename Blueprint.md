@@ -12,13 +12,17 @@ TODO
 
 ## Java Library Binding Process
 
-The Xamarin.Android binding process, broadly speaking, involves three steps:
+The Xamarin.Android binding process, broadly speaking, involves four steps:
 
  1. Parse `.class` files -- present in `.jar` and `.aar` files -- into an XML description.
     The [`class-parse`](#class-parse) utility is responsible for generating this XML description.
- 2. Consume the XML description, and generate a set of C# files which *bind* the types in (1).
-    The Xamarin.Android [`generator`](#generator) utility is responsible for this.
- 3. Compile the C# from (2) into the final assembly.
+
+ 2. (Optional) Parse Java Source Code, typically provided via the [`@(JavaSourceJar)`](https://docs.microsoft.com/en-us/xamarin/android/deploy-test/building-apps/build-items#javasourcejar) build action, to extract parameter names and Javadoc documentation.  Java `.class` files often do not contain parameter names -- it requires using `javac -parameters`, which isn't a default -- thus parsing Java source code is often the most reliable mechanism to obtain parameter names.  The [`java-source-utils`](#java-source-utils) utility is responsible for parsing Java source code.
+
+ 3. Consume the XML description, and generate a set of C# files which *bind* the types in (1).
+    The Xamarin.Android [`generator`](#generator) utility is responsible for this.  `generator` can also consume the output of `java-source-utils`, and can attempt to convert extracted Javadoc comments into C# XML Documentation comments.
+
+ 4. Compile the C# from (3) into the final assembly.
 
 `class-parse` and `generator` are implicitly used as part of the Xamarin.Android [`@(EmbeddedJar)`](https://docs.microsoft.com/en-us/xamarin/android/deploy-test/building-apps/build-items#embeddedjar) and `@(InputJar)` build action within Binding projects, and in .NET for Android via the [`@(AndroidLibrary)`](https://docs.microsoft.com/en-us/xamarin/android/deploy-test/building-apps/build-items#androidlibrary) build action, when `%(AndroidLibrary.Bind)`=True.
 
