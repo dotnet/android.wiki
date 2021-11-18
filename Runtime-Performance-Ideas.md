@@ -1,5 +1,3 @@
-# Runtime Performance Ideas
-
 Runtime performance is important for our users. We care about the startup performance and also the performance in general.
 
 ## Comparisons
