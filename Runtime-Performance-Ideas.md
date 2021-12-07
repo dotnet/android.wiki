@@ -14,15 +14,15 @@ Animations were also disabled with:
 
 Versions tested:
 
-* Xamarin.Android 12.0.0.3 and Visual Studio 2019 16.11.7
-* Xamarin.Forms 5.0.0.2012 and Visual Studio 2019 16.11.7
-* Android 31.0.101-preview.11.90 for .NET 6 and Visual Studio 2022 17.1 Preview 2
-* .NET MAUI 6.0.101-preview.11.2171 and Visual Studio 2022 17.1 Preview 2
+* Xamarin.Android 12.1.99.56 and Visual Studio 2022 17.1 Preview
+* Xamarin.Forms 5.0.0.2196 and Visual Studio 2022 17.1 Preview
+* Android 31 Preview 10/11 for .NET 6 and Visual Studio 2022 17.1 Preview
+* .NET MAUI Preview 10/11 and Visual Studio 2022 17.1 Preview
 
 Projects tested:
 
-* Xamarin.Android, Blank Android application template
-* Xamarin.Forms, Blank application template
+* Xamarin.Android, Xamarin.Android Single View Application template
+* Xamarin.Forms, Xamarin.Forms Flyout template
 * `dotnet new android`
 * `dotnet new maui`
 
@@ -33,16 +33,20 @@ Mode:
 
 I did not measure Full AOT, because it normally provides slower startup and larger app sizes.
 
-|              Project | Mode |   Time |
-|--------------------- |----- | ------:|
-| Xamarin.Android      |  JIT |  277ms |
-| Xamarin.Android      |  AOT |  229ms |
-| `dotnet new android` |  JIT |  254ms |
-| `dotnet new android` |  AOT |  206ms |
-| Xamarin.Forms        |  JIT |  706ms |
-| Xamarin.Forms        |  AOT |  516ms |
-| `dotnet new maui`    |  JIT | 1009ms |
-| `dotnet new maui`    |  AOT |  655ms |
+| Application        | Mode | Framework | Time(ms) |
+|------------------- |------|-----------| --------:|
+| XamarinAndroidApp  |  JIT |   Xamarin |    334.1 |
+| XamarinAndroidApp  |  AOT |   Xamarin |    306.5 |
+| dotnet new android |  JIT |  MAUI P10 |    265.4 |
+| dotnet new android |  AOT |  MAUI P10 |    210.5 |
+| dotnet new android |  JIT |  MAUI P11 |    269.4 |
+| dotnet new android |  AOT |  MAUI P11 |    197.4 |
+| XamarinFormsApp    |  JIT |   Xamarin |   1369.5 |
+| XamarinFormsApp    |  AOT |   Xamarin |    817.7 |
+| dotnet new maui    |  JIT |  MAUI P10 |   1078.0 |
+| dotnet new maui    |  AOT |  MAUI P10 |    683.9 |
+| dotnet new maui    |  JIT |  MAUI P11 |   1072.6 |
+| dotnet new maui    |  AOT |  MAUI P11 |    677.4 |
 
 [displayed]: https://developer.android.com/topic/performance/vitals/launch-time#time-initial
 
