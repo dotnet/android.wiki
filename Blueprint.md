@@ -256,3 +256,28 @@ Primary source code locations are:
 
   * https://github.com/xamarin/xamarin-android/tree/main/src/Mono.Android
 
+## Mono.Android.Export.dll
+
+Runtime support for the `[Export]` custom attribute.
+
+Primary source code locations are:
+
+  * https://github.com/xamarin/xamarin-android/tree/main/src/Mono.Android.Export
+
+## Xamarin.Android.Build.Tasks.dll
+
+"Glue" for creating Android `.apk` and `.aab` files.  Provides MSBuild tasks and targets and wrappers for various Android SDK toolchain apps.  ("You are in a maze of twisted MSBuild, all alike.")
+
+Primary source code locations are:
+
+  * https://github.com/xamarin/xamarin-android/tree/main/src/aapt2
+  * https://github.com/xamarin/xamarin-android/tree/main/src/apksigner
+  * https://github.com/xamarin/xamarin-android/tree/main/src/bundletool
+  * https://github.com/xamarin/xamarin-android/tree/main/src/manifestmerger
+  * https://github.com/xamarin/xamarin-android/tree/main/src/proguard
+  * https://github.com/xamarin/xamarin-android/tree/main/src/r8
+  * https://github.com/xamarin/xamarin-android/tree/main/src/Xamarin.Android.Build.Tasks
+  * https://github.com/xamarin/xamarin-android/tree/main/src/Xamarin.Android.Tools.Aidl
+  * https://github.com/xamarin/xamarin-android/tree/main/src/Xamarin.Android.Tools.JavadocImporter
+  * …
+
