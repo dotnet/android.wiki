@@ -6,9 +6,25 @@ What are the various "pieces" of Xamarin.Android, and what are their relationshi
 
 # Relations
 
-## App Build Process
+## App Build Process [WIP]
 
-TODO
+The Xamarin.Android app build process adds a number of custom steps to the 
+standard .net build process. 
+
+### Before Build
+
+* Resolve and Compile Android Resources (aapt2 compile)
+* Build a temp package for Resource designer generation (aapt2 link)
+
+### After Build
+
+* Generate Java Wrappers for .net code which derive from Java Classes (GenerateJavaStubs)
+* Compile all Java code (CompileJava)
+* Convert Java .class files to classes.dex (CompileToDalvik)
+* Resolve and Compile any updated Android Resources (aapt2 compile)
+* Build final app package (aapt2 link) 
+* Add Xamarin.Android specific files to the final app package (BuildApk)
+* Sign and Align final app package.
 
 ## Java Library Binding Process
 
