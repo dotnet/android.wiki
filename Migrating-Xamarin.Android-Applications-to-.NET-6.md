@@ -8,7 +8,7 @@ However, .NET 6 is also different than classic Xamarin.Android, and will require
 
 The most important point is that the new .NET Android framework `net6.0-android` is backward compatible with the existing class frameworks (`MonoAndroid9.0`, `MonoAndroid12.0`, etc.).  This means that .NET 6 Android applications can continue to use the vast ecosystem of existing NuGet packages and binding libraries.
 
-This also dictates the best path for upgrading your application: you should begin by porting the application project to `net6.0-android` while your libraries and dependencies can remain as `MonoAndroidXX.0` until you choose to migrate them later.
+This also dictates the best path for upgrading your application: you should begin by porting the application project to `net6.0-android`, while your libraries and dependencies can remain as `MonoAndroidXX.0` until you choose to migrate them later.
 
 Note there are a few rarely used features that are not supported in .NET 6, like [AppDomains](https://github.com/xamarin/xamarin-android/blob/main/Documentation/guides/messages/xa2000.md).  We have been adding build warnings to existing apps over the past year to inform users if they are using something that will not be supported.
 
