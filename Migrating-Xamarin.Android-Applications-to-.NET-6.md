@@ -2,7 +2,7 @@
 
 With .NET 6, Xamarin.Android has transitioned to being part of the official .NET 6 distribution.  This allows for greater code sharing and greater compatibility with .NET libraries.  It also includes many other enhancements like SDK-style project files and performance improvements.
 
-However, .NET 6 is also different than classic Xamarin.Android, and will require some work to port your application.  The good news is we have prioritized compatibility, and we do not anticipate many (if any) code changes.  The bulk of the work will simply be transitioning to the new SDK style project file format used by the rest of the modern .NET ecosystem.
+However, .NET 6 is also different than classic Xamarin.Android, and will require some work to port your application.  The good news is we have prioritized compatibility, and we do not anticipate many (if any) code changes.  The bulk of the work will be transitioning to the new SDK style project file format used by the rest of the modern .NET ecosystem.
 
 ## Compatibility
 
