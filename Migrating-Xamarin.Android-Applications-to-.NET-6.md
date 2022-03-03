@@ -10,7 +10,7 @@ The most important point is that the new .NET Android framework `net6.0-android`
 
 This also dictates the best path for upgrading your application: you should begin by porting the application project to `net6.0-android` while your libraries and dependencies can remain as `MonoAndroidXX.0` until you choose to migrate them later.
 
-Note there are a few rarely used features that are not supported in .NET 6, like [AppDomains](https://github.com/xamarin/xamarin-android/blob/main/Documentation/guides/messages/xa2000.md).  We have been trying to add build warnings to existing apps over the past year to inform users if they are using something that will not be supported.
+Note there are a few rarely used features that are not supported in .NET 6, like [AppDomains](https://github.com/xamarin/xamarin-android/blob/main/Documentation/guides/messages/xa2000.md).  We have been adding build warnings to existing apps over the past year to inform users if they are using something that will not be supported.
 
 ## Prerequisites
 
