@@ -20,7 +20,7 @@ This will be fixed in a future version of NuGet.
 Ref: https://github.com/dotnet/sdk/issues/21877.  
 Ref: https://github.com/NuGet/Home/issues/11653.  
 
-### `dotnet pack` and `.aar` files
+## `dotnet pack` and `.aar` files
 
 In some cases `.aar` files are not packaged correctly for `.nupkg` output of Android class libraries.
 
