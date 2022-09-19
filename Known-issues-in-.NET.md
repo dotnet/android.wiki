@@ -1,6 +1,6 @@
 ## Building `net6.0-android` apps from .NET 7 in `Release` mode
 
-.NET 7 RC 1 does not yet support this scenario for `Release` builds. However, most `Debug` and development scenarios should work for `net6.0-android apps`.
+.NET 7 RC 1 does not yet support this scenario for `Release` builds. However, most `Debug` and development scenarios should work for `net6.0-android` apps.
 
 Currently a few fixes will be needed in the next release to fully enable this scenario:
 
