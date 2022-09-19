@@ -1,3 +1,27 @@
+## Building `net6.0-android` apps from .NET 7 in `Release` mode
+
+Currently a few fixes will be needed in the next release to fully enable this scenario:
+
+* https://github.com/xamarin/xamarin-android/pull/7345
+* https://github.com/xamarin/xamarin-android/pull/7365
+* https://github.com/dotnet/runtime/pull/75311
+
+Until then, you have a couple options:
+
+* Change `net6.0-` everywhere to `net7.0-`
+* Use a `global.json` and pin to the stable .NET 6 SDK & Android workload:
+
+```json
+{
+  "sdk": {
+    "version": "6.0.400",
+    "rollForward": "latestMinor"
+  }
+}
+```
+
+Once you have a `global.json` in the current directory, you may need to run `dotnet workload install android` as needed.
+
 ## Specifying both `-f` and `-r` to `dotnet build` fails to restore for multi-targeted projects
 
 This will manifest as a build error like this:
