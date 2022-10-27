@@ -1,6 +1,6 @@
 ## `Release` builds using LLVM in .NET 7
 
-In some cases, LLVM apps crash on startup with:
+In some cases, LLVM apps (`-p:EnableLLVM=true`) crash on startup with:
 
 ```
 10-18 23:55:17.844 20389 20389 D monodroid-assembly: monodroid_dlopen: hash match found, DSO name is 'libaot-Mono.Android.dll.so'
