@@ -7,7 +7,7 @@ Some of the changes that enable `win-arm64` are in .NET 7, but did not make it a
 On macOS, if you encounter a build error related to `mono-aot-cross`:
 
 ```log
-An error occurred trying to start process '/usr/local/share/dotnet/packs/Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.maccatalyst-x64/8.0.0-preview.1.23106.5/Sdk/../tools/mono-aot-cross'. Permission denied
+An error occurred trying to start process '/usr/local/share/dotnet/packs/Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.android-arm/8.0.0-preview.1.23110.8/Sdk/../tools/mono-aot-cross'. Permission denied
 ```
 
 You can workaround the issue, by making the file executable:
