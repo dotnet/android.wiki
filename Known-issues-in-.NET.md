@@ -18,6 +18,23 @@ sudo chmod +x /usr/local/share/dotnet/packs/Microsoft.NETCore.App.Runtime.AOT.*/
 
 This is tracked in [dotnet/runtime#82201](https://github.com/dotnet/runtime/issues/82201).
 
+## .NET 8 Preview 1: `dotnet new maui` apps crash in `Release` mode
+
+Some apps crash with:
+
+```
+02-21 17:03:17.515  9548  9548 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x000000000000001c
+02-21 17:03:17.515  9548  9548 F DEBUG   : Cause: null pointer dereference
+```
+
+You can workaround by passing `-p:AndroidEnableMarshalMethods=false`, or in your `.csproj` file via:
+
+```xml
+<AndroidEnableMarshalMethods>false</AndroidEnableMarshalMethods>
+```
+
+This is tracked in [#7819](https://github.com/xamarin/xamarin-android/issues/7819)
+
 ## Specifying both `-f` and `-r` to `dotnet build` fails to restore for multi-targeted projects
 
 This will manifest as a build error like this:
@@ -38,27 +55,4 @@ This happens with `dotnet publish` as well.
 This will be fixed in a future version of NuGet.
 
 Ref: https://github.com/dotnet/sdk/issues/21877.  
-Ref: https://github.com/NuGet/Home/issues/11653.  
-
-## `dotnet pack` and `.aar` files
-
-In some cases `.aar` files are not packaged correctly for `.nupkg` output of Android class libraries.
-
-For example:
-
-1. `dotnet new androidlib`
-2. Add `MyAndroidLibrary.aar` file
-3. `dotnet pack`
-4. `lib\net6.0-android31.0\MyAndroidLibrary.aar` is missing from the `.nupkg`
-
-To workaround this issue, add the following to your `.csproj` file:
-
-```xml
-<ItemGroup>
-  <AndroidLibrary Update="**\*.aar" Pack="false" />
-  <None Update="**\*.aar" Pack="true" PackagePath="lib\$(TargetFramework)$(TargetPlatformVersion)" />
-</ItemGroup>
-```
-
-Ref: https://github.com/xamarin/xamarin-android/issues/7040.  
-Ref: https://github.com/xamarin/xamarin-android/pull/7045.
+Ref: https://github.com/NuGet/Home/issues/11653.
