@@ -13,7 +13,7 @@ An error occurred trying to start process '/usr/local/share/dotnet/packs/Microso
 You can workaround the issue, by making the file executable:
 
 ```bash
-sudo chmod +x /usr/local/share/dotnet/packs/Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.*/8.0.0-preview.1.*/tools/mono-aot-cross
+sudo chmod +x /usr/local/share/dotnet/packs/Microsoft.NETCore.App.Runtime.AOT.*/8.0.0-preview.1.*/tools/mono-aot-cross
 ```
 
 This is tracked in [dotnet/runtime#82201](https://github.com/dotnet/runtime/issues/82201).
