@@ -22,17 +22,18 @@ how you install the project.
 If you are using .NET 6+ for Android you can use the `dotnet` command to install your app.
 
 ```
-dotnet build foo.csproj -t:Install -p:_FastDeploymentDiagnosticLogging=true -bl
+dotnet build foo.csproj -t:Install -p:_FastDeploymentDiagnosticLogging=true -p:EmbedAssembliesIntoApk=false -bl
 ```
 
 If you are still using the older style projects (Xamarin Classic) you can use msbuild.
 
 ```
-msbuild foo.csproj -t:Install -p:_FastDeploymentDiagnosticLogging=true -bl
+msbuild foo.csproj -t:Install -p:_FastDeploymentDiagnosticLogging=true -p:EmbedAssembliesIntoApk=false -bl
 ```
 
 Note we are passing an additional property `_FastDeploymentDiagnosticLogging`. This property enables some detailed diagnostic 
 logging specifically for fast deployment. It is not on by default because it SLOWS down the deployment process.
+We are setting `-p:EmbedAssembliesIntoApk=false` to make use that fast deployment is turned on.
 The `-bl` will force `dotnet` or `msbuild` to produce a `msbuild.binlog` file which will contain the logs. This file can be
 zipped up and sent to use for analysis. 
 
@@ -50,6 +51,10 @@ Head to the following URL to install the extension [Project System Tools 2022](h
 For details on how to use the extension see [HowTo](https://github.com/dotnet/project-system-tools#features).
 
 ### Build Settings
+
+First thing to do is to re-enable fast deployment in the IDE by setting `EmbedAssembliesIntoApk` to `false` in the csproj or 
+unchecking the appropriate check box in the project properties. This will make sure fast deployment is being used. It is very 
+easy to forget this step as the error message does tell you to disable it. 
 
 In order to get the additional diagnostic data in the IDE we need to set the `_FastDeploymentDiagnosticLogging` for the build. 
 The easiest way is to add the following xml snippet to your csproj. 
