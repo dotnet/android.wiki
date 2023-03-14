@@ -1,6 +1,6 @@
 ## .NET 8 Preview 2 does not yet support `win-arm64`
 
-Some of the changes that enable `win-arm64` are in .NET 7, but did not make it appropriately to .NET 8 Preview 1. This should be addressed in a future preview.
+Some of the changes that enable `win-arm64` are in .NET 7, but did not make it appropriately to .NET 8 Previews. This should be addressed in a future preview.
 
 ## Specifying both `-f` and `-r` to `dotnet build` fails to restore for multi-targeted projects
 
