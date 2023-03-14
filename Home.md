@@ -3,7 +3,7 @@ Xamarin.Android provides open-source bindings of the Android SDK for use with .N
 ## Releases
 
 - [Stable Release Notes](https://developer.xamarin.com/releases/android/xamarin.android_8/xamarin.android_8.3/)
-- [Preview Release Notes](https://developer.xamarin.com/releases/android/xamarin.android_8/xamarin.android_8.4/)
+- [Preview Release Notes](https://github.com/xamarin/xamarin-android/releases)
 
 ## Contributing
 
