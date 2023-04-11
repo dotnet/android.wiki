@@ -1,6 +1,13 @@
-## .NET 8 Preview 2 does not yet support `win-arm64`
+## .NET 8 Preview 3
 
-Some of the changes that enable `win-arm64` are in .NET 7, but did not make it appropriately to .NET 8 Previews. This should be addressed in a future preview.
+In some apps, `Release` builds may fail to fully launch:
+
+* https://github.com/xamarin/xamarin-android/issues/7893
+* https://github.com/xamarin/xamarin-android/pull/7927
+
+A workaround is to specify `<AndroidEnableMarshalMethods>false</AndroidEnableMarshalMethods>` in your `.csproj` file.
+
+We hope to address this in a future release.
 
 ## Specifying both `-f` and `-r` to `dotnet build` fails to restore for multi-targeted projects
 
