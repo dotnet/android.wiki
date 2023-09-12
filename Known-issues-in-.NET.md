@@ -1,13 +1,15 @@
-## .NET 8 Preview 3
+## .NET 8 RC 1
 
-In some apps, `Release` builds may fail to fully launch:
+`$(AndroidEnableMarshalMethods)` is an experimental feature in .NET 8.
+
+When using it, `Release` builds may fail to fully launch:
 
 * https://github.com/xamarin/xamarin-android/issues/7893
 * https://github.com/xamarin/xamarin-android/pull/7927
 
-A workaround is to specify `<AndroidEnableMarshalMethods>false</AndroidEnableMarshalMethods>` in your `.csproj` file.
+A workaround is to remove `<AndroidEnableMarshalMethods>true</AndroidEnableMarshalMethods>` in your `.csproj` file. Or if your application can target a single architecture: `<RuntimeIdentifier>android-arm64</RuntimeIdentifier>`.
 
-We hope to address this in a future release.
+We hope to address this in a future .NET 9 release.
 
 ## Specifying both `-f` and `-r` to `dotnet build` fails to restore for multi-targeted projects
 
