@@ -5,6 +5,7 @@
 When using it, `Release` builds may fail to fully launch:
 
 * https://github.com/xamarin/xamarin-android/issues/7893
+* https://github.com/xamarin/xamarin-android/issues/8253
 * https://github.com/xamarin/xamarin-android/pull/7927
 
 A workaround is to remove `<AndroidEnableMarshalMethods>true</AndroidEnableMarshalMethods>` in your `.csproj` file. Or if your application can target a single architecture: `<RuntimeIdentifier>android-arm64</RuntimeIdentifier>`.
