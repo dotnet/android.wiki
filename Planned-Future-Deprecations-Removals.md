@@ -1,0 +1,17 @@
+This page serves as a reminder for things we have deprecated or intend to deprecate to ensure the removal (and thus code cleanup) eventually happens.
+
+Sometimes this is a feature that is obsolete or no longer relevant or supported.
+
+Sometimes we add new features that are intended to be functionally the same as the feature they replace.  In this case we occasionally add a fallback flag to allow users to "fall back" to the old implementation in case there are issues.  This flag is intended to be temporary and should be removed once we are confident with the new implementation.
+
+## Applications
+
+None
+
+## Bindings
+
+| Title | Warning Added | Code Removal |
+| - | - | - |
+| [`$(_AndroidUseJavaLegacyResolver)` fallback flag](https://github.com/xamarin/xamarin-android/pull/6436) | .NET 9 | .NET 10 |
+| [`$(_AndroidEmitLegacyInterfaceInvokers)` fallback flag](https://github.com/xamarin/xamarin-android/pull/8339) | .NET 10 | .NET 11 |
+
