@@ -4,6 +4,8 @@ Sometimes this is a feature that is obsolete or no longer relevant or supported.
 
 Sometimes we add new features that are intended to be functionally the same as the feature they replace.  In this case we occasionally add a fallback flag to allow users to "fall back" to the old implementation in case there are issues.  This flag is intended to be temporary and should be removed once we are confident with the new implementation.
 
+If your application requires one of these fallback flags it is highly recommended to file an issue in this repository to ensure the issue is fixed before the fallback flag is removed.
+
 ## Android Applications
 
 None
