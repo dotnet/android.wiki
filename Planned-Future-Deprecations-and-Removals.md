@@ -14,6 +14,6 @@ None
 
 | Title | Warning Added | Code Removal |
 | - | - | - |
-| [`$(_AndroidUseJavaLegacyResolver)` fallback flag](https://github.com/xamarin/xamarin-android/pull/6436) | .NET 9 | .NET 10 |
-| [`$(_AndroidEmitLegacyInterfaceInvokers)` fallback flag](https://github.com/xamarin/xamarin-android/pull/8339) | .NET 9 | .NET 10 |
+| [`$(_AndroidUseJavaLegacyResolver)` fallback flag](https://github.com/xamarin/xamarin-android/pull/6436) | [.NET 9](https://github.com/xamarin/xamarin-android/pull/8511) | .NET 10 |
+| [`$(_AndroidEmitLegacyInterfaceInvokers)` fallback flag](https://github.com/xamarin/xamarin-android/pull/8339) | [.NET 9](https://github.com/xamarin/xamarin-android/pull/8511) | .NET 10 |
 
