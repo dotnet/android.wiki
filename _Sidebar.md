@@ -15,6 +15,7 @@ Tips & tricks
 - [Test Cloud](https://github.com/xamarin/xamarin-android/wiki/Test-Cloud)
 - [Profile MSBuild Tasks](https://github.com/xamarin/xamarin-android/wiki/Profiling-MSBuild-Tasks)
 - [Diagnose Fast Deployment Issues](https://github.com/xamarin/xamarin-android/wiki/Diagnose-Fast-Deployment-Issues)
+- [Documentation](https://github.com/xamarin/xamarin-android/wiki/Documentation)
 
 Specifications
 =============
