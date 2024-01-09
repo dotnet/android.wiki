@@ -5,3 +5,4 @@ We often mention something would be a good candidate and then forget about it, s
 Potential candidates for Analyzers:
 
 - [Do Not Override Application.AttachBaseContext (Context)](https://developercommunity.visualstudio.com/t/XamarinAndroids-ApplicationAttachBase/1593471) - `Application.AttachBaseContext (Context)` is used by Xamarin.Android startup, and overriding it can make the application unable to start up.
+- [Application subclasses must provide activation constructor](https://github.com/xamarin/xamarin-android/issues/8410) - When subclassing `Android.App.Application`, the "Activation Constructor" `(IntPtr handle, JniHandleOwnership transfer)` must also be provided. Failure to do so will result in runtime errors.
