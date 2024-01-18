@@ -8,7 +8,12 @@ If your application requires one of these fallback flags it is highly recommende
 
 ## Android Applications
 
-None
+| Title | Warning Added | Code Removal |
+| - | - | - |
+| [Android Support libraries][8629] | .NET 8 | [.NET 9][8629] |
+| [Xamarin.AndroidX.Migration][8629] | .NET 8 | [.NET 9][8629] |
+
+[8629]: https://github.com/xamarin/xamarin-android/pull/8629
 
 ## Android Bindings
 
