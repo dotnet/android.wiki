@@ -10,10 +10,11 @@ If your application requires one of these fallback flags it is highly recommende
 
 | Title | Warning Added | Code Removal |
 | - | - | - |
-| [Android Support libraries][8629] | .NET 8 | [.NET 9][8629] |
-| [Xamarin.AndroidX.Migration][8629] | .NET 8 | [.NET 9][8629] |
+| [Android Support libraries][8629] | [.NET 8][8648] | [.NET 9][8629] |
+| [Xamarin.AndroidX.Migration][8629] | [.NET 8][8648] | [.NET 9][8629] |
 
 [8629]: https://github.com/xamarin/xamarin-android/pull/8629
+[8648]: https://github.com/xamarin/xamarin-android/pull/8648
 
 _NOTE: warning in .NET 8 will be introduced in a future service release_
 
