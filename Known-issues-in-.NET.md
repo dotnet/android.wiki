@@ -1,4 +1,4 @@
-## .NET 8 RC 2
+## .NET 8
 
 ### AndroidEnableMarshalMethods=true
 
