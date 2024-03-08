@@ -7,6 +7,8 @@ Potential candidates for Analyzers:
 - [Do Not Override Application.AttachBaseContext (Context)](https://developercommunity.visualstudio.com/t/XamarinAndroids-ApplicationAttachBase/1593471) - `Application.AttachBaseContext (Context)` is used by Xamarin.Android startup, and overriding it can make the application unable to start up.
 - [Application subclasses must provide activation constructor](https://github.com/xamarin/xamarin-android/issues/8410) - When subclassing `Android.App.Application`, the "Activation Constructor" `(IntPtr handle, JniHandleOwnership transfer)` must also be provided. Failure to do so will result in runtime errors.
 
+- Do not implement Java interfaces directly - User classes that implement Java interfaces (interfaces that implement `IJavaObject`/`IJavaPeerable`) should inherit `Java.Lang.Object`.
+
 - (Not specific to Android) warn when using a [`string.Format()`-like method](#string-format-method) with a `(string format, params object[])` parameter list which provides only the `format` parameter.  This (repeatedly!) bites us, and presumably impacts others.  For example, consider:
 
 <a name="string-format-methods"></a>
