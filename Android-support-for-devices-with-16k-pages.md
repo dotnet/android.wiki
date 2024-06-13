@@ -16,6 +16,7 @@ Google [have an article](https://developer.android.com/guide/practices/page-size
    * Visual Studio must create/update emulators it manages to use 16k system images
    * We need to start using [Cuttlefish virtual Android devices](https://source.android.com/docs/devices/cuttlefish) on our CI
      * It requires a Linux VM with KVM enabled
+     * It can run on [Docker](https://source.android.com/docs/devices/cuttlefish/docker). This should enable using Cuttlefish on macOS and Windows VMs
 
 # Related resources
 
