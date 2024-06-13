@@ -17,6 +17,8 @@ Google [have an article](https://developer.android.com/guide/practices/page-size
 
 # Related resources
 
+  * [Cuttlefish virtual Android devices](https://source.android.com/docs/devices/cuttlefish)
+  * [Enable 16kB page size](https://source.android.com/docs/core/architecture/16kb-page-size/16kb)
   * [16k page simulation on x86_64](https://source.android.com/docs/core/architecture/16kb-page-size/getting-started-cf-x86-64-pgagnostic)
   * [Use Cuttlefish emulator with 16KB page size on ARM64](https://source.android.com/docs/core/architecture/16kb-page-size/getting-started-cf-arm64-pgagnostic)
 
