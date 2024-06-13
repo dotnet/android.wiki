@@ -15,4 +15,9 @@ Google [have an article](https://developer.android.com/guide/practices/page-size
    * APK/AAB archives we build must be aligned to 16k, instead of the current 4k
    * Visual Studio must create/update emulators it manages to use 16k system images
 
+# Related resources
+
+  * [16k page simulation on x86_64](https://source.android.com/docs/core/architecture/16kb-page-size/getting-started-cf-x86-64-pgagnostic)
+  * [Use Cuttlefish emulator with 16KB page size on ARM64](https://source.android.com/docs/core/architecture/16kb-page-size/getting-started-cf-arm64-pgagnostic)
+
 
