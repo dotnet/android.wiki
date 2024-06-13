@@ -14,6 +14,8 @@ Google [have an article](https://developer.android.com/guide/practices/page-size
    * Code review of native (and maybe some managed?) code needs to be done in order to make sure we don't assume 4k page size anywhere. This includes MonoVM runtime/JIT/interpreter code.
    * APK/AAB archives we build must be aligned to 16k, instead of the current 4k
    * Visual Studio must create/update emulators it manages to use 16k system images
+   * We need to start using [Cuttlefish virtual Android devices](https://source.android.com/docs/devices/cuttlefish) on our CI
+     * It requires a Linux VM with KVM enabled
 
 # Related resources
 
