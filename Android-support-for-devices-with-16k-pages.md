@@ -13,10 +13,19 @@ Google [have an article](https://developer.android.com/guide/practices/page-size
    * All the native libraries must be rebuilt with flags enabling 16k alignment of data and code
    * Code review of native (and maybe some managed?) code needs to be done in order to make sure we don't assume 4k page size anywhere. This includes MonoVM runtime/JIT/interpreter code.
    * APK/AAB archives we build must be aligned to 16k, instead of the current 4k
-   * Visual Studio must create/update emulators it manages to use 16k system images
    * We need to start using [Cuttlefish virtual Android devices](https://source.android.com/docs/devices/cuttlefish) on our CI
      * It requires a Linux VM with KVM enabled
      * It can run on [Docker](https://source.android.com/docs/devices/cuttlefish/docker). This should enable using Cuttlefish on macOS and Windows VMs
+
+# Required changes
+  * Visual Studio must create/update emulators it manages to use 16k system images (Cuttlefish via WSL?)
+  * Android SDK `build-tools` v35.0.0-rc4 or newer are required.  They contain an update `zipalign` utility which adds the `-P`
+    parameter, indicating target page size of the APK being aligned:
+```
+-P <pagesize_kb>: Align uncompressed .so files to the specified
+                    page size. Valid values for <pagesize_kb> are 4, 16
+                    and 64. '-P' cannot be used in combination with '-p'.
+```
 
 # Related resources
 
