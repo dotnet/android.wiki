@@ -1,3 +1,7 @@
+**DotNet issue tracking this:** https://github.com/dotnet/runtime/issues/103360
+
+Please add all the relevant information here, in addition to the issue above.  Having it here makes it easier to read than to read through the discussion in the GH issue.
+
 # Summary
 
 Android is [moving towards](https://github.com/android/ndk/wiki/Changelog-r27#announcements) supporting devices with 16k memory page size, for the `x64` and `arm64` architectures.  This affects all the native components of the application.  In our case it means the MonoVM runtime, the BCL support libraries and .NET for Android native runtime and libraries.
