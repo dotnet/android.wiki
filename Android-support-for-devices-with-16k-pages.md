@@ -1,6 +1,6 @@
 **DotNet issue tracking this:** https://github.com/dotnet/runtime/issues/103360
 
-**.NET ANdroid draft PR:** https://github.com/dotnet/android/pull/9020
+**.NET Android draft PR:** https://github.com/dotnet/android/pull/9020
 
 Please add all the relevant information here, in addition to the issue above.  Having it here makes it easier to read than to read through the discussion in the GH issue.
 
