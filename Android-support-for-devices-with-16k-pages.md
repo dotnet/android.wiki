@@ -49,7 +49,14 @@ $ adb shell getprop ro.product.cpu.pagesize.max
 16384
 ```
 
-It will return `4096` for the 4k devices and `16384` for the 16k ones (including the "traditional", not Cuttlefish, emulator if the correct system image is installed)
+Another way to get the system page size is with the following command:
+
+```bash
+$ adb shell getconf PAGE_SIZE
+4096
+```
+
+The both will return `4096` for the 4k devices and `16384` for the 16k ones (including the "traditional", not Cuttlefish, emulator if the correct system image is installed)
 
 # Related resources
 
