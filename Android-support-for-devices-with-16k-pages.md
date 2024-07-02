@@ -26,7 +26,7 @@ Google [have an article](https://developer.android.com/guide/practices/page-size
      * It can run on [Docker](https://source.android.com/docs/devices/cuttlefish/docker). This should enable using Cuttlefish on macOS and Windows VMs
    * It looks like Google provides VanillaIceCream emulators that support 16K files now.
      * ![image](https://github.com/dotnet/android/assets/179295/76478173-b2a5-4e28-b64c-4fdc8833a125)
-
+   * We should probably switch to the :arrow_up: system image on our CI once it's released.
 
 # Required changes
   * Visual Studio must create/update emulators it manages to use 16k system images (Cuttlefish via WSL?)
