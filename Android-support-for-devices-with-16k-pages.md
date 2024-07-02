@@ -16,7 +16,9 @@ Google [have an article](https://developer.android.com/guide/practices/page-size
 
 # How it affects our ecosystem
 
-   * All the native libraries must be rebuilt with flags enabling 16k alignment of data and code
+   * All the native 64-bit libraries must be rebuilt with flags enabling 16k alignment of data and code.  This has to be done **in addition** to producing said libraries aligned to 4k.
+     We need to keep the 4k-aligned libraries in order to support developers with older devices and emulators (especially `x86_64` ones which don't natively support the 16k page size),
+     as well as those developers who don't deploy their applications to Google Play Store (e.g. manufacturers of IoT devices or other embedded solutions running Android)
    * Code review of native (and maybe some managed?) code needs to be done in order to make sure we don't assume 4k page size anywhere. This includes MonoVM runtime/JIT/interpreter code.
    * APK/AAB archives we build must be aligned to 16k, instead of the current 4k
    * We need to start using [Cuttlefish virtual Android devices](https://source.android.com/docs/devices/cuttlefish) on our CI
