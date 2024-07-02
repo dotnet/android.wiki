@@ -36,6 +36,19 @@ Google [have an article](https://developer.android.com/guide/practices/page-size
                     and 64. '-P' cannot be used in combination with '-p'.
 ```
 
+# Various notes
+
+## Detecting device's page size
+
+The `ro.product.cpu.pagesize.max` system property can be used to learn what's the device's maximum supported page size:
+
+```bash
+$ adb shell getprop ro.product.cpu.pagesize.max
+16384
+```
+
+It will return `4096` for the 4k devices and `16384` for the 16k ones (including the "traditional", not Cuttlefish, emulator if the correct system image is installed)
+
 # Related resources
 
   * [Cuttlefish virtual Android devices](https://source.android.com/docs/devices/cuttlefish)
