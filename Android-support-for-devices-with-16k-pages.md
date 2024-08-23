@@ -1,6 +1,10 @@
 **DotNet issue tracking this:** https://github.com/dotnet/runtime/issues/103360
 
-**.NET Android draft PR:** https://github.com/dotnet/android/pull/9020
+**.NET Android PR:** https://github.com/dotnet/android/pull/9020
+
+**Google blog announcing the feature:** https://android-developers.googleblog.com/2024/08/adding-16-kb-page-size-to-android.html
+
+At this point, bot the runtime and .NET for Android fully support the 16k alignment.
 
 Please add all the relevant information here, in addition to the issue above.  Having it here makes it easier to read than to read through the discussion in the GH issue.
 
