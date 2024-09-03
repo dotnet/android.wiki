@@ -1,4 +1,4 @@
-# Xamarin.Android APK Tests inside Hyper-V
+# .NET for Android APK Tests inside Hyper-V
 
 On Windows, on my local machine I can run the following command to see the APK tests pass:
 ```
@@ -35,5 +35,3 @@ Right now the only options for running APK tests on Windows would be:
 * Use a physical Windows machine for build agents, so HAXM works
 * Use a Windows machine (that could be a VM) that has a physical Android device connected
 * Use an ARM emulator, which may be too slow to be useful
-* Use Test Cloud instead, which has its own issues as mentioned [here](https://github.com/xamarin/xamarin-android/wiki/Test-Cloud)
-
