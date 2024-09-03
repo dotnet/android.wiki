@@ -12,7 +12,6 @@ Tips & tricks
 =============
 - [APK Tests on the Hyper V Emulator](https://github.com/dotnet/android/wiki/APK-Tests-on-the-Hyper-V-Emulator)
 - [Design Time Build System](https://github.com/dotnet/android/wiki/Design-Time-Build-System)
-- [Test Cloud](https://github.com/dotnet/android/wiki/Test-Cloud)
 - [Profile MSBuild Tasks](https://github.com/dotnet/android/wiki/Profiling-MSBuild-Tasks)
 - [Diagnose Fast Deployment Issues](https://github.com/dotnet/android/wiki/Diagnose-Fast-Deployment-Issues)
 - [Documentation](https://github.com/dotnet/android/wiki/Documentation)
