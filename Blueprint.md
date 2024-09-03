@@ -1,14 +1,14 @@
 # Blueprint
 
-.NET SDK for Android née Xamarin.Android is a set of tooling to create Android apps in C#.
+.NET for Android (née Xamarin.Android) is a set of tooling to create Android apps in C#.
 
-What are the various "pieces" of Xamarin.Android, and what are their relationships with each other?
+What are the various "pieces" of .NET for Android, and what are their relationships with each other?
 
 # Relations
 
 ## App Build Process [WIP]
 
-The Xamarin.Android app build process adds a number of custom steps to the 
+The .NET for Android app build process adds a number of custom steps to the 
 standard .net build process. 
 
 ### Before Build
@@ -23,35 +23,35 @@ standard .net build process.
 * Convert Java .class files to classes.dex (CompileToDalvik)
 * Resolve and Compile any updated Android Resources (aapt2 compile)
 * Build final app package (aapt2 link) 
-* Add Xamarin.Android specific files to the final app package (BuildApk)
+* Add .NET for Android specific files to the final app package (BuildApk)
 * Sign and Align final app package.
 
 ## Java Library Binding Process
 
-The Xamarin.Android binding process, broadly speaking, involves four steps:
+The .NET for Android binding process, broadly speaking, involves four steps:
 
  1. Parse `.class` files -- present in `.jar` and `.aar` files -- into an XML description.
     The [`class-parse`](#class-parse) utility is responsible for generating this XML description.
 
- 2. (Optional) Parse Java Source Code, typically provided via the [`@(JavaSourceJar)`](https://docs.microsoft.com/en-us/xamarin/android/deploy-test/building-apps/build-items#javasourcejar) build action, to extract parameter names and Javadoc documentation.  Java `.class` files often do not contain parameter names -- it requires using `javac -parameters`, which isn't a default -- thus parsing Java source code is often the most reliable mechanism to obtain parameter names.  The [`java-source-utils`](#java-source-utils) utility is responsible for parsing Java source code.
+ 2. (Optional) Parse Java Source Code, typically provided via the [`@(JavaSourceJar)`](https://learn.microsoft.com/xamarin/android/deploy-test/building-apps/build-items#javasourcejar) build action, to extract parameter names and Javadoc documentation.  Java `.class` files often do not contain parameter names -- it requires using `javac -parameters`, which isn't a default -- thus parsing Java source code is often the most reliable mechanism to obtain parameter names.  The [`java-source-utils`](#java-source-utils) utility is responsible for parsing Java source code.
 
  3. Consume the XML description, and generate a set of C# files which *bind* the types in (1).
-    The Xamarin.Android [`generator`](#generator) utility is responsible for this.  `generator` can also consume the output of `java-source-utils`, and can attempt to convert extracted Javadoc comments into C# XML Documentation comments.
+    The .NET for Android [`generator`](#generator) utility is responsible for this.  `generator` can also consume the output of `java-source-utils`, and can attempt to convert extracted Javadoc comments into C# XML Documentation comments.
 
  4. Compile the C# from (3) into the final assembly.
 
-`class-parse` and `generator` are implicitly used as part of the Xamarin.Android [`@(EmbeddedJar)`](https://docs.microsoft.com/en-us/xamarin/android/deploy-test/building-apps/build-items#embeddedjar) and `@(InputJar)` build action within Binding projects, and in .NET for Android via the [`@(AndroidLibrary)`](https://docs.microsoft.com/en-us/xamarin/android/deploy-test/building-apps/build-items#androidlibrary) build action, when `%(AndroidLibrary.Bind)`=True.
+`class-parse` and `generator` are implicitly used as part of the .NET for Android [`@(EmbeddedJar)`](https://learn.microsoft.com/xamarin/android/deploy-test/building-apps/build-items#embeddedjar) and `@(InputJar)` build action within Binding projects, and in .NET for Android via the [`@(AndroidLibrary)`](https://learn.microsoft.com/xamarin/android/deploy-test/building-apps/build-items#androidlibrary) build action, when `%(AndroidLibrary.Bind)`=True.
 
 See also:
 
-  * https://docs.microsoft.com/en-us/xamarin/android/platform/binding-java-library/
-  * https://docs.microsoft.com/en-us/xamarin/android/deploy-test/building-apps/build-items#androidlibrary
+  * https://learn.microsoft.com/xamarin/android/platform/binding-java-library/
+  * https://learn.microsoft.com/xamarin/android/deploy-test/building-apps/build-items#androidlibrary
 
 ## Java Type Registration
 
 Java Type Registration requires that [On-Android Process Startup](#on-android-process-startup) has completed, so that `mono.android.Runtime` is initialized and usable.  This means that Java types which are instantiated *before* our Content Provider is executed cannot participate in "normal" Java Type Registration.  This constraint is primarily limited to `Application` subclasses, support for which will be detailed "later".
 
-During the [App Build Process](#app-build-process), [Java Callable Wrappers](https://docs.microsoft.com/en-us/xamarin/android/platform/java-integration/android-callable-wrappers) are created.  Among other things, the Java Callable Wrapper class constructor contains a `Runtime.register()` invocation, which lists all Java `native` methods which need to be registered:
+During the [App Build Process](#app-build-process), [Java Callable Wrappers](https://learn.microsoft.com/xamarin/android/platform/java-integration/android-callable-wrappers) are created.  Among other things, the Java Callable Wrapper class constructor contains a `Runtime.register()` invocation, which lists all Java `native` methods which need to be registered:
 
 ```java
 /* partial */ class MainActivity {
@@ -66,7 +66,7 @@ During the [App Build Process](#app-build-process), [Java Callable Wrappers](htt
 }
 ```
 
-`Runtime.register()` is [`Java_mono_android_Runtime_register()`](https://github.com/xamarin/xamarin-android/blob/05ca38c7248b9af926c3c314bb99bf5cc22c3bd3/src/monodroid/jni/monodroid-glue.cc#L2402-L2406), which eventually invokes [`JNIEnv. RegisterJniNatives()`](https://github.com/xamarin/xamarin-android/blob/05ca38c7248b9af926c3c314bb99bf5cc22c3bd3/src/Mono.Android/Android.Runtime/JNIEnv.cs#L122-L140) and [`AndroidTypeManager.RegisterNativeMembers()`](https://github.com/xamarin/xamarin-android/blob/05ca38c7248b9af926c3c314bb99bf5cc22c3bd3/src/Mono.Android/Android.Runtime/AndroidRuntime.cs#L379-L432).  `AndroidTypeManager.RegisterNativeMembers()` is in turn an unholy mess of string splitting and Reflection: the `__md_methods` value from the Java Callable Wrapper is split on `\n`, one line per method to register, and each line is in turn split on `:`, to extract:
+`Runtime.register()` is [`Java_mono_android_Runtime_register()`](https://github.com/dotnet/android/blob/05ca38c7248b9af926c3c314bb99bf5cc22c3bd3/src/monodroid/jni/monodroid-glue.cc#L2402-L2406), which eventually invokes [`JNIEnv. RegisterJniNatives()`](https://github.com/dotnet/android/blob/05ca38c7248b9af926c3c314bb99bf5cc22c3bd3/src/Mono.Android/Android.Runtime/JNIEnv.cs#L122-L140) and [`AndroidTypeManager.RegisterNativeMembers()`](https://github.com/dotnet/android/blob/05ca38c7248b9af926c3c314bb99bf5cc22c3bd3/src/Mono.Android/Android.Runtime/AndroidRuntime.cs#L379-L432).  `AndroidTypeManager.RegisterNativeMembers()` is in turn an unholy mess of string splitting and Reflection: the `__md_methods` value from the Java Callable Wrapper is split on `\n`, one line per method to register, and each line is in turn split on `:`, to extract:
 
   * The Java `native` method name to register.
   * The JNI signature of the method to register.
@@ -111,39 +111,39 @@ Once this has been completed, Java code can invoke the Java `native` methods, wh
 
 See also:
 
-  * https://docs.microsoft.com/en-us/xamarin/android/platform/java-integration/android-callable-wrappers
+  * https://learn.microsoft.com/xamarin/android/platform/java-integration/android-callable-wrappers
   * https://github.com/xamarin/java.interop/tree/main/tools/jnimarshalmethod-gen
 
 Primary source code locations:
 
   * https://github.com/xamarin/java.interop/tree/main/src/Java.Interop.Tools.JavaCallableWrappers
-  * https://github.com/xamarin/xamarin-android/blob/main/src/java-runtime/java/mono/android/Runtime.java
-  * https://github.com/xamarin/xamarin-android/blob/main/src/monodroid/jni/monodroid-glue.cc
+  * https://github.com/dotnet/android/blob/main/src/java-runtime/java/mono/android/Runtime.java
+  * https://github.com/dotnet/android/blob/main/src/monodroid/jni/monodroid-glue.cc
   * https://github.com/xamarin/java.interop/blob/main/src/Java.Interop/Java.Interop/JniNativeMethodRegistration.cs
-  * https://github.com/xamarin/xamarin-android/blob/main/src/Mono.Android/Android.Runtime/JNIEnv.cs
-  * https://github.com/xamarin/xamarin-android/blob/main/src/Mono.Android/Android.Runtime/AndroidRuntime.cs
+  * https://github.com/dotnet/android/blob/main/src/Mono.Android/Android.Runtime/JNIEnv.cs
+  * https://github.com/dotnet/android/blob/main/src/Mono.Android/Android.Runtime/AndroidRuntime.cs
 
 ## On-Android Process Startup
 
 TODO: Determine of the [App Startup AndroidX Library](https://developer.android.com/topic/libraries/app-startup) should change how we do things.
 
-TODO: Find some sources to elaborate on the "pre-Xamarin startup" bits.
+TODO: Find some sources to elaborate on the "pre-.NET startup" bits.
 
   * https://developer.android.com/guide/components/activities/process-lifecycle
 
 When the user taps on an App icon on an Android device, the `Activity` associated with that App is looked up.  If a process for that `Activity` doesn't already exist, a process will be created (somewhere) in [`Zygote.java`](https://android.googlesource.com/platform/frameworks/base.git/+/master/core/java/com/android/internal/os/Zygote.java), an [`Application`](https://developer.android.com/reference/android/app/Application) singleton instance is created based on the contents of [`//application/@android:name`](https://developer.android.com/guide/topics/manifest/application-element#nm) attribute within [`AndroidManifest.xml`](https://developer.android.com/guide/topics/manifest/manifest-intro), and *eventually* all relevant [`<provider/>`s](https://developer.android.com/guide/topics/manifest/provider-element) will be constructed.
 
-This is where xamarin-android enters the picture: during the [App Build Process](#app-build-process), a `<provider/>` is *always* added to `AndroidManifest.xml`, one per detected process name:
+This is where .NET for Android enters the picture: during the [App Build Process](#app-build-process), a `<provider/>` is *always* added to `AndroidManifest.xml`, one per detected process name:
 
 ```xml
-<provider android:name="mono.MonoRuntimeProvider" android:exported="false" android:initOrder="1999999999" android:authorities="com.xamarin.android.helloworld.mono.MonoRuntimeProvider.__mono_init__" />
+<provider android:name="mono.MonoRuntimeProvider" android:exported="false" android:initOrder="1999999999" android:authorities="com.companyname.helloworld.mono.MonoRuntimeProvider.__mono_init__" />
 ```
 
 This XML fragment causes `MonoRuntimeProvider` to be instantiated, and the [Content Provider](https://developer.android.com/guide/topics/providers/content-providers) lifecycle to be started.  We don't use `<provider/>` to actually add a Content Provider; we use it because this was the earliest point we could find during Android process startup through which we could execute code.
 
-When `MonoRuntimeProvider.attachInfo()` is invoked by Android, xamarin-android has an opportunity to load Mono.  This is done via `MonoPackageManager.LoadApplication()`, which is the primary *Java-side* startup code path.
+When `MonoRuntimeProvider.attachInfo()` is invoked by Android, .NET for Android has an opportunity to load Mono.  This is done via `MonoPackageManager.LoadApplication()`, which is the primary *Java-side* startup code path.
 
-`MonoPackageManager.LoadApplication()` loads various native libraries, including [`libmonodroid.so`](https://github.com/xamarin/xamarin-android/tree/main/src/monodroid/jni).  Once `libmonodroid.so` has been loaded, `mono.android.Runtime` methods can be invoked, in particular `Runtime.initInternal()`.  Through the [glory of JNI native method resolution](https://docs.oracle.com/javase/1.5.0/docs/guide/jni/spec/design.html#wp679), `Runtime.initInternal()` is resolved as the C symbol [`Java_mono_android_Runtime_initInternal()`](https://github.com/xamarin/xamarin-android/blob/05ca38c7248b9af926c3c314bb99bf5cc22c3bd3/src/monodroid/jni/monodroid-glue.cc#L2322-L2339).
+`MonoPackageManager.LoadApplication()` loads various native libraries, including [`libmonodroid.so`](https://github.com/dotnet/android/tree/main/src/monodroid/jni).  Once `libmonodroid.so` has been loaded, `mono.android.Runtime` methods can be invoked, in particular `Runtime.initInternal()`.  Through the [glory of JNI native method resolution](https://docs.oracle.com/javase/1.5.0/docs/guide/jni/spec/design.html#wp679), `Runtime.initInternal()` is resolved as the C symbol [`Java_mono_android_Runtime_initInternal()`](https://github.com/dotnet/android/blob/05ca38c7248b9af926c3c314bb99bf5cc22c3bd3/src/monodroid/jni/monodroid-glue.cc#L2322-L2339).
 
 `Runtime.initInternal()` is responsible for preparing the process for managed code execution:
 
@@ -151,22 +151,22 @@ When `MonoRuntimeProvider.attachInfo()` is invoked by Android, xamarin-android h
   * Find assemblies included with the App
   * etc., etc.
 
-Once MonoVM has been initialized, `Mono.Android.dll` is loaded, then [`JNIEnv.Initialize()`](https://github.com/xamarin/xamarin-android/blob/05ca38c7248b9af926c3c314bb99bf5cc22c3bd3/src/Mono.Android/Android.Runtime/JNIEnv.cs#L142-L202) is [invoked](https://github.com/xamarin/xamarin-android/blob/05ca38c7248b9af926c3c314bb99bf5cc22c3bd3/src/monodroid/jni/monodroid-glue.cc#L1071-L1137).  This gives `Mono.Android.dll` a chance to perform initialization.
+Once MonoVM has been initialized, `Mono.Android.dll` is loaded, then [`JNIEnv.Initialize()`](https://github.com/dotnet/android/blob/05ca38c7248b9af926c3c314bb99bf5cc22c3bd3/src/Mono.Android/Android.Runtime/JNIEnv.cs#L142-L202) is [invoked](https://github.com/dotnet/android/blob/05ca38c7248b9af926c3c314bb99bf5cc22c3bd3/src/monodroid/jni/monodroid-glue.cc#L1071-L1137).  This gives `Mono.Android.dll` a chance to perform initialization.
 
 Once `Runtime.initInternal()` completes, `MonoPackageManager.attachInfo()` returns, and normal Android app startup resumes.
 
 Primary source code locations:
 
-  * https://github.com/xamarin/xamarin-android/blob/main/src/Xamarin.Android.Build.Tasks/Resources/MonoRuntimeProvider.Bundled.java
-  * https://github.com/xamarin/xamarin-android/blob/main/src/java-runtime/java/mono/android/MonoPackageManager.java
-  * https://github.com/xamarin/xamarin-android/tree/main/src/monodroid/jni
-  * https://github.com/xamarin/xamarin-android/blob/main/src/monodroid/jni/monodroid-glue.cc
-  * https://github.com/xamarin/xamarin-android/blob/main/src/java-runtime/java/mono/android/Runtime.java
-  * https://github.com/xamarin/xamarin-android/blob/main/src/Mono.Android/Android.Runtime/JNIEnv.cs
+  * https://github.com/dotnet/android/blob/main/src/Xamarin.Android.Build.Tasks/Resources/MonoRuntimeProvider.Bundled.java
+  * https://github.com/dotnet/android/blob/main/src/java-runtime/java/mono/android/MonoPackageManager.java
+  * https://github.com/dotnet/android/tree/main/src/monodroid/jni
+  * https://github.com/dotnet/android/blob/main/src/monodroid/jni/monodroid-glue.cc
+  * https://github.com/dotnet/android/blob/main/src/java-runtime/java/mono/android/Runtime.java
+  * https://github.com/dotnet/android/blob/main/src/Mono.Android/Android.Runtime/JNIEnv.cs
 
 # Pieces
 
-The pieces which make of Xamarin.Android include:
+The pieces which make of .NET for Android include:
 
 ## App Runtime
 
@@ -174,10 +174,10 @@ The pieces which make of Xamarin.Android include:
 
 Primary source code locations are:
 
-  * https://github.com/xamarin/xamarin-android/tree/main/src/java-runtime
-  * https://github.com/xamarin/xamarin-android/tree/main/src/monodroid
-  * https://github.com/xamarin/xamarin-android/blob/main/src/Mono.Android/Android.Runtime/JNIEnv.cs
-  * https://github.com/xamarin/xamarin-android/blob/main/src/Mono.Android/Android.Runtime/AndroidRuntime.cs
+  * https://github.com/dotnet/android/tree/main/src/java-runtime
+  * https://github.com/dotnet/android/tree/main/src/monodroid
+  * https://github.com/dotnet/android/blob/main/src/Mono.Android/Android.Runtime/JNIEnv.cs
+  * https://github.com/dotnet/android/blob/main/src/Mono.Android/Android.Runtime/AndroidRuntime.cs
 
 ## class-parse
 
@@ -185,7 +185,7 @@ Primary source code locations are:
 
 Primary source code locations are:
 
-  * https://github.com/xamarin/java.interop/tree/main/src/Xamarin.Android.Tools.Bytecode
+  * https://github.com/xamarin/java.interop/tree/main/src/Xamarin.AndroidTools.Bytecode
   * https://github.com/xamarin/Java.Interop/tree/main/tools/class-parse
 
 
@@ -203,18 +203,18 @@ Primary source code locations are:
 
 ## Fast Deployment
 
-Quickly update existing app installs on an Android device, for quick dev inner loops. Part of `Xamarin.Android.Build.Tasks`.
+Quickly update existing app installs on an Android device, for quick dev inner loops. Part of .NET for Android build tasks.
 
 https://github.com/xamarin/monodroid#commercial-xamarinandroid-dependencies 
 
 
 ## Java Callable Wrapper Generator
 
-Create Java “stub” code to permit Java-to-managed method invocations. Required for on-device app use. Part of Xamarin.Android.Build.Tasks.
+Create Java “stub” code to permit Java-to-managed method invocations. Required for on-device app use. Part of Xamarin.AndroidBuild.Tasks.
 
 Docs:
 
-  * https://docs.microsoft.com/en-us/xamarin/android/platform/java-integration/android-callable-wrappers 
+  * https://learn.microsoft.com/xamarin/android/platform/java-integration/android-callable-wrappers 
 
 Primary source code locations are:
 
@@ -224,25 +224,25 @@ Primary source code locations are:
 
 Java source code parser, using [`com.github.javaparser`](https://github.com/javaparser/javaparser).
 
-Exists to improve Java Library bindings in Xamarin.Android/.NET for Android.  Bindings in Xamarin.Android frequently hit two common pitfalls:
+Exists to improve Java Library bindings in .NET for Android.  Bindings in .NET for Android frequently hit two common pitfalls:
 
  1. Lack of parameter names.
  2. Lack of documentation.
 
-Java method parameter names are useful in-and-of-themselves.  However, parameter names are *also* used when turning `*Listener` interfaces into *events*, wherein each method parameter becomes an `*EventArgs` property.  See also: [Events and Listeners in API Design](https://docs.microsoft.com/en-us/xamarin/android/internals/api-design#events-and-listeners).
+Java method parameter names are useful in-and-of-themselves.  However, parameter names are *also* used when turning `*Listener` interfaces into *events*, wherein each method parameter becomes an `*EventArgs` property.  See also: [Events and Listeners in API Design](https://learn.microsoft.com/xamarin/android/internals/api-design#events-and-listeners).
 
 The problem with Java method parameter names is that *by default*, Java `.class` files don't contain parameter names.  Java `.class` files *can* contain parameter names, but only if `javac -parameters` was used to compile the Java source code, which frequently is not the case.  If parameter names aren't present, then names such as `p0` are used, which results in very ugly `*EventArgs` types.
 
 Additionally, Java libraries frequently provide documentation, in the form of Javadoc documentation within Java source code.
 
-`java-source-utils` parses Java source code, extracting parameter names and Javadoc documentation.  The extracted information can then be used by the Xamarin.Android `generator` utility to provide parameter name information.  `generator` can *also* attempt to convert the extracted Javadoc documentation into C# XML Documentation Comments.
+`java-source-utils` parses Java source code, extracting parameter names and Javadoc documentation.  The extracted information can then be used by the .NET for Android `generator` utility to provide parameter name information.  `generator` can *also* attempt to convert the extracted Javadoc documentation into C# XML Documentation Comments.
 
 See also:
 
   * https://github.com/xamarin/java.interop/commit/69e1b80afd81ac502494e4bc2a2de75f5171c73f
   * https://github.com/xamarin/java.interop/commit/7574f166008bb45c0df97315aae7907ac25f8602
 
-`java-source-utils` is used by Xamarin.Android, via the [`@(JavaSourceJar)` build item](https://docs.microsoft.com/en-us/xamarin/android/deploy-test/building-apps/build-items#javasourcejar).
+`java-source-utils` is used by .NET for Android, via the [`@(JavaSourceJar)` build item](https://learn.microsoft.com/xamarin/android/deploy-test/building-apps/build-items#javasourcejar).
 
 Primary source code locations are:
 
@@ -254,7 +254,7 @@ Core binding for the Android API.
 
 Primary source code locations are:
 
-  * https://github.com/xamarin/xamarin-android/tree/main/src/Mono.Android
+  * https://github.com/dotnet/android/tree/main/src/Mono.Android
 
 ## Mono.Android.Export.dll
 
@@ -262,22 +262,22 @@ Runtime support for the `[Export]` custom attribute.
 
 Primary source code locations are:
 
-  * https://github.com/xamarin/xamarin-android/tree/main/src/Mono.Android.Export
+  * https://github.com/dotnet/android/tree/main/src/Mono.Android.Export
 
-## Xamarin.Android.Build.Tasks.dll
+## Xamarin.AndroidBuild.Tasks.dll
 
 "Glue" for creating Android `.apk` and `.aab` files.  Provides MSBuild tasks and targets and wrappers for various Android SDK toolchain apps.  ("You are in a maze of twisted MSBuild, all alike.")
 
 Primary source code locations are:
 
-  * https://github.com/xamarin/xamarin-android/tree/main/src/aapt2
-  * https://github.com/xamarin/xamarin-android/tree/main/src/apksigner
-  * https://github.com/xamarin/xamarin-android/tree/main/src/bundletool
-  * https://github.com/xamarin/xamarin-android/tree/main/src/manifestmerger
-  * https://github.com/xamarin/xamarin-android/tree/main/src/proguard
-  * https://github.com/xamarin/xamarin-android/tree/main/src/r8
-  * https://github.com/xamarin/xamarin-android/tree/main/src/Xamarin.Android.Build.Tasks
-  * https://github.com/xamarin/xamarin-android/tree/main/src/Xamarin.Android.Tools.Aidl
-  * https://github.com/xamarin/xamarin-android/tree/main/src/Xamarin.Android.Tools.JavadocImporter
+  * https://github.com/dotnet/android/tree/main/src/aapt2
+  * https://github.com/dotnet/android/tree/main/src/apksigner
+  * https://github.com/dotnet/android/tree/main/src/bundletool
+  * https://github.com/dotnet/android/tree/main/src/manifestmerger
+  * https://github.com/dotnet/android/tree/main/src/proguard
+  * https://github.com/dotnet/android/tree/main/src/r8
+  * https://github.com/dotnet/android/tree/main/src/Xamarin.AndroidBuild.Tasks
+  * https://github.com/dotnet/android/tree/main/src/Xamarin.AndroidTools.Aidl
+  * https://github.com/dotnet/android/tree/main/src/Xamarin.AndroidTools.JavadocImporter
   * …
 
