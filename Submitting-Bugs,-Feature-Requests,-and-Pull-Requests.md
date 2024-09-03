@@ -1,4 +1,4 @@
-Looking to contribute something to Xamarin.Android? **Here’s how you can help.**
+Looking to contribute something to .NET for Android? **Here’s how you can help.**
 
 Please take a moment to review this document in order to make the contribution process easy and effective for everyone involved.
 
@@ -8,7 +8,7 @@ These guidelines help the developers managing and developing this open source pr
 
 We use [Github Issues](https://github.com/xamarin/xamarin-android/issues) to track issues within this repository.
 
-For general Xamarin.Android experience issues within Visual Studio 2017 or Visual Studio for Mac, please use the [Report a Problem](https://docs.microsoft.com/en-us/visualstudio/ide/how-to-report-a-problem-with-visual-studio-2017) feature inside the IDE. You can find this by going to `Help > Report a Problem` within your IDE.
+For general .NET for Android experience issues within Visual Studio or Visual Studio Code, please use the [Report a Problem](https://docs.microsoft.com/en-us/visualstudio/ide/how-to-report-a-problem-with-visual-studio-2017) feature inside the IDE. You can find this by going to `Help > Report a Problem` within your IDE.
 
 ## Using the issue tracker
 
@@ -20,7 +20,7 @@ The [issue tracker](https://github.com/xamarin/xamarin-android/issues) is the pr
 
 👎 - downvote
 
-- If your issue is a question, then please ask it via Stack Overflow([`xamarin.android`](https://stackoverflow.com/questions/tagged/xamarin.android) tag), [Slack](https://xamarinchat.herokuapp.com/), [Gitter](https://gitter.im/xamarin/xamarin-android), or the [Xamarin Forums](https://forums.xamarin.com/categories/android) to get help.
+- If your issue is a question, then please ask it via [Discord](https://aka.ms/dotnet-discord) in the #android channel.
 
 ## Issues and Labels
 
@@ -29,7 +29,7 @@ Our bug tracker utilizes several labels to help organize and identify issues.
 ### Common Labels
 - `bug` - Issues that are reproducible and confirmed. They will normally be closed when a pull-request that fixes them is merged.
 - `enhancement` - Issues that represent a requested enhancement. The comments are a great place to exchange ideas about the enhancement and how it could be implemented.
-- `question` - Issues that are best filed on [Stack Overflow](https://stackoverflow.com/questions/tagged/xamarin.android) or the [Xamarin Forums](https://forums.xamarin.com/categories/android).
+- `question` - Issues that are best asked on [Discord](https://aka.ms/dotnet-discord).
 - `need-info` - Issues that lack information to be confirmed or worked on. These will be closed after 7 days of inactivity.
 
 ### Area Labels
@@ -37,8 +37,8 @@ Our bug tracker utilizes several labels to help organize and identify issues.
 - `Area: App+Library Build` - Issues dealing with application or library building.
 - `Area: App Runtime` - Issues dealing with application at runtime.
 - `Area: Bindings` - Issues dealing with Android bindings and binding generator.
-- `Area: Documentation` - Issues dealing with Xamarin.Android documentation.
-- `Area: Linker` - Issues dealing with the Mono Linker used in Xamarin.Android.
+- `Area: Documentation` - Issues dealing with documentation.
+- `Area: Linker` - Issues dealing with the Mono Linker.
 - `Area: Unit Tests` - Issues dealing with unit test failures.
 - `Area: xamarin-android Build` - Issues dealing with xamarin-android building.
 
@@ -52,7 +52,7 @@ Guidelines for bug reports:
 
 1. **Validate your code** - Ensure that your problem isn’t caused by an error in your code.
 2. **Use the GitHub issue search** - Check if the issue has already been reported.
-3. **Check if the issue has been fixed** - Try to reproduce the issue using the latest [*Preview*](https://www.visualstudio.com/vs/preview/) or [*master Build*](https://jenkins.mono-project.com/view/Xamarin.Android/job/xamarin-android-builds-master/).
+3. **Check if the issue has been fixed** - Try to reproduce the issue using the latest [*Preview*](https://www.visualstudio.com/vs/preview/).
 4. **Isolate the problem** - Create a [minimal, complete, and verifiable example](https://stackoverflow.com/help/mcve) to demonstrate the problem.
 
 A good bug report shouldn’t leave others needing to ask you constantly for more information. Please try to be as detailed as possible in your report. Here are some tips that will help when filing an issue:
