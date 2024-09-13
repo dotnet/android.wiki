@@ -14,6 +14,7 @@ Tips & tricks
 - [Design Time Build System](https://github.com/dotnet/android/wiki/Design-Time-Build-System)
 - [Profile MSBuild Tasks](https://github.com/dotnet/android/wiki/Profiling-MSBuild-Tasks)
 - [Diagnose Fast Deployment Issues](https://github.com/dotnet/android/wiki/Diagnose-Fast-Deployment-Issues)
+- [Preview layout XML files with Android Studio](https://github.com/dotnet/android/wiki/Previewing-layout-XML-files-with-Android-Studio)
 - [Documentation](https://github.com/dotnet/android/wiki/Documentation)
 
 Specifications
