@@ -25,7 +25,7 @@ Specifications
 - [IDE Performance Results](https://github.com/dotnet/android/wiki/IDE-Performance-Results)
 - [Runtime Performance](https://github.com/dotnet/android/wiki/Runtime-Performance-Ideas)
 - [MSBuild Best Practices](https://github.com/dotnet/android/blob/master/Documentation/guides/MSBuildBestPractices.md)
-- [Simplifying the Build System](https://github.com/dotnet/android/wiki/Simplifying-the-Build-System.md)
+- [Simplifying the Build System](https://github.com/dotnet/android/wiki/Simplifying-the-Build-System)
 
 Release Notes
 =============
