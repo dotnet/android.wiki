@@ -17,7 +17,10 @@ This is what this task is currently responsible for
 
 1. Generating Java source code for C# calls.
 2. Generating the final AndroidManifest.xml
-3. A ton of stuff to do with packaging and startup code (grendel can you fill this bit in please).
+3. A ton of stuff to do with packaging and startup code.
+   1. Typemaps generation (must be done after we have all the Java types scanned)
+   2. Marshal methods identification, that's done as a callback from the Java type scanner
+   3. Marshal methods rewriting
 
 ## Tasks/Targets to Consolidate
 
