@@ -16,8 +16,6 @@ If your application requires one of these fallback flags it is highly recommende
 [8629]: https://github.com/xamarin/xamarin-android/pull/8629
 [8648]: https://github.com/xamarin/xamarin-android/pull/8648
 
-_NOTE: warning in .NET 8 will be introduced in a future service release_
-
 ## Android Bindings
 
 | Title | Warning Added | Code Removal |
