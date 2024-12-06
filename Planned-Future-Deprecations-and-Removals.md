@@ -19,6 +19,7 @@ If your application requires one of these fallback flags it is highly recommende
 [8629]: https://github.com/xamarin/xamarin-android/pull/8629
 [8648]: https://github.com/xamarin/xamarin-android/pull/8648
 [9586]: https://github.com/xamarin/xamarin-android/pull/9586
+[9599]: https://github.com/xamarin/xamarin-android/pull/9599
 
 ## Android Bindings
 
