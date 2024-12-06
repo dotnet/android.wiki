@@ -13,6 +13,8 @@ If your application requires one of these fallback flags it is highly recommende
 | [Android Support libraries][8629] | [.NET 8][8648] | [.NET 9][8629] |
 | [Xamarin.AndroidX.Migration][8629] | [.NET 8][8648] | [.NET 9][8629] |
 | [`$(AndroidCreatePackagePerAbi)`][9586] | [.NET 9][9586] | .NET 10 |
+| [`$(AndroidUseIntermediateDesignerFile)`][9599] | [.NET 9][9599] | .NET 10 |
+| [`$(AndroidResgenFile)`][9599] | [.NET 9][9599] | .NET 10 |
 
 [8629]: https://github.com/xamarin/xamarin-android/pull/8629
 [8648]: https://github.com/xamarin/xamarin-android/pull/8648
