@@ -74,3 +74,17 @@ static void Example()
     Log("{0}", info);
 }
 ```
+
+### Performance
+
+Context: https://github.com/dotnet/maui/pull/26789#discussion_r1910535112
+
+If someone calls a Java property like `Context` over and over:
+```csharp
+float radius = Context.ToPixels(Shadow.Radius);
+float offsetX = Context.ToPixels(Shadow.Offset.X);
+float offsetY = Context.ToPixels(Shadow.Offset.Y);
+```
+
+We could warning and tell them to use a local instead.
+
