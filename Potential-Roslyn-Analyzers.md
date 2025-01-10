@@ -75,7 +75,7 @@ static void Example()
 }
 ```
 
-### Performance
+## Performance
 
 Context: https://github.com/dotnet/maui/pull/26789#discussion_r1910535112
 
